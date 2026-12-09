@@ -127,11 +127,11 @@ export function HomePage() {
       </section>
 
       {/* HOW BEDBUG HEAT TREATMENT WORKS */}
-      <section className="border-b border-slate-200 bg-slate-50 py-16 sm:py-20">
+      <section className="border-b border-[#243E61] bg-[#13263E] py-16 text-white sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+              <div className="overflow-hidden rounded-xl border border-[#2D4D76] bg-[#1B3352]">
                 <img
                   src="/src/assets/images/process_thermal_monitoring_1796816456313.jpg"
                   alt="Technician inspecting bedroom skirting board with thermal imaging camera in Oxford"
@@ -139,9 +139,9 @@ export function HomePage() {
                   referrerPolicy="no-referrer"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <div className="border-t border-slate-200 p-5">
-                  <p className="text-sm font-semibold text-slate-900">Real-Time Wireless Telemetry</p>
-                  <p className="mt-1 text-sm text-slate-600">
+                <div className="border-t border-[#2D4D76] p-5">
+                  <p className="text-sm font-semibold tracking-[0.01em] text-white">Real-Time Wireless Telemetry</p>
+                  <p className="mt-1 text-sm text-slate-200">
                     Up to 10 wireless thermal probes verify deep mattress seams, timber bed joints, and skirting
                     cavities hold 52°C–60°C for a full 90-minute dwell window.
                   </p>
@@ -151,11 +151,11 @@ export function HomePage() {
 
             <div className="lg:col-span-7 space-y-6">
               <div>
-                <p className="text-sm font-medium text-[#C2410C]">How Thermal Remediation Works</p>
-                <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+                <p className="text-sm font-medium text-orange-300">How Thermal Remediation Works</p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
                   Engineered to Reach Every Hiding Place in One Afternoon
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-slate-600">
+                <p className="mt-3 text-base leading-relaxed text-slate-200">
                   Unlike surface sprays that insects avoid or resist, dry convective heat saturates every cubic metre
                   of the room—including behind period plasterwork, inside pocket springs, and beneath floorboards.
                 </p>
@@ -190,11 +190,11 @@ export function HomePage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.35, delay: index * 0.06 }}
-                    className="rounded-xl border border-slate-200 bg-white p-5"
+                    className="rounded-xl border border-[#2D4D76] bg-[#1B3352] p-5"
                   >
-                    <p className="font-mono text-xs font-semibold text-[#C2410C] tabular-nums">{step.num}.</p>
-                    <h3 className="mt-1.5 text-base font-semibold text-slate-900">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.text}</p>
+                    <p className="font-mono text-xs font-semibold text-orange-300 tabular-nums">{step.num}.</p>
+                    <h3 className="mt-1.5 text-base font-semibold tracking-[0.01em] text-white">{step.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-200">{step.text}</p>
                   </motion.div>
                 ))}
               </div>
@@ -463,22 +463,22 @@ export function HomePage() {
       </section>
 
       {/* 4. AREAS COVERED (OXFORD MICRO-ZONES) */}
-      <section id="areas-covered" className="border-b border-slate-200 bg-white py-20">
+      <section id="areas-covered" className="border-b border-[#243E61] bg-[#13263E] py-20 text-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-[#C2410C]">Oxford Micro-Zone Coverage</p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              <p className="text-sm font-medium text-orange-300">Oxford Micro-Zone Coverage</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Local Bed Bug Heat Treatment Across Oxford
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-600">
+              <p className="mt-3 text-base leading-relaxed text-slate-200">
                 Select any Oxford district on our dispatch map or below to view its dedicated local page, postcode
                 coverage, housing-stock guidance, and integrated street map.
               </p>
             </div>
             <Link
               to="/areas"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C2410C] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-300 hover:text-orange-200 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
             >
               <span>All Oxford Areas Directory</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -497,38 +497,40 @@ export function HomePage() {
                   <div
                     key={area.slug}
                     className={`flex flex-col justify-between rounded-xl border p-4 transition-colors ${
-                      isSelected ? 'border-[#C2410C] bg-orange-50/30' : 'border-slate-200 bg-white hover:border-slate-300'
+                      isSelected
+                        ? 'border-orange-400 bg-[#223F63]'
+                        : 'border-[#2D4D76] bg-[#1B3352] hover:border-[#416B9E]'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
-                        <span className="font-mono font-semibold text-slate-700">{area.postcode}</span>
+                      <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
+                        <span className="font-mono font-semibold text-orange-300">{area.postcode}</span>
                         <span className="font-mono tabular-nums">{area.responseTime}</span>
                       </div>
-                      <h3 className="mt-1.5 text-base font-bold text-slate-900">
+                      <h3 className="mt-1.5 text-base font-bold tracking-[0.01em] text-white">
                         <Link
                           to={`/areas/${area.slug}`}
-                          className="hover:text-[#C2410C] transition-colors"
+                          className="hover:text-orange-300 transition-colors"
                           onMouseEnter={() => setSelectedArea(area)}
                         >
                           {area.name}
                         </Link>
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 line-clamp-2">
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-200 line-clamp-2">
                         {area.propertyProfile}
                       </p>
                     </div>
-                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#2D4D76] pt-3">
                       <button
                         type="button"
                         onClick={() => setSelectedArea(area)}
-                        className="text-xs font-medium text-slate-600 hover:text-slate-900"
+                        className="text-xs font-medium text-slate-300 hover:text-white"
                       >
                         Pin on Map
                       </button>
                       <Link
                         to={`/areas/${area.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:underline underline-offset-4"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-orange-300 hover:text-orange-200 hover:underline underline-offset-4"
                       >
                         <span>Local Guide</span>
                         <ArrowRight className="h-3 w-3" aria-hidden="true" />
