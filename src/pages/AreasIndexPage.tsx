@@ -1,0 +1,89 @@
+import { ArrowRight, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { ContactSection } from '../components/ContactSection';
+import { OxfordMap } from '../components/OxfordMap';
+import { OXFORD_AREAS, type OxfordArea } from '../data/areas';
+
+export function AreasIndexPage() {
+  const [selectedArea, setSelectedArea] = useState<OxfordArea>(OXFORD_AREAS[0]);
+
+  return (
+    <div className="bg-white text-slate-900">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <Breadcrumbs
+          items={[
+            { name: 'Home', path: '/' },
+            { name: 'Areas Covered', path: '/areas' },
+          ]}
+        />
+
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
+            <p className="text-sm font-medium text-[#C2410C]">Oxfordshire Local Dispatch</p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Oxford Micro-Areas Covered for Bed Bug Heat Treatment
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Our unmarked thermal fleet operates daily across Oxford’s OX1, OX2, OX3, and OX4 postcode sectors. Explore
+              each local page below for tailored housing-stock guidance, response times, and interactive district maps.
+            </p>
+          </div>
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-xl border border-slate-200">
+              <img
+                src="/src/assets/images/oxford_architectural_areas_1796816455190.jpg"
+                alt="Classic honey-limestone residential street in Oxford served by unmarked thermal pest control vans"
+                referrerPolicy="no-referrer"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12">
+          <OxfordMap selectedSlug={selectedArea.slug} onSelectArea={setSelectedArea} />
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {OXFORD_AREAS.map((area) => (
+            <article
+              key={area.slug}
+              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 hover:border-slate-300 transition-colors"
+            >
+              <div>
+                <div className="flex items-center gap-2 text-xs text-slate-500">
+                  <MapPin className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+                  <span>{area.zoneLabel}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono tabular-nums">{area.responseTime} dispatch</span>
+                </div>
+                <h2 className="mt-2 text-xl font-bold text-slate-900">
+                  <Link to={`/areas/${area.slug}`} className="hover:text-[#C2410C] transition-colors">
+                    {area.h1}
+                  </Link>
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{area.heroSummary}</p>
+                <p className="mt-3 text-xs text-slate-500">
+                  Postcodes: {area.postcodesCovered.join(', ')}
+                </p>
+              </div>
+              <div className="mt-5 border-t border-slate-100 pt-4">
+                <Link
+                  to={`/areas/${area.slug}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C2410C] hover:underline underline-offset-4"
+                >
+                  <span>View {area.name} Local Page & Map</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <ContactSection />
+    </div>
+  );
+}

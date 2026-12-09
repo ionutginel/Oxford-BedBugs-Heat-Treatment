@@ -1,0 +1,8 @@
+{
+  "name": "Oxford Thermal – Bed Bug Heat Treatment Oxford",
+  "description": "Chemical-free bed bug heat treatment in Oxford. Single-visit thermal eradication across Jericho, Summertown, Headington & Cowley with a 12-week guarantee.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

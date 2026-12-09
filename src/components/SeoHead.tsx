@@ -1,0 +1,53 @@
+import { useEffect } from 'react';
+import { getRouteMeta } from '../utils/seo';
+
+interface SeoHeadProps {
+  pathname: string;
+}
+
+function upsertMeta(selector: string, attrName: 'name' | 'property', attrValue: string, content: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+export function SeoHead({ pathname }: SeoHeadProps) {
+  useEffect(() => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://oxfordthermal.co.uk';
+    const meta = getRouteMeta(pathname, origin);
+
+    document.title = meta.title;
+    upsertMeta('meta[name="description"]', 'name', 'description', meta.description);
+    upsertMeta('meta[property="og:type"]', 'property', 'og:type', meta.ogType);
+    upsertMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);
+    upsertMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);
+    upsertMeta('meta[property="og:url"]', 'property', 'og:url', meta.canonical);
+    upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
+    upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
+
+    let canonicalEl = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', meta.canonical);
+
+    const existingDynamic = document.head.querySelectorAll('script[data-seo-jsonld="true"]');
+    existingDynamic.forEach((node) => node.remove());
+
+    for (const schema of meta.schemas) {
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.setAttribute('data-seo-jsonld', 'true');
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+    }
+  }, [pathname]);
+
+  return null;
+}
