@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { SeoHead } from './components/SeoHead';
@@ -39,6 +40,7 @@ function AppShell() {
         </Routes>
       </main>
       <Footer />
+      <SpeedInsights />
     </div>
   );
 }
