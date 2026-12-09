@@ -95,10 +95,10 @@ export function HomePage() {
             <div className="lg:col-span-6">
               <div className="h-full min-h-[280px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                 <img
-                  src="/src/assets/images/hero_thermal_treatment_1796816454336.jpg"
-                  alt="Professional electric convective bed bug heat treatment unit and wireless temperature sensors in an Oxford bedroom"
+                  src="/src/assets/images/hero_heat_machine_1796819964669.jpg"
+                  alt="Oxford Thermal technician calibrating a commercial industrial bed bug heat treatment machine with insulated thermal ducting in an Oxford bedroom"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
             </div>
