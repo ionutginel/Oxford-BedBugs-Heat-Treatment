@@ -159,7 +159,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Oxford Thermal server listening on http://localhost:${PORT}`);
+    console.log(`Oxfordshire Bed Bugs Control server listening on http://localhost:${PORT}`);
   });
 }
 

@@ -25,7 +25,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-bed-bug-heat-treatment-works-oxford',
     title: 'How Bed Bug Heat Treatment Works: The 56°C Thermal Science',
-    metaTitle: 'How Bed Bug Heat Treatment Works (56°C Guide) | Oxford Thermal',
+    metaTitle: 'How Bed Bug Heat Treatment Works (56°C) | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Discover how 56°C convective bed bug heat treatment eliminates adults, nymphs, and eggs in one visit across Oxford homes without toxic sprays.',
     category: 'Heat Science',
@@ -62,7 +62,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'heat-treatment-vs-chemical-sprays-bed-bugs',
     title: 'Heat Treatment vs Chemical Sprays: Why Single-Visit Thermal Wins',
-    metaTitle: 'Heat Treatment vs Chemical Sprays for Bed Bugs | Oxford Thermal',
+    metaTitle: 'Heat vs Chemical Sprays for Bed Bugs | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Compare bed bug heat treatment against chemical insecticide sprays. Learn why Oxford homeowners choose chemical-free single-day thermal eradication.',
     category: 'Comparisons',
@@ -100,7 +100,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'early-signs-of-bed-bugs-mattress-inspection',
     title: '7 Early Signs of Bed Bugs in Your Mattress, Bed Frame & Skirting',
-    metaTitle: '7 Early Signs of Bed Bugs in Mattresses | Oxford Thermal',
+    metaTitle: '7 Early Signs of Bed Bugs in Beds | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Spot bed bugs early in your Oxford home. Learn the 7 unmistakable signs on mattress seams, wooden slats, and skirting boards before an infestation spreads.',
     category: 'Heat Science',
@@ -137,7 +137,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'bed-bug-heat-treatment-cost-oxford-guide',
     title: 'Bed Bug Heat Treatment Cost in Oxford: Complete 2026 Pricing Guide',
-    metaTitle: 'Bed Bug Heat Treatment Cost Oxford (2026 Prices) | Oxford Thermal',
+    metaTitle: 'Bed Bug Heat Treatment Cost Oxford | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Transparent breakdown of bed bug heat treatment costs in Oxford for studios, 2–3 bed terraces, and student HMOs. Compare total value against chemical sprays.',
     category: 'Comparisons',
@@ -166,7 +166,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'What Is Included in Our Fixed Oxford Quote',
         paragraphs: [
-          'Every fixed-price quote from Oxford Thermal covers pre-treatment thermal scoping across adjacent rooms, full convective heating with real-time wireless digital data logging, post-treatment infrared camera verification, discreet unmarked van attendance across OX1–OX4, and a written 12-week clearance warranty with zero hidden weekend or callout surcharges.',
+          'Every fixed-price quote from Oxfordshire Bed Bugs Control covers pre-treatment thermal scoping across adjacent rooms, full convective heating with real-time wireless digital data logging, post-treatment infrared camera verification, discreet unmarked van attendance across OX1–OX4, and a written 12-week clearance warranty with zero hidden weekend or callout surcharges.',
           'Before any equipment is brought inside, your lead technician walks through every bedroom to map likely harbourage zones—including timber headboard joints, skirting board gaps, and fitted bedside drawers—so you receive a confirmed fixed price and exact completion time before work begins.',
         ],
       },
@@ -175,7 +175,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'oxford-student-hmo-landlord-bed-bug-guide',
     title: 'Oxford Student Lets & HMOs: Rapid Bed Bug Clearance for Landlords',
-    metaTitle: 'Oxford Student HMO Bed Bug Heat Treatment | Oxford Thermal',
+    metaTitle: 'Oxford Student HMO Bed Bug Treatment | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Fast, discreet bed bug heat treatment for Oxford landlords and letting agents in Cowley, Headington & Jericho. Same-day HMO clearance certificates.',
     category: 'Landlords & Hotels',
@@ -213,7 +213,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'prepare-your-home-for-bed-bug-heat-treatment',
     title: 'How to Prepare Your Oxford Home for Bed Bug Heat Treatment',
-    metaTitle: 'How to Prepare for Bed Bug Heat Treatment | Oxford Thermal',
+    metaTitle: 'Prepare Home for Bed Bug Heat Treatment | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Simple 5-step preparation checklist before your Oxford bed bug heat treatment. Learn what stays in the room, what to remove, and how to wash bedding.',
     category: 'Preparation',
@@ -251,7 +251,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'bed-bug-control-for-oxford-hotels-and-guesthouses',
     title: 'Discreet Bed Bug Heat Treatment for Oxford Hotels & B&Bs',
-    metaTitle: 'Hotel & B&B Bed Bug Heat Treatment Oxford | Oxford Thermal',
+    metaTitle: 'Hotel & B&B Bed Bug Treatment Oxford | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Zero-downtime discreet bed bug heat treatment for Oxford hotels, college guest rooms & B&Bs. Return suites to paying guests the same evening.',
     category: 'Landlords & Hotels',
@@ -289,7 +289,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'why-bed-bugs-resist-pyrethroid-chemical-sprays',
     title: 'Why Bed Bugs Resist Chemical Sprays — And Why Heat Never Fails',
-    metaTitle: 'Bed Bug Spray Resistance Explained | Oxford Thermal',
+    metaTitle: 'Bed Bug Spray Resistance Explained | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Learn why modern bed bugs resist pyrethroid chemical sprays and supermarket foggers, and why 56°C thermal treatment achieves 100% biological eradication.',
     category: 'Heat Science',
@@ -327,7 +327,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'can-bed-bug-eggs-survive-diy-steamers',
     title: 'Why DIY Steamers & Sprays Fail to Kill Hidden Bed Bug Eggs',
-    metaTitle: 'Why DIY Steamers Fail on Bed Bug Eggs | Oxford Thermal',
+    metaTitle: 'Why DIY Steamers Fail on Bed Bug Eggs | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Considering a handheld steamer for bed bugs? Understand why spot steaming misses hidden eggs and how whole-room convective heat guarantees full elimination.',
     category: 'Heat Science',
@@ -365,7 +365,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'preventing-bed-bugs-after-travel-oxford-commuters',
     title: 'Preventing Bed Bugs After Travel: Practical Advice for Oxford Residents',
-    metaTitle: 'Preventing Bed Bugs After Travel | Oxford Thermal',
+    metaTitle: 'Preventing Bed Bugs After Travel | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Practical post-travel luggage checks for Oxford commuters, academics, and families to stop bed bugs entering your home from hotels, trains, and flights.',
     category: 'Preparation',

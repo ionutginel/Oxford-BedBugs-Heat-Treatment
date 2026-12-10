@@ -32,8 +32,8 @@ export function BlogIndexPage() {
         />
 
         <div className="max-w-3xl">
-          <p className="text-sm font-medium text-[#C2410C]">Oxford Thermal Resource Centre</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <p className="text-sm font-medium text-[#e10c0f]">Oxfordshire Bed Bugs Control Resource Centre</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
             Bed Bug Heat Treatment Blog & Technical Guides
           </h1>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
@@ -55,8 +55,8 @@ export function BlogIndexPage() {
                 onClick={() => setActiveCategory(category)}
                 className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900'
+                    ? 'bg-[#012555] text-white'
+                    : 'bg-slate-100 text-[#012555] hover:bg-slate-200'
                 }`}
               >
                 {category}
@@ -79,7 +79,7 @@ export function BlogIndexPage() {
                   <span aria-hidden="true">·</span>
                   <span className="font-mono tabular-nums">{countBlogWords(post)} words</span>
                 </div>
-                <h2 className="mt-2 text-lg font-bold text-slate-900 group-hover:text-[#C2410C] transition-colors">
+                <h2 className="mt-2 text-lg font-bold text-[#012555] group-hover:text-[#e10c0f] transition-colors">
                   <Link to={`/blog/${post.slug}`}>{post.title}</Link>
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{post.excerpt}</p>
@@ -88,7 +88,7 @@ export function BlogIndexPage() {
               <div className="mt-4 pt-2">
                 <Link
                   to={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C2410C] hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#e10c0f] hover:underline underline-offset-4"
                 >
                   <span>Read Article</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

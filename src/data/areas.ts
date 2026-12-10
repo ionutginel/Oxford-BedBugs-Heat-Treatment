@@ -26,7 +26,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     postcode: 'OX2',
     zoneLabel: 'Central-North Oxford · OX2',
     responseTime: '25 mins',
-    metaTitle: 'Bed Bug Heat Treatment Jericho Oxford (OX2) | Oxford Thermal',
+    metaTitle: 'Bed Bug Heat Treatment Jericho Oxford (OX2) | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Same-day chemical-free bed bug heat treatment in Jericho, Oxford (OX2). Single-visit thermal eradication for Victorian terraces & college lets. 12-week guarantee.',
     h1: 'Bed Bug Heat Treatment in Jericho, Oxford',
@@ -50,7 +50,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     postcode: 'OX2',
     zoneLabel: 'North Oxford · OX2',
     responseTime: '30 mins',
-    metaTitle: 'Bed Bug Heat Treatment Summertown Oxford (OX2) | Oxford Thermal',
+    metaTitle: 'Bed Bug Heat Treatment Summertown Oxford (OX2) | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Specialist bed bug heat treatment in Summertown, North Oxford (OX2). Safe 56°C single-day elimination for family townhouses, apartments & guesthouses.',
     h1: 'Bed Bug Heat Treatment in Summertown, Oxford',
@@ -74,7 +74,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     postcode: 'OX3',
     zoneLabel: 'East Oxford · OX3',
     responseTime: '30 mins',
-    metaTitle: 'Bed Bug Heat Treatment Headington Oxford (OX3) | Oxford Thermal',
+    metaTitle: 'Bed Bug Heat Treatment Headington Oxford (OX3) | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Fast bed bug heat treatment in Headington, Oxford (OX3). Ideal for medical staff housing, Oxford Brookes student lets & family homes. 12-week warranty.',
     h1: 'Bed Bug Heat Treatment in Headington, Oxford',
@@ -98,7 +98,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     postcode: 'OX4',
     zoneLabel: 'East Oxford · OX4',
     responseTime: '25 mins',
-    metaTitle: 'Bed Bug Heat Treatment Cowley & East Oxford (OX4) | Oxford Thermal',
+    metaTitle: 'Bed Bug Heat Treatment Cowley & East Oxford (OX4) | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Guaranteed bed bug heat treatment in Cowley and East Oxford (OX4). Single-visit thermal clearance for HMOs, flats & shared terraces on Cowley Road.',
     h1: 'Bed Bug Heat Treatment in Cowley & East Oxford',
@@ -122,7 +122,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     postcode: 'OX2',
     zoneLabel: 'West Oxford · OX2',
     responseTime: '20 mins',
-    metaTitle: 'Bed Bug Heat Treatment Botley & West Oxford (OX2) | Oxford Thermal',
+    metaTitle: 'Bed Bug Heat Treatment Botley & West Oxford (OX2) | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Trusted bed bug heat treatment in Botley, Osney Island & West Oxford (OX2). Chemical-free single-day elimination near Botley Road with 12-week cover.',
     h1: 'Bed Bug Heat Treatment in Botley & West Oxford',
@@ -146,7 +146,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     postcode: 'OX3',
     zoneLabel: 'North-East Oxford · OX3',
     responseTime: '30 mins',
-    metaTitle: 'Bed Bug Heat Treatment Marston Oxford (OX3) | Oxford Thermal',
+    metaTitle: 'Bed Bug Heat Treatment Marston Oxford (OX3) | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Chemical-free bed bug heat treatment in Marston & New Marston, Oxford (OX3). Safe for children & pets, completed in one visit with 12-week guarantee.',
     h1: 'Bed Bug Heat Treatment in Marston & New Marston',
@@ -170,7 +170,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     postcode: 'OX4',
     zoneLabel: 'South Oxford · OX4',
     responseTime: '30 mins',
-    metaTitle: 'Bed Bug Heat Treatment Iffley & Rose Hill Oxford (OX4) | Oxford Thermal',
+    metaTitle: 'Bed Bug Heat Treatment Iffley & Rose Hill Oxford (OX4) | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Professional bed bug heat treatment in Iffley Village, Iffley Road & Rose Hill, Oxford (OX4). Single-visit heritage-safe thermal control with warranty.',
     h1: 'Bed Bug Heat Treatment in Iffley & Rose Hill',
@@ -194,7 +194,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     postcode: 'OX2',
     zoneLabel: 'North Oxford · OX2',
     responseTime: '30 mins',
-    metaTitle: 'Bed Bug Heat Treatment Wolvercote & Cutteslowe (OX2) | Oxford Thermal',
+    metaTitle: 'Bed Bug Heat Treatment Wolvercote & Cutteslowe (OX2) | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Reliable bed bug heat treatment in Wolvercote and Cutteslowe, Oxford (OX2). One-day thermal elimination with unmarked vehicles & 12-week warranty.',
     h1: 'Bed Bug Heat Treatment in Wolvercote & Cutteslowe',

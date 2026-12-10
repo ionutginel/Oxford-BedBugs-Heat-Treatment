@@ -41,16 +41,16 @@ export function HomePage() {
   const featuredPosts = BLOG_POSTS.slice(0, 3);
 
   return (
-    <div className="bg-white text-slate-900">
-      {/* 1. HERO + BEDBUG HEAT TREATMENT */}
-      <section id="heat-treatment" className="border-b border-slate-200 bg-white pt-10 pb-16 sm:pt-14 sm:pb-20">
+    <div className="bg-white text-[#012555]">
+      {/* 1. HERO */}
+      <section className="border-b border-slate-200 bg-white pt-10 pb-16 sm:pt-14 sm:pb-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-sm font-medium text-[#C2410C]">
+              <p className="text-sm font-semibold text-[#e10c0f]">
                 Oxford & Oxfordshire (OX1–OX4) · Chemical-Free · Single Visit
               </p>
-              <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl leading-[1.1]">
+              <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#012555] sm:text-5xl leading-[1.1]">
                 Bed Bug Heat Treatment in Oxford — Eradicated in One Visit
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -66,7 +66,7 @@ export function HomePage() {
                     e.preventDefault();
                     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2410C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#9A3412] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#e10c0f] px-6 py-3 text-sm font-semibold text-white hover:bg-[#b80a0d] transition-colors whitespace-nowrap"
                 >
                   <span>Book Same-Day Survey</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -77,7 +77,7 @@ export function HomePage() {
                     e.preventDefault();
                     document.getElementById('prices')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-[#012555] hover:bg-slate-50 transition-colors whitespace-nowrap"
                 >
                   View Oxford Prices
                 </a>
@@ -96,7 +96,7 @@ export function HomePage() {
               <div className="h-full min-h-[280px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                 <img
                   src="/src/assets/images/hero_heat_machine_1796819964669.jpg"
-                  alt="Oxford Thermal technician calibrating a commercial industrial bed bug heat treatment machine with insulated thermal ducting in an Oxford bedroom"
+                  alt="Oxfordshire Bed Bugs Control technician calibrating a commercial industrial bed bug heat treatment machine with insulated thermal ducting in an Oxford bedroom"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-center"
                 />
@@ -107,19 +107,19 @@ export function HomePage() {
           {/* 4-column Proof Strip */}
           <div className="mt-12 grid grid-cols-2 gap-4 border-t border-slate-200 pt-8 sm:grid-cols-4 sm:gap-8">
             <div>
-              <p className="font-mono text-2xl font-bold text-slate-900 tabular-nums sm:text-3xl">56°C</p>
+              <p className="font-mono text-2xl font-bold text-[#012555] tabular-nums sm:text-3xl">56°C</p>
               <p className="mt-1 text-sm text-slate-600">Lethal convective core heat</p>
             </div>
             <div>
-              <p className="font-mono text-2xl font-bold text-slate-900 tabular-nums sm:text-3xl">1 Visit</p>
+              <p className="font-mono text-2xl font-bold text-[#012555] tabular-nums sm:text-3xl">1 Visit</p>
               <p className="mt-1 text-sm text-slate-600">100% egg, nymph & adult kill</p>
             </div>
             <div>
-              <p className="font-mono text-2xl font-bold text-slate-900 tabular-nums sm:text-3xl">12 Weeks</p>
+              <p className="font-mono text-2xl font-bold text-[#012555] tabular-nums sm:text-3xl">12 Weeks</p>
               <p className="mt-1 text-sm text-slate-600">Written clearance guarantee</p>
             </div>
             <div>
-              <p className="font-mono text-2xl font-bold text-slate-900 tabular-nums sm:text-3xl">Unmarked</p>
+              <p className="font-mono text-2xl font-bold text-[#012555] tabular-nums sm:text-3xl">Unmarked</p>
               <p className="mt-1 text-sm text-slate-600">Discreet Oxford fleet vans</p>
             </div>
           </div>
@@ -127,11 +127,11 @@ export function HomePage() {
       </section>
 
       {/* HOW BEDBUG HEAT TREATMENT WORKS */}
-      <section className="border-b border-[#243E61] bg-[#13263E] py-16 text-white sm:py-20">
+      <section id="heat-treatment" className="scroll-mt-16 border-b border-[#1a4d8f] bg-[#012555] py-16 text-white sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-xl border border-[#2D4D76] bg-[#1B3352]">
+              <div className="overflow-hidden rounded-xl border border-[#1a4d8f] bg-[#06326b]">
                 <img
                   src="/src/assets/images/process_thermal_monitoring_1796816456313.jpg"
                   alt="Technician inspecting bedroom skirting board with thermal imaging camera in Oxford"
@@ -139,7 +139,7 @@ export function HomePage() {
                   referrerPolicy="no-referrer"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <div className="border-t border-[#2D4D76] p-5">
+                <div className="border-t border-[#1a4d8f] p-5">
                   <p className="text-sm font-semibold tracking-[0.01em] text-white">Real-Time Wireless Telemetry</p>
                   <p className="mt-1 text-sm text-slate-200">
                     Up to 10 wireless thermal probes verify deep mattress seams, timber bed joints, and skirting
@@ -151,7 +151,7 @@ export function HomePage() {
 
             <div className="lg:col-span-7 space-y-6">
               <div>
-                <p className="text-sm font-medium text-orange-300">How Thermal Remediation Works</p>
+                <p className="text-sm font-medium text-red-300">How Thermal Remediation Works</p>
                 <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
                   Engineered to Reach Every Hiding Place in One Afternoon
                 </h2>
@@ -190,9 +190,9 @@ export function HomePage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.35, delay: index * 0.06 }}
-                    className="rounded-xl border border-[#2D4D76] bg-[#1B3352] p-5"
+                    className="rounded-xl border border-[#1a4d8f] bg-[#06326b] p-5"
                   >
-                    <p className="font-mono text-xs font-semibold text-orange-300 tabular-nums">{step.num}.</p>
+                    <p className="font-mono text-xs font-semibold text-red-300 tabular-nums">{step.num}.</p>
                     <h3 className="mt-1.5 text-base font-semibold tracking-[0.01em] text-white">{step.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-200">{step.text}</p>
                   </motion.div>
@@ -207,8 +207,8 @@ export function HomePage() {
       <section id="heat-vs-chemical" className="border-b border-slate-200 bg-white py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#C2410C]">Heat vs Chemical Comparison</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <p className="text-sm font-semibold text-[#e10c0f]">Heat vs Chemical Comparison</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
               Why Oxford Homeowners Choose Heat Over Chemical Sprays
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
@@ -221,10 +221,10 @@ export function HomePage() {
             <table className="w-full min-w-[680px] text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50">
-                  <th className="px-5 py-4 font-semibold text-slate-900">Comparison Factor</th>
-                  <th className="bg-orange-50/70 px-5 py-4 font-semibold text-slate-900">
+                  <th className="px-5 py-4 font-semibold text-[#012555]">Comparison Factor</th>
+                  <th className="bg-red-50/70 px-5 py-4 font-semibold text-[#012555]">
                     <span className="inline-flex items-center gap-2">
-                      <Flame className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
+                      <Flame className="h-4 w-4 text-[#e10c0f]" aria-hidden="true" />
                       56°C Thermal Heat Treatment
                     </span>
                   </th>
@@ -234,13 +234,13 @@ export function HomePage() {
               <tbody className="divide-y divide-slate-200">
                 {COMPARISON_ROWS.map((row) => (
                   <tr key={row.criterion} className="align-top">
-                    <td className="px-5 py-4 font-medium text-slate-900">{row.criterion}</td>
-                    <td className="bg-orange-50/30 px-5 py-4 text-slate-800">
+                    <td className="px-5 py-4 font-medium text-[#012555]">{row.criterion}</td>
+                    <td className="bg-red-50/30 px-5 py-4 text-slate-800">
                       <div className="flex items-start gap-2.5">
                         <Check className="mt-0.5 h-4 w-4 text-emerald-700 shrink-0" aria-hidden="true" />
                         <div>
-                          <p className="font-medium text-slate-900">{row.heat}</p>
-                          <p className="mt-0.5 text-xs text-[#C2410C]">{row.heatAdvantage}</p>
+                          <p className="font-medium text-[#012555]">{row.heat}</p>
+                          <p className="mt-0.5 text-xs font-medium text-[#e10c0f]">{row.heatAdvantage}</p>
                         </div>
                       </div>
                     </td>
@@ -258,8 +258,8 @@ export function HomePage() {
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
-              <div className="flex items-center gap-2.5 text-slate-900">
-                <Shield className="h-5 w-5 text-[#C2410C]" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 text-[#012555]">
+                <Shield className="h-5 w-5 text-[#e10c0f]" aria-hidden="true" />
                 <h3 className="text-lg font-semibold">Keep Your Mattresses & Upholstered Furniture</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
@@ -269,8 +269,8 @@ export function HomePage() {
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
-              <div className="flex items-center gap-2.5 text-slate-900">
-                <Thermometer className="h-5 w-5 text-[#C2410C]" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 text-[#012555]">
+                <Thermometer className="h-5 w-5 text-[#e10c0f]" aria-hidden="true" />
                 <h3 className="text-lg font-semibold">Zero Pesticides for Children, Pets & Asthma</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
@@ -286,8 +286,8 @@ export function HomePage() {
       <section id="prices" className="border-b border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#C2410C]">Transparent Oxford Pricing</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <p className="text-sm font-semibold text-[#e10c0f]">Transparent Oxford Pricing</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
               Fixed-Price Bed Bug Heat Treatment Packages
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
@@ -302,7 +302,7 @@ export function HomePage() {
               <div
                 key={tier.id}
                 className={`flex flex-col justify-between rounded-xl border bg-white p-6 ${
-                  tier.recommended ? 'border-[#C2410C] ring-1 ring-[#C2410C]' : 'border-slate-200'
+                  tier.recommended ? 'border-[#e10c0f] ring-1 ring-[#e10c0f]' : 'border-slate-200'
                 }`}
               >
                 <div>
@@ -310,8 +310,8 @@ export function HomePage() {
                     {tier.recommended ? 'Most Popular · ' : ''}
                     {tier.duration}
                   </p>
-                  <h3 className="mt-1.5 text-lg font-bold text-slate-900">{tier.title}</h3>
-                  <p className="mt-2 font-mono text-3xl font-bold text-slate-900 tabular-nums">
+                  <h3 className="mt-1.5 text-lg font-bold text-[#012555]">{tier.title}</h3>
+                  <p className="mt-2 font-mono text-3xl font-bold text-[#012555] tabular-nums">
                     {tier.priceDisplay}
                   </p>
                   <p className="mt-2 text-sm text-slate-600">{tier.subtitle}</p>
@@ -319,7 +319,7 @@ export function HomePage() {
                   <ul className="mt-5 space-y-2.5 border-t border-slate-200 pt-5 text-sm text-slate-700">
                     {tier.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-4 w-4 text-[#C2410C] shrink-0" aria-hidden="true" />
+                        <Check className="mt-0.5 h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -342,8 +342,8 @@ export function HomePage() {
                   }
                   className={`mt-6 inline-flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                     tier.recommended
-                      ? 'bg-[#C2410C] text-white hover:bg-[#9A3412]'
-                      : 'border border-slate-300 bg-white text-slate-900 hover:bg-slate-50'
+                      ? 'bg-[#e10c0f] text-white hover:bg-[#b80a0d]'
+                      : 'border border-slate-300 bg-white text-[#012555] hover:bg-slate-50'
                   }`}
                 >
                   Book This Package
@@ -357,7 +357,7 @@ export function HomePage() {
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-5">
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900">Instant Oxford Heat Treatment Estimator</h3>
+                  <h3 className="text-xl font-bold text-[#012555]">Instant Oxford Heat Treatment Estimator</h3>
                   <p className="mt-1 text-sm text-slate-600">
                     Configure your property layout to see heater capacity, sensor count, and estimated fixed fee.
                   </p>
@@ -372,7 +372,7 @@ export function HomePage() {
                       id="est-bedrooms"
                       value={quoteInput.bedrooms}
                       onChange={(e) => setQuoteInput((prev) => ({ ...prev, bedrooms: Number(e.target.value) }))}
-                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#012555]"
                     >
                       {[1, 2, 3, 4, 5, 6].map((n) => (
                         <option key={n} value={n}>
@@ -395,7 +395,7 @@ export function HomePage() {
                           propertyType: e.target.value as QuoteEstimateInput['propertyType'],
                         }))
                       }
-                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#012555]"
                     >
                       <option value="residential">Home / Flat</option>
                       <option value="hmo">Student HMO</option>
@@ -416,7 +416,7 @@ export function HomePage() {
                           severity: e.target.value as QuoteEstimateInput['severity'],
                         }))
                       }
-                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#012555]"
                     >
                       <option value="early">Early (1 bed area)</option>
                       <option value="moderate">Moderate (2+ spots)</option>
@@ -426,12 +426,12 @@ export function HomePage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-950 p-6 text-white">
-                <p className="text-xs font-medium text-slate-400">Estimated Fixed Price</p>
+              <div className="lg:col-span-5 rounded-xl border border-[#1a4d8f] bg-[#012555] p-6 text-white">
+                <p className="text-xs font-medium text-slate-300">Estimated Fixed Price</p>
                 <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-white" data-testid="estimator-price">
                   £{quoteResult.estimatedPriceGbp}
                 </p>
-                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300 font-mono tabular-nums">
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-200 font-mono tabular-nums">
                   <span>{quoteResult.durationHours}</span>
                   <span aria-hidden="true">·</span>
                   <span>{quoteResult.heatersDeployed} convective units</span>
@@ -452,7 +452,7 @@ export function HomePage() {
                       `Quote Estimator: ${quoteInput.bedrooms} bedrooms (${quoteInput.propertyType}, ${quoteInput.severity}) — Est. £${quoteResult.estimatedPriceGbp}`
                     )
                   }
-                  className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-[#C2410C] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#9A3412] transition-colors whitespace-nowrap"
+                  className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-[#e10c0f] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#b80a0d] transition-colors whitespace-nowrap"
                 >
                   Lock In This Estimate
                 </button>
@@ -463,11 +463,11 @@ export function HomePage() {
       </section>
 
       {/* 4. AREAS COVERED (OXFORD MICRO-ZONES) */}
-      <section id="areas-covered" className="border-b border-[#243E61] bg-[#13263E] py-20 text-white">
+      <section id="areas-covered" className="border-b border-[#1a4d8f] bg-[#012555] py-20 text-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-orange-300">Oxford Micro-Zone Coverage</p>
+              <p className="text-sm font-medium text-red-300">Oxford Micro-Zone Coverage</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Local Bed Bug Heat Treatment Across Oxford
               </h2>
@@ -478,7 +478,7 @@ export function HomePage() {
             </div>
             <Link
               to="/areas"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-300 hover:text-orange-200 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-300 hover:text-red-200 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
             >
               <span>All Oxford Areas Directory</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -498,19 +498,19 @@ export function HomePage() {
                     key={area.slug}
                     className={`flex flex-col justify-between rounded-xl border p-4 transition-colors ${
                       isSelected
-                        ? 'border-orange-400 bg-[#223F63]'
-                        : 'border-[#2D4D76] bg-[#1B3352] hover:border-[#416B9E]'
+                        ? 'border-[#e10c0f] bg-[#0a3c7d] ring-1 ring-[#e10c0f]'
+                        : 'border-[#1a4d8f] bg-[#06326b] hover:border-[#285da1]'
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
-                        <span className="font-mono font-semibold text-orange-300">{area.postcode}</span>
+                        <span className="font-mono font-semibold text-red-300">{area.postcode}</span>
                         <span className="font-mono tabular-nums">{area.responseTime}</span>
                       </div>
                       <h3 className="mt-1.5 text-base font-bold tracking-[0.01em] text-white">
                         <Link
                           to={`/areas/${area.slug}`}
-                          className="hover:text-orange-300 transition-colors"
+                          className="hover:text-red-300 transition-colors"
                           onMouseEnter={() => setSelectedArea(area)}
                         >
                           {area.name}
@@ -520,7 +520,7 @@ export function HomePage() {
                         {area.propertyProfile}
                       </p>
                     </div>
-                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#2D4D76] pt-3">
+                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#1a4d8f] pt-3">
                       <button
                         type="button"
                         onClick={() => setSelectedArea(area)}
@@ -530,7 +530,7 @@ export function HomePage() {
                       </button>
                       <Link
                         to={`/areas/${area.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-orange-300 hover:text-orange-200 hover:underline underline-offset-4"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-red-300 hover:text-red-200 hover:underline underline-offset-4"
                       >
                         <span>Local Guide</span>
                         <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -548,8 +548,8 @@ export function HomePage() {
       <section id="faqs" className="border-b border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <div className="text-center">
-            <p className="text-sm font-medium text-[#C2410C]">Frequently Asked Questions</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <p className="text-sm font-semibold text-[#e10c0f]">Frequently Asked Questions</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
               Everything You Need to Know Before Treatment
             </h2>
           </div>
@@ -565,10 +565,10 @@ export function HomePage() {
                     onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left hover:bg-slate-50/70 transition-colors"
                   >
-                    <span className="text-base font-semibold text-slate-900">{faq.question}</span>
+                    <span className="text-base font-semibold text-[#012555]">{faq.question}</span>
                     <ChevronDown
                       className={`h-5 w-5 text-slate-500 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#C2410C]' : ''
+                        isOpen ? 'rotate-180 text-[#e10c0f]' : ''
                       }`}
                       aria-hidden="true"
                     />
@@ -588,8 +588,8 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-[#C2410C]">Oxford Thermal Knowledge Base</p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              <p className="text-sm font-semibold text-[#e10c0f]">Oxfordshire Bed Bugs Control Knowledge Base</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
                 Guides on Bed Bug Heat Treatment & Prevention
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-600">
@@ -599,7 +599,7 @@ export function HomePage() {
             </div>
             <Link
               to="/blog"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#012555] hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
             >
               <span>View All Blog Guides</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -618,7 +618,7 @@ export function HomePage() {
                     <span aria-hidden="true">·</span>
                     <span>{post.readTime}</span>
                   </div>
-                  <h3 className="mt-2 text-lg font-bold text-slate-900 group-hover:text-[#C2410C] transition-colors">
+                  <h3 className="mt-2 text-lg font-bold text-[#012555] group-hover:text-[#e10c0f] transition-colors">
                     <Link to={`/blog/${post.slug}`}>{post.title}</Link>
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{post.excerpt}</p>
@@ -626,7 +626,7 @@ export function HomePage() {
 
                 <Link
                   to={`/blog/${post.slug}`}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#C2410C] hover:underline underline-offset-4"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#e10c0f] hover:underline underline-offset-4"
                 >
                   <span>Read Full Article</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

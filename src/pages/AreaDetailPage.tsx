@@ -13,11 +13,11 @@ export function AreaDetailPage() {
   if (!area) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
-        <h1 className="text-3xl font-bold text-slate-900">Oxford Area Not Found</h1>
+        <h1 className="text-3xl font-bold text-[#012555]">Oxford Area Not Found</h1>
         <p className="mt-3 text-slate-600">Browse all covered Oxford micro-zones below.</p>
         <Link
           to="/areas"
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-6 inline-flex items-center justify-center rounded-lg bg-[#e10c0f] px-5 py-2.5 text-sm font-semibold text-white"
         >
           View All Oxford Areas
         </Link>
@@ -44,14 +44,14 @@ export function AreaDetailPage() {
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-sm font-medium text-[#C2410C]">
+            <p className="text-sm font-medium text-[#e10c0f]">
               {area.zoneLabel} · {area.responseTime} average dispatch
             </p>
-            <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{area.h1}</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">{area.h1}</h1>
             <p className="text-base leading-relaxed text-slate-600">{area.heroSummary}</p>
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-2.5 text-sm">
-              <p className="font-semibold text-slate-900">Local Dispatch Profile — {area.name}</p>
+              <p className="font-semibold text-[#012555]">Local Dispatch Profile — {area.name}</p>
               <p className="text-slate-600">
                 <strong className="font-medium text-slate-800">Typical Properties:</strong> {area.propertyProfile}
               </p>
@@ -70,7 +70,7 @@ export function AreaDetailPage() {
                   e.preventDefault();
                   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9A3412] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#e10c0f] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#b80a0d] transition-colors whitespace-nowrap"
               >
                 <span>Book {area.name} Heat Treatment</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -92,13 +92,13 @@ export function AreaDetailPage() {
         {/* Unique Local Content */}
         <div className="mt-14 grid grid-cols-1 gap-8 border-t border-slate-200 pt-12 md:grid-cols-2">
           <div className="rounded-xl border border-slate-200 bg-white p-6">
-            <h2 className="text-xl font-bold text-slate-900">Bed Bug Challenges Specific to {area.name}</h2>
+            <h2 className="text-xl font-bold text-[#012555]">Bed Bug Challenges Specific to {area.name}</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.localChallenge}</p>
-            <h3 className="mt-5 text-sm font-semibold text-slate-900">Landmarks & Streets Covered</h3>
+            <h3 className="mt-5 text-sm font-semibold text-[#012555]">Landmarks & Streets Covered</h3>
             <ul className="mt-2 grid grid-cols-2 gap-2 text-sm text-slate-600">
               {area.landmarks.map((landmark) => (
                 <li key={landmark} className="flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#C2410C] shrink-0" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5 text-[#e10c0f] shrink-0" aria-hidden="true" />
                   <span>{landmark}</span>
                 </li>
               ))}
@@ -106,7 +106,7 @@ export function AreaDetailPage() {
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
-            <h2 className="text-xl font-bold text-slate-900">Our 56°C Thermal Process in {area.name}</h2>
+            <h2 className="text-xl font-bold text-[#012555]">Our 56°C Thermal Process in {area.name}</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.howWeTreat}</p>
             <ul className="mt-5 space-y-2 text-sm text-slate-700">
               {[
@@ -115,7 +115,7 @@ export function AreaDetailPage() {
                 '12-week written clearance guarantee across ' + area.postcode,
               ].map((bullet) => (
                 <li key={bullet} className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 text-[#C2410C] shrink-0" aria-hidden="true" />
+                  <Check className="mt-0.5 h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
                   <span>{bullet}</span>
                 </li>
               ))}
@@ -126,21 +126,21 @@ export function AreaDetailPage() {
         {/* Internal Linking: Nearby Oxford Micro-Zones & Related Guides */}
         <div className="mt-12 grid grid-cols-1 gap-8 border-t border-slate-200 pt-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="text-lg font-bold text-slate-900">Nearby Oxford Areas We Also Serve</h2>
+            <h2 className="text-lg font-bold text-[#012555]">Nearby Oxford Areas We Also Serve</h2>
             <div className="mt-4 space-y-3">
               {nearbyAreas.map((nearby) => (
                 <Link
                   key={nearby.slug}
                   to={`/areas/${nearby.slug}`}
-                  className="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3 text-sm hover:border-[#C2410C] transition-colors"
+                  className="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3 text-sm hover:border-[#e10c0f] transition-colors"
                 >
                   <div>
-                    <p className="font-semibold text-slate-900">{nearby.name}</p>
+                    <p className="font-semibold text-[#012555]">{nearby.name}</p>
                     <p className="text-xs text-slate-500">
                       {nearby.postcode} · {nearby.responseTime} dispatch
                     </p>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 text-[#e10c0f]" aria-hidden="true" />
                 </Link>
               ))}
             </div>
@@ -148,8 +148,8 @@ export function AreaDetailPage() {
 
           <div className="lg:col-span-7">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-slate-900">Recommended Guides for {area.name} Residents</h2>
-              <Link to="/blog" className="text-xs font-semibold text-[#C2410C] hover:underline">
+              <h2 className="text-lg font-bold text-[#012555]">Recommended Guides for {area.name} Residents</h2>
+              <Link to="/blog" className="text-xs font-semibold text-[#e10c0f] hover:underline">
                 All Blog Guides
               </Link>
             </div>
@@ -158,20 +158,20 @@ export function AreaDetailPage() {
                 <Link
                   key={post.slug}
                   to={`/blog/${post.slug}`}
-                  className="block rounded-lg border border-slate-200 p-4 hover:border-[#C2410C] transition-colors"
+                  className="block rounded-lg border border-slate-200 p-4 hover:border-[#e10c0f] transition-colors"
                 >
                   <p className="text-xs text-slate-500">
                     {post.category} · {post.readTime}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-slate-900">{post.title}</p>
+                  <p className="mt-1 text-sm font-semibold text-[#012555]">{post.title}</p>
                 </Link>
               ))}
             </div>
             <div className="mt-4 flex items-center gap-2 text-xs text-slate-500">
-              <ShieldCheck className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 text-[#e10c0f]" aria-hidden="true" />
               <span>
                 Comparing options? Read our{' '}
-                <Link to="/#heat-vs-chemical" className="font-medium text-[#C2410C] underline">
+                <Link to="/#heat-vs-chemical" className="font-medium text-[#e10c0f] underline">
                   Heat vs Chemical comparison
                 </Link>{' '}
                 before booking.

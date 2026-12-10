@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { SeoHead } from './components/SeoHead';
 import { AreaDetailPage } from './pages/AreaDetailPage';
 import { AreasIndexPage } from './pages/AreasIndexPage';
@@ -25,7 +26,7 @@ function AppShell() {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-slate-900">
+    <div className="flex min-h-screen flex-col bg-white text-[#012555]">
       <SeoHead pathname={location.pathname} />
       <Header />
       <main className="flex-1">
@@ -39,6 +40,7 @@ function AppShell() {
         </Routes>
       </main>
       <Footer />
+      <ScrollToTopButton />
     </div>
   );
 }

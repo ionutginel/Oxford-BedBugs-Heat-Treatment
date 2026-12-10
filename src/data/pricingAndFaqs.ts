@@ -156,7 +156,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'discreet-vans',
     question: 'Do you arrive in unmarked vehicles in Oxford?',
     answer:
-      'Yes. Every Oxford Thermal service van is completely plain and unmarked with no pest-control branding. Whether you manage a boutique hotel near Beaumont Street, a student HMO on Cowley Road, or a family terrace in Jericho, your privacy is fully protected.',
+      'Yes. Every Oxfordshire Bed Bugs Control service van is completely plain and unmarked with no pest-control branding. Whether you manage a boutique hotel near Beaumont Street, a student HMO on Cowley Road, or a family terrace in Jericho, your privacy is fully protected.',
   },
   {
     id: 'preparation',

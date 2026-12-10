@@ -89,7 +89,7 @@ export function buildLocalBusinessSchema(baseUrl: string): Record<string, unknow
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': `${baseUrl}/#localbusiness`,
-    name: 'Oxford Thermal Pest Control',
+    name: 'Oxfordshire Bed Bugs Control',
     url: baseUrl,
     telephone: '+44-1865-509-412',
     email: 'hello@oxfordthermal.co.uk',
@@ -156,7 +156,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
       })),
     };
     return {
-      title: 'Bed Bug Heat Treatment Oxford | Oxford Thermal',
+      title: 'Bed Bug Heat Treatment Oxford | Oxfordshire Bed Bugs Control',
       description:
         'Chemical-free bed bug heat treatment in Oxford. Single-visit thermal eradication across Jericho, Summertown, Headington & Cowley with a 12-week guarantee.',
       canonical: `${baseUrl}/`,
@@ -172,7 +172,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
       { name: 'Areas Covered', path: '/areas' },
     ];
     return {
-      title: 'Areas Covered in Oxford (OX1–OX4) | Oxford Thermal',
+      title: 'Areas Covered in Oxford (OX1–OX4) | Oxfordshire Bed Bugs Control',
       description:
         'Local bed bug heat treatment dispatch across Oxford micro-areas: Jericho, Summertown, Headington, Cowley, Botley, Marston, Iffley & Wolvercote.',
       canonical: `${baseUrl}/areas`,
@@ -198,7 +198,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         serviceType: 'Bed Bug Heat Treatment',
         provider: {
           '@type': 'LocalBusiness',
-          name: 'Oxford Thermal Pest Control',
+          name: 'Oxfordshire Bed Bugs Control',
           telephone: '+44-1865-509-412',
         },
         areaServed: {
@@ -236,7 +236,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
       { name: 'Blog', path: '/blog' },
     ];
     return {
-      title: 'Bed Bug Heat Treatment Guides & Advice | Oxford Thermal Blog',
+      title: 'Bed Bug Heat Treatment Guides | Oxfordshire Bed Bugs Control Blog',
       description:
         'Expert guides on 56°C bed bug heat treatment, chemical spray comparisons, mattress inspection, Oxford HMO compliance, and travel prevention.',
       canonical: `${baseUrl}/blog`,
@@ -268,7 +268,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         },
         publisher: {
           '@type': 'Organization',
-          name: 'Oxford Thermal Pest Control',
+          name: 'Oxfordshire Bed Bugs Control',
         },
         mainEntityOfPage: {
           '@type': 'WebPage',
@@ -288,8 +288,8 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
 
   const fallbackCrumbs: BreadcrumbItem[] = [{ name: 'Home', path: '/' }];
   return {
-    title: 'Page Not Found | Oxford Thermal',
-    description: 'The requested page could not be found on Oxford Thermal.',
+    title: 'Page Not Found | Oxfordshire Bed Bugs Control',
+    description: 'The requested page could not be found on Oxfordshire Bed Bugs Control.',
     canonical: `${baseUrl}/`,
     ogType: 'website',
     breadcrumbs: fallbackCrumbs,

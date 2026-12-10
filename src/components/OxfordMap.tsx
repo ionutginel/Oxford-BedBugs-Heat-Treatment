@@ -123,9 +123,9 @@ export function OxfordMap({ selectedSlug, onSelectArea, focusArea }: OxfordMapPr
                 cx={focusArea.mapPoint.x}
                 cy={focusArea.mapPoint.y}
                 r="52"
-                fill="#EA580C"
+                fill="#e10c0f"
                 fillOpacity="0.1"
-                stroke="#C2410C"
+                stroke="#e10c0f"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
@@ -134,7 +134,7 @@ export function OxfordMap({ selectedSlug, onSelectArea, focusArea }: OxfordMapPr
                 y1="255"
                 x2={focusArea.mapPoint.x}
                 y2={focusArea.mapPoint.y}
-                stroke="#C2410C"
+                stroke="#e10c0f"
                 strokeWidth="2"
                 strokeDasharray="5 4"
               />
@@ -155,10 +155,10 @@ export function OxfordMap({ selectedSlug, onSelectArea, focusArea }: OxfordMapPr
                 className="cursor-pointer"
                 onClick={() => onSelectArea?.(area)}
               >
-                {isSelected && <circle r="18" fill="#EA580C" fillOpacity="0.16" />}
+                {isSelected && <circle r="18" fill="#e10c0f" fillOpacity="0.16" />}
                 <circle
                   r={isSelected ? 8 : 6}
-                  fill={isSelected ? '#C2410C' : '#0F172A'}
+                  fill={isSelected ? '#e10c0f' : '#012555'}
                   stroke="#FFFFFF"
                   strokeWidth="2.5"
                 />
@@ -169,8 +169,8 @@ export function OxfordMap({ selectedSlug, onSelectArea, focusArea }: OxfordMapPr
                     width={pillWidth}
                     height="19"
                     rx="4"
-                    fill={isSelected ? '#0F172A' : '#FFFFFF'}
-                    stroke={isSelected ? '#0F172A' : '#CBD5E1'}
+                    fill={isSelected ? '#012555' : '#FFFFFF'}
+                    stroke={isSelected ? '#012555' : '#CBD5E1'}
                     strokeWidth="1"
                   />
                   <text
@@ -178,7 +178,7 @@ export function OxfordMap({ selectedSlug, onSelectArea, focusArea }: OxfordMapPr
                     y="1"
                     fontSize="11"
                     fontWeight={isSelected ? '700' : '500'}
-                    fill={isSelected ? '#FFFFFF' : '#1E293B'}
+                    fill={isSelected ? '#FFFFFF' : '#012555'}
                     fontFamily="DM Sans, sans-serif"
                   >
                     {area.name}
@@ -194,7 +194,7 @@ export function OxfordMap({ selectedSlug, onSelectArea, focusArea }: OxfordMapPr
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <MapPin className="h-3.5 w-3.5 text-[#C2410C]" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 text-[#e10c0f]" aria-hidden="true" />
               <span className="font-mono tabular-nums">
                 {activeArea.coordinates.lat.toFixed(4)}° N, {Math.abs(activeArea.coordinates.lng).toFixed(4)}° W
               </span>
@@ -206,7 +206,7 @@ export function OxfordMap({ selectedSlug, onSelectArea, focusArea }: OxfordMapPr
           {!focusArea && (
             <Link
               to={`/areas/${activeArea.slug}`}
-              className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center rounded-lg bg-[#012555] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#023578] transition-colors whitespace-nowrap shrink-0"
             >
               View {activeArea.name} Page
             </Link>
