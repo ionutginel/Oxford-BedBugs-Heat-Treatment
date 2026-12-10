@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
@@ -9,8 +9,9 @@ import { AreasIndexPage } from './pages/AreasIndexPage';
 import { BlogArticlePage } from './pages/BlogArticlePage';
 import { BlogIndexPage } from './pages/BlogIndexPage';
 import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
-function AppShell() {
+export function AppShell() {
   const location = useLocation();
 
   useEffect(() => {
@@ -36,7 +37,7 @@ function AppShell() {
           <Route path="/areas/:slug" element={<AreaDetailPage />} />
           <Route path="/blog" element={<BlogIndexPage />} />
           <Route path="/blog/:slug" element={<BlogArticlePage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <Footer />

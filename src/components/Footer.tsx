@@ -27,6 +27,8 @@ export function Footer() {
               <img
                 src="/assets/aistudio/logo_14b8adfc.png"
                 alt="Oxfordshire Bed Bugs Control"
+                width={300}
+                height={113}
                 referrerPolicy="no-referrer"
                 className="h-11 w-auto object-contain"
               />

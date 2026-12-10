@@ -23,6 +23,8 @@ export function BlogVisual({ post, priority = false }: BlogVisualProps) {
         <img
           src={post.image}
           alt={post.title}
+          width={1200}
+          height={896}
           loading={priority ? 'eager' : 'lazy'}
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}

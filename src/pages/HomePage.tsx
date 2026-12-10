@@ -77,7 +77,7 @@ export function HomePage() {
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 Professional bed bug inspection and complete multi-method eradication across Oxford. We deliver precision
-                dry steam, targeted BPCA chemical treatments, and 56°C whole-room heat programmes tailored to your room,
+                dry steam, targeted chemical treatments, and 56°C whole-room heat programmes tailored to your room,
                 home, or HMO—with fixed transparent prices and unmarked vehicles.
               </p>
 
@@ -106,7 +106,7 @@ export function HomePage() {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
-                <span>BPCA Certified Technicians</span>
+                <span>NPTA-member, BASIS PROMPT-registered technicians</span>
                 <span className="hidden sm:inline" aria-hidden="true">·</span>
                 <span className="font-mono tabular-nums">{COMPANY_PHONE}</span>
                 <span className="hidden sm:inline" aria-hidden="true">·</span>
@@ -117,8 +117,10 @@ export function HomePage() {
             <div className="lg:col-span-6">
               <div className="h-full min-h-[280px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                 <img
-                  src="/src/assets/images/hero_heat_machine_1796819964669.webp"
+                  src="/images/hero_heat_machine_1796819964669.webp"
                   alt="Oxfordshire Bed Bugs Control technician preparing commercial bed bug treatment equipment in an Oxford bedroom"
+                  width={1200}
+                  height={896}
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-center"
                 />
@@ -162,15 +164,17 @@ export function HomePage() {
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-slate-200">
                   Every property layout and infestation stage responds best to the right combination of methods. Unlike
-                  single-method contractors, Oxfordshire Bed Bugs Control performs commercial dry steam, BPCA residual
-                  chemical spraying, and 56°C convective heating in-house.
+                  single-method contractors, Oxfordshire Bed Bugs Control performs commercial dry steam, residual chemical
+                  treatment, and 56°C convective heating in-house.
                 </p>
               </div>
 
               <div className="overflow-hidden rounded-xl border border-[#1a4d8f] bg-[#06326b]">
                 <img
-                  src="/src/assets/images/process_thermal_monitoring_1796816456313.webp"
+                  src="/images/process_thermal_monitoring_1796816456313.webp"
                   alt="Technician inspecting bedroom skirting board and mattress perimeter in Oxford"
+                  width={1200}
+                  height={896}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className="aspect-[4/3] w-full object-cover"

@@ -4,14 +4,14 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
   {
     slug: 'oxford-bed-bug-inspection-what-technicians-check',
     title: 'What Happens During a £120 Bed Bug Inspection in Oxford?',
-    metaTitle: '£120 Bed Bug Inspection Oxford | Oxfordshire Bed Bugs Control',
+    metaTitle: '£120 Bed Bug Inspection | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Discover what our technicians check during a £120 bed bug inspection in Oxford—from mattress piping and bed slats to skirting boards across OX1–OX4.',
     category: 'Preparation',
     publishedAt: '2026-12-11',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '4 min read',
-    image: '/src/assets/images/blog_mattress_inspection_1796816456051.webp',
+    image: '/images/blog_mattress_inspection_1796816456051.webp',
     excerpt:
       'Unsure whether bites or dark flecks mean active bed bugs? See every step our technicians follow during a diagnostic £120 inspection across Oxford.',
     relatedAreaSlugs: ['jericho', 'summertown', 'headington'],
@@ -34,7 +34,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         heading: 'Clear Written Treatment Options with No VAT',
         paragraphs: [
           'At the end of the visit, you receive an exact room-by-room diagnosis, practical bedroom preparation notes, and transparent fixed pricing tailored to your property size. Every vehicle in our local Oxford fleet arrives unmarked so residential neighbours, tenants, or hotel guests never notice a pest-control visit.',
-          'Because Oxfordshire Bed Bugs Control delivers dry steam, targeted BPCA residual chemical spraying, and 56°C convective heat in-house, we recommend either a targeted Steam & Chemical visit (from £220 for 1 room) or a Heat, Steam & Chemical plan (from £650) with a 3-month written warranty on 1–4 bed plans—all strictly not subject to VAT.',
+          'Because Oxfordshire Bed Bugs Control delivers dry steam, targeted residual chemical spraying, and 56°C convective heat in-house, we recommend either a targeted Steam & Chemical visit (from £220 for 1 room) or a Heat, Steam & Chemical plan (from £650) with a 3-month written warranty on 1–4 bed plans—all strictly not subject to VAT.',
         ],
       },
     ],
@@ -87,7 +87,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-13',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '4 min read',
-    image: '/src/assets/images/blog_hotel_hospitality_1796816456057.webp',
+    image: '/images/blog_hotel_hospitality_1796816456057.webp',
     excerpt:
       'Oxford’s vibrant student and vintage markets make second-hand furniture popular—just make sure hidden bed bug eggs don’t hitch a free ride inside.',
     relatedAreaSlugs: ['cowley', 'headington', 'jericho'],
@@ -150,7 +150,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'Because surface vapour leaves zero lingering barrier once fabric cools down, relying on spot steaming alone can miss insects sheltering deeper inside hollow skirting boards or wall-floor junctions behind beds. Combining methods closes every escape path cleanly during one coordinated service.',
           'Using calibrated dry-steam attachments alongside wide upholstery nozzles ensures delicate fabrics, brass buttons, and memory foam layers suffer zero heat distortion while wiping out immediate surface populations on day one.',
-          'Oxfordshire Bed Bugs Control pairs 160°C+ dry steam directly with BPCA-approved residual chemical sprays around frames and skirting (£220 for 1 room; £420–£760 for 1–4 bed homes)—or combines all three with 56°C whole-room heat (£650–£1,650, no VAT) and a 3-month written warranty on 1–4 bed plans.',
+          'Oxfordshire Bed Bugs Control pairs 160°C+ dry steam directly with professional-use residual chemical sprays around frames and skirting (£220 for 1 room; £420–£760 for 1–4 bed homes)—or combines all three with 56°C whole-room heat (£650–£1,650, no VAT) and a 3-month written warranty on 1–4 bed plans.',
         ],
       },
     ],
@@ -167,14 +167,14 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     readTime: '5 min read',
     illustrationVariant: 'resistance',
     excerpt:
-      'Targeted BPCA-approved residual formulations keep working for weeks along timber frames and skirting boards—completing the job dry steam starts.',
+      'Targeted professional-use residual formulations keep working for weeks along timber frames and skirting boards—completing the job dry steam starts.',
     relatedAreaSlugs: ['cowley', 'iffley', 'marston'],
     sections: [
       {
         heading: 'Why Contact Knockdown Alone Needs Residual Support',
         paragraphs: [
           'Bed bugs spend roughly 90% of their lives wedged inside tight structural cracks away from light, emerging only every few days to feed on carbon dioxide and body warmth from sleepers. Even after careful dry steaming of the mattress and visible timber joints, unhatched eggs inside screw recesses or under skirting edges can emerge over the following week.',
-          'Applying professional, micro-encapsulated BPCA-approved insecticides creates an active microscopic barrier precisely along the travel corridors bed bugs must cross between walls, bed legs, and sleeping areas.',
+          'Applying professional, micro-encapsulated professional-use insecticides creates an active microscopic barrier precisely along the travel corridors bed bugs must cross between walls, bed legs, and sleeping areas.',
         ],
       },
       {
@@ -204,7 +204,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-16',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/hero_thermal_treatment_1796816454336.webp',
+    image: '/images/hero_thermal_treatment_1796816454336.webp',
     excerpt:
       'Can you treat just one affected bedroom for £220, or should you book a whole-home programme? Learn the clear signs technicians look for.',
     relatedAreaSlugs: ['headington', 'cowley', 'botley'],
@@ -213,7 +213,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         heading: 'When a Single-Room Treatment Is Safely Sufficient',
         paragraphs: [
           'If bites began within the last two to three weeks following hotel travel, you spotted bugs exclusively around one bed, and occupants in adjoining bedrooms or living rooms show zero activity, treating a single contained bedroom is completely practical.',
-          'Our 1-room options give Oxford residents clear flexibility: £220 for 1 visit using 160°C+ dry steam and BPCA residual chemical spraying, or £650 for 1 visit combining 56°C whole-room convective heat alongside steam and chemical—both completely free of VAT.',
+          'Our 1-room options give Oxford residents clear flexibility: £220 for 1 visit using 160°C+ dry steam and residual chemical spraying, or £650 for 1 visit combining 56°C whole-room convective heat alongside steam and chemical—both completely free of VAT.',
         ],
       },
       {
@@ -267,7 +267,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'Notice too that sealed spare beds kept untouched for months often surprise arriving relatives on Christmas or graduation weekends with sudden aggressive feeding bites within ten minutes of body warmth hitting the mattress.',
           'Even in unused rooms stocked with wrapped winter bedding or stored luggage, resting insects detect carbon dioxide fluctuations and floor vibrations immediately once anyone unpacks nearby.',
-          'Rather than waiting months in hope, targeted 160°C+ dry steam paired with persistent BPCA residual chemicals (from £220) or whole-room 56°C Heat, Steam & Chemical programmes (£650–£1,650, no VAT) eradicate dormant adults and unhatched eggs promptly across OX1–OX4.',
+          'Rather than waiting months in hope, targeted 160°C+ dry steam paired with persistent residual chemicals (from £220) or whole-room 56°C Heat, Steam & Chemical programmes (£650–£1,650, no VAT) eradicate dormant adults and unhatched eggs promptly across OX1–OX4.',
         ],
       },
     ],
@@ -360,7 +360,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-20',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/process_thermal_monitoring_1796816456313.webp',
+    image: '/images/process_thermal_monitoring_1796816456313.webp',
     excerpt:
       'Replacing an old mattress rarely fixes an established infestation—because up to 70% of colonies shelter in surrounding bedroom woodwork and fittings.',
     relatedAreaSlugs: ['jericho', 'iffley', 'summertown'],
@@ -424,7 +424,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'Once a certified encasement is installed neatly, leave it zipped permanently in place for at least twelve months and machine-wash only the regular outer cotton fitted sheets over top rather than breaking the zip seal prematurely.',
           'Avoid placing sharp timber slat splinters directly against the bottom zip track when lowering heavy pocket-sprung mattresses back onto slatted frames.',
-          'In Cowley student HMOs and Headington family lets, we recommend running professional 160°C+ dry steam, BPCA residual chemical, or 56°C thermal treatment first (VAT-free from £220) so the mattress and room frame are verified clean—then fitting durable white encasements afterwards for ongoing inspection visibility.',
+          'In Cowley student HMOs and Headington family lets, we recommend running professional 160°C+ dry steam, residual chemical, or 56°C thermal treatment first (VAT-free from £220) so the mattress and room frame are verified clean—then fitting durable white encasements afterwards for ongoing inspection visibility.',
         ],
       },
     ],
@@ -439,7 +439,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-22',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '4 min read',
-    image: '/src/assets/images/oxford_architectural_areas_1796816455190.webp',
+    image: '/images/oxford_architectural_areas_1796816455190.webp',
     excerpt:
       'Festive hotel stays, train journeys, and rotating spare-bedroom guests increase winter transfer risks—these quick precautions prevent surprise January bites.',
     relatedAreaSlugs: ['summertown', 'jericho', 'wolvercote'],
@@ -517,7 +517,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-24',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/hero_heat_machine_1796819964669.webp',
+    image: '/images/hero_heat_machine_1796819964669.webp',
     excerpt:
       'Hollow divan drawers and black under-bed dust cloths are favourite bed bug strongholds—learn how professional steam, chemical, and heat save your bed.',
     relatedAreaSlugs: ['headington', 'summertown', 'marston'],
@@ -532,7 +532,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
       {
         heading: 'How Our Technicians Access & Treat Complex Bed Frames',
         paragraphs: [
-          'During treatment, we pull out every divan drawer completely—treating outer drawer backings, runner rails, and base link bars—or lift hydraulic ottoman platforms upright so 160°C+ dry steam penetrates fabric staples and corner joints thoroughly. Where needed, BPCA residual sprays line internal timber perimeter joins once fabric surfaces dry.',
+          'During treatment, we pull out every divan drawer completely—treating outer drawer backings, runner rails, and base link bars—or lift hydraulic ottoman platforms upright so 160°C+ dry steam penetrates fabric staples and corner joints thoroughly. Where needed, residual sprays line internal timber perimeter joins once fabric surfaces dry.',
           'On our Heat, Steam & Chemical packages, wireless probes monitor air warmth inside closed storage cavities as convective fans circulate 56°C heat right through thick upholstery and wood frames.',
         ],
       },
@@ -635,7 +635,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-27',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '5 min read',
-    image: '/src/assets/images/blog_heat_vs_chemical_1796816456035.webp',
+    image: '/images/blog_heat_vs_chemical_1796816456035.webp',
     excerpt:
       'Escaping your bed to sleep on the downstairs sofa quickly pulls bed bugs into living-room upholstery—here is how technicians save your suite.',
     relatedAreaSlugs: ['summertown', 'wolvercote', 'botley'],
@@ -650,7 +650,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
       {
         heading: 'How Upholstered Lounge Suites Are Safely Treated in Place',
         paragraphs: [
-          'Fabric suites require delicate treatment so velvet, linen, or wool upholstery is never bleached or soaked. Our technicians remove every loose cushion, run 160°C+ dry steam slowly over interior cushion zips, spring deck seams, and armrest creases, then apply targeted BPCA residual sprays selectively along hidden timber base legs and rear skirt perimeters.',
+          'Fabric suites require delicate treatment so velvet, linen, or wool upholstery is never bleached or soaked. Our technicians remove every loose cushion, run 160°C+ dry steam slowly over interior cushion zips, spring deck seams, and armrest creases, then apply targeted residual sprays selectively along hidden timber base legs and rear skirt perimeters.',
           'In whole-home 56°C convective heat programmes, wireless sensors buried deep inside sofa seat backs ensure complete penetration right down to timber frames without warping upholstery.',
         ],
       },
@@ -723,7 +723,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         heading: 'Clearing Floor Perimeters & Under-Bed Boxes',
         paragraphs: [
           'Before our technician arrives for a Steam & Chemical appointment in Oxford, clearing clutter from underneath the bed and along bedroom skirting boards makes a huge practical difference. Bag stray shoes, backpacks, and loose papers neatly into sealed containers placed cleanly in the centre of the room or emptied for inspection.',
-          'Clear access allows low-pressure BPCA residual sprays to coat carpet-edge junctions, floorboard splits, and bed legs continuously without missing critical harbourages behind stacks of boxes.',
+          'Clear access allows low-pressure residual sprays to coat carpet-edge junctions, floorboard splits, and bed legs continuously without missing critical harbourages behind stacks of boxes.',
         ],
       },
       {
@@ -754,7 +754,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-30',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '4 min read',
-    image: '/src/assets/images/blog_mattress_inspection_1796816456051.webp',
+    image: '/images/blog_mattress_inspection_1796816456051.webp',
     excerpt:
       'Period cottages and riverside terraces in Oxford often see faint damp speckles too—discover how technicians instantly distinguish digested blood stains.',
     relatedAreaSlugs: ['botley', 'iffley', 'jericho'],
@@ -789,7 +789,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     title: 'Are Bed Bug Treatments Safe Around Cats, Dogs & Children in Oxford?',
     metaTitle: 'Pet & Family Safe Bed Bug Control | Oxford Safety Guide',
     metaDescription:
-      'Worried about cats, dogs, or toddlers during bed bug eradication? Learn our strict BPCA pet-safety protocols for Steam, Chemical, and 56°C Heat.',
+      'Worried about cats, dogs, or toddlers during bed bug eradication? Learn our strict HSE-compliant pet-safety protocols for Steam, Chemical, and 56°C Heat.',
     category: 'Preparation',
     publishedAt: '2026-12-31',
     author: 'Hannah Pritchard, Senior Technician',
@@ -834,7 +834,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2027-01-01',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '4 min read',
-    image: '/src/assets/images/blog_hotel_hospitality_1796816456057.webp',
+    image: '/images/blog_hotel_hospitality_1796816456057.webp',
     excerpt:
       'Nobody wants giant bug graphics parked outside a residential townhouse or boutique Oxford guesthouse. Here is how our stealth fleet works.',
     relatedAreaSlugs: ['summertown', 'jericho', 'wolvercote'],
@@ -923,7 +923,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         heading: 'Going Beyond Day-One Clearance on Full-Home Programmes',
         paragraphs: [
           'When bed bugs spread through multi-bedroom homes or shared Oxford HMOs, homeowners and landlords rightly look for total long-term assurance rather than crossing fingers after day one. That is why our 1-bed (£750), 2-bed (£1,050), 3-bed (£1,350), and 4-bed (£1,650) Heat, Steam & Chemical plans all include a dedicated follow-up visit and a 3-month written warranty.',
-          'Pairing 56°C whole-room convective heating with 160°C+ dry steam and BPCA residual chemical barriers targets every stage simultaneously on visit one.',
+          'Pairing 56°C whole-room convective heating with 160°C+ dry steam and residual chemical barriers targets every stage simultaneously on visit one.',
         ],
       },
       {
@@ -1033,7 +1033,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2027-01-06',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '4 min read',
-    image: '/src/assets/images/oxford_architectural_areas_1796816455190.webp',
+    image: '/images/oxford_architectural_areas_1796816455190.webp',
     excerpt:
       'High-frequency rail journeys, busy waiting rooms, and overnight work conferences require smart bag storage habits when coming home to Oxford.',
     relatedAreaSlugs: ['botley', 'jericho', 'summertown'],
@@ -1153,7 +1153,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2027-01-09',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/process_thermal_monitoring_1796816456313.webp',
+    image: '/images/process_thermal_monitoring_1796816456313.webp',
     excerpt:
       'Everything you need in one clear action list—from spotting the very first sign on mattress piping through confirmed bug-free nights.',
     relatedAreaSlugs: ['jericho', 'summertown', 'headington'],
@@ -1169,7 +1169,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         heading: 'Step 2: Match the Right In-House Treatment Plan to Your Property',
         paragraphs: [
           'Choose the exact intensity your home needs—all quoted upfront and not subject to VAT. Contained single rooms start at £220 for 1-visit Steam & Chemical (or £420–£760 for 1–4 bedroom properties), while severe, deep-cavity, or multi-room cases benefit from our triple-method Heat, Steam & Chemical plan (£650 for 1 room; £750–£1,650 for 1–4 bed homes with follow-up and a 3-month written warranty).',
-          'Because our specialists deliver dry steam, BPCA residual chemical barriers, and 56°C convective heat under one roof, every recommendation fits your true room layout without bias.',
+          'Because our specialists deliver dry steam, residual chemical barriers, and 56°C convective heat under one roof, every recommendation fits your true room layout without bias.',
           'Whether treating a compact Jericho terrace bedroom or a large multi-unit Headington HMO, technicians monitor temperatures and perimeter safety continuously until every sleeping surface tests clean.',
         ],
       },

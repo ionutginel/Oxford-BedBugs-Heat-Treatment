@@ -18,11 +18,12 @@ function upsertMeta(selector: string, attrName: 'name' | 'property', attrValue: 
 export function SeoHead({ pathname }: SeoHeadProps) {
   useEffect(() => {
     const origin =
-      typeof window !== 'undefined' ? window.location.origin : 'https://oxfordshirebedbugscontrol.co.uk';
+      typeof window !== 'undefined' ? window.location.origin : 'https://www.oxfordshirebedbugscontrol.co.uk';
     const meta = getRouteMeta(pathname, origin);
 
     document.title = meta.title;
     upsertMeta('meta[name="description"]', 'name', 'description', meta.description);
+    upsertMeta('meta[name="robots"]', 'name', 'robots', meta.robots);
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', meta.ogType);
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);

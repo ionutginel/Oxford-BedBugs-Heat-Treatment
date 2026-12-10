@@ -20,6 +20,8 @@ function BadgeImage({ badge, compact }: { badge: AccreditationBadge; compact?: b
     <img
       src={stage === 'primary' ? badge.url : badge.fallbackSrc}
       alt={badge.name}
+      width={180}
+      height={65}
       referrerPolicy="no-referrer"
       onError={() => setStage((prev) => (prev === 'primary' ? 'local' : 'text'))}
       className={

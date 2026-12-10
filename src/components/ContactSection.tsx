@@ -129,7 +129,17 @@ export function ContactSection({
                 <MapPin className="mt-0.5 h-5 w-5 text-[#e10c0f] shrink-0" aria-hidden="true" />
                 <div>
                   <p className="font-semibold text-[#012555]">Oxford Operations Depot</p>
-                  <p className="text-slate-600">Unit 4, Botley Road Enterprise Park, Oxford OX2 0AB</p>
+                  <p className="text-slate-600">
+                    Unit 4, Botley Road Enterprise Park, Oxford OX2 0AB{' '}
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=51.7524,-1.2782"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#e10c0f] hover:underline"
+                    >
+                      (Map)
+                    </a>
+                  </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">

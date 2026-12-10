@@ -1,5 +1,14 @@
 {
+  "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "oxfordshirebedbugscontrol.co.uk" }],
+      "destination": "https://www.oxfordshirebedbugscontrol.co.uk/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
@@ -10,7 +19,7 @@
       "destination": "/api/robots"
     },
     {
-      "source": "/((?!api/|assets/|src/assets/|google00b7beb096829b79\\.html).*)",
+      "source": "/((?!api/|assets/|images/|google00b7beb096829b79\\.html).*)",
       "destination": "/index.html"
     }
   ]

@@ -34,8 +34,10 @@ export function AreasIndexPage() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-xl border border-slate-200">
               <img
-                src="/src/assets/images/oxford_architectural_areas_1796816455190.webp"
+                src="/images/oxford_architectural_areas_1796816455190.webp"
                 alt="Classic honey-limestone residential street in Oxford served by unmarked thermal pest control vans"
+                width={1080}
+                height={603}
                 referrerPolicy="no-referrer"
                 className="aspect-[16/9] w-full object-cover"
               />

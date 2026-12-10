@@ -34,14 +34,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-bed-bug-heat-treatment-works-oxford',
     title: 'How Bed Bug Heat Treatment Works: The 56°C Thermal Science',
-    metaTitle: 'How Bed Bug Heat Treatment Works (56°C) | Oxfordshire Bed Bugs Control',
+    metaTitle: 'Bed Bug Heat Treatment (56°C) | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Discover how 56°C convective bed bug heat treatment eliminates adults, nymphs, and eggs in one visit across Oxford homes without toxic sprays.',
     category: 'Heat Science',
     publishedAt: '2026-11-14',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '4 min read',
-    image: '/src/assets/images/process_thermal_monitoring_1796816456313.webp',
+    image: '/images/process_thermal_monitoring_1796816456313.webp',
     excerpt:
       'A closer look at thermal lethality curves, wireless probe placement, and why controlled convective airflow kills every hidden bed bug egg in a single afternoon.',
     relatedAreaSlugs: ['jericho', 'summertown', 'headington'],
@@ -71,14 +71,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'heat-treatment-vs-chemical-sprays-bed-bugs',
     title: 'Steam & Chemical vs Heat, Steam & Chemical: Which Plan Fits Your Home?',
-    metaTitle: 'Steam & Chemical vs Heat Plans | Oxfordshire Bed Bugs Control',
+    metaTitle: 'Steam & Chemical vs Heat | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Compare Steam & Chemical against Heat, Steam & Chemical packages in Oxford. Learn when each bed bug method works best and view VAT-free prices.',
     category: 'Comparisons',
     publishedAt: '2026-11-10',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/blog_heat_vs_chemical_1796816456035.webp',
+    image: '/images/blog_heat_vs_chemical_1796816456035.webp',
     excerpt:
       'We deliver dry steam, chemical, and 56°C heat treatments in-house. Here is how to decide between Steam & Chemical and Heat, Steam & Chemical for your Oxford property.',
     relatedAreaSlugs: ['cowley', 'botley', 'jericho'],
@@ -86,7 +86,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'How Dry Steam and Residual Chemical Work Together',
         paragraphs: [
-          'Commercial dry steam and BPCA-approved residual chemical sprays complement each other effectively. High-temperature dry vapour immediately destroys adult bed bugs, nymphs, and surface eggs inside mattress seams, upholstered headboards, and slatted frames without soaking fabric or leaving chemical scents on sleeping surfaces.',
+          'Commercial dry steam and professional-use residual chemical sprays complement each other effectively. High-temperature dry vapour immediately destroys adult bed bugs, nymphs, and surface eggs inside mattress seams, upholstered headboards, and slatted frames without soaking fabric or leaving chemical scents on sleeping surfaces.',
           'Once steamed zones are dry, applying targeted micro-encapsulated residual insecticides around skirting boards, bed-frame joints, and perimeter floor junctions builds an active ongoing barrier. For single bedrooms (£220, 1 visit) and early-to-moderate 1–4 bedroom homes (£420–£760), Steam & Chemical provides rapid, cost-effective control.',
         ],
       },
@@ -109,14 +109,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'early-signs-of-bed-bugs-mattress-inspection',
     title: '7 Early Signs of Bed Bugs in Your Mattress, Bed Frame & Skirting',
-    metaTitle: '7 Early Signs of Bed Bugs in Beds | Oxfordshire Bed Bugs Control',
+    metaTitle: '7 Early Signs of Bed Bugs | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Spot bed bugs early in your Oxford home. Learn the 7 unmistakable signs on mattress seams, wooden slats, and skirting boards before an infestation spreads.',
     category: 'Heat Science',
     publishedAt: '2026-11-04',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '5 min read',
-    image: '/src/assets/images/blog_mattress_inspection_1796816456051.webp',
+    image: '/images/blog_mattress_inspection_1796816456051.webp',
     excerpt:
       'How to tell the difference between mosquito bites, carpet beetles, and true Cimex lectularius harbourages using a structured 5-minute torch inspection.',
     relatedAreaSlugs: ['summertown', 'marston', 'iffley'],
@@ -146,14 +146,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'bed-bug-heat-treatment-cost-oxford-guide',
     title: 'Bed Bug Treatment Prices in Oxford: Complete 2026 Non-VAT Guide',
-    metaTitle: 'Bed Bug Treatment Prices Oxford | Oxfordshire Bed Bugs Control',
+    metaTitle: 'Bed Bug Prices Oxford | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Transparent 2026 bed bug control prices in Oxford: £120 inspection, Steam & Chemical from £220, and Heat, Steam & Chemical from £650. Not subject to VAT.',
     category: 'Comparisons',
     publishedAt: '2026-10-28',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/hero_thermal_treatment_1796816454336.webp',
+    image: '/images/hero_thermal_treatment_1796816454336.webp',
     excerpt:
       'Full Oxford pricing across Inspection (£120), Steam & Chemical (£220–£760), and Heat, Steam & Chemical with 3-month warranty (£650–£1,650) — all prices not subject to VAT.',
     relatedAreaSlugs: ['jericho', 'cowley', 'headington'],
@@ -162,7 +162,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Fixed Oxford Pricing for Inspection and Steam & Chemical',
         paragraphs: [
           'If you need confirmation before committing to treatment, our diagnostic Oxford Bed Bug Inspection costs £120. Once bed bug activity is mapped, homeowners looking for an economical, high-precision treatment can book our Steam & Chemical programme—priced at £220 for 1 room (1 visit), £420 for a 1-bed property, £520 for a 2-bed home, £650 for a 3-bed house, and £760 for a 4-bed property.',
-          'Steam & Chemical pairs high-temperature dry vapour on mattress seams and upholstery with professional BPCA-approved residual chemical sprays along bed frames, skirting boards, and floor junctions. None of our prices are subject to VAT, meaning the quoted figure is final.',
+          'Steam & Chemical pairs high-temperature dry vapour on mattress seams and upholstery with professional professional-use residual chemical sprays along bed frames, skirting boards, and floor junctions. None of our prices are subject to VAT, meaning the quoted figure is final.',
         ],
       },
       {
@@ -184,7 +184,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'oxford-student-hmo-landlord-bed-bug-guide',
     title: 'Oxford Student Lets & HMOs: Rapid Bed Bug Clearance for Landlords',
-    metaTitle: 'Oxford Student HMO Bed Bug Treatment | Oxfordshire Bed Bugs Control',
+    metaTitle: 'Oxford Student HMO Bed Bugs | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Fast, discreet bed bug heat treatment for Oxford landlords and letting agents in Cowley, Headington & Jericho. Same-day HMO clearance certificates.',
     category: 'Landlords & Hotels',
@@ -222,7 +222,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'prepare-your-home-for-bed-bug-heat-treatment',
     title: 'How to Prepare Your Oxford Home for Bed Bug Heat Treatment',
-    metaTitle: 'Prepare Home for Bed Bug Heat Treatment | Oxfordshire Bed Bugs Control',
+    metaTitle: 'Prep for Heat Treatment | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Simple 5-step preparation checklist before your Oxford bed bug heat treatment. Learn what stays in the room, what to remove, and how to wash bedding.',
     category: 'Preparation',
@@ -260,14 +260,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'bed-bug-control-for-oxford-hotels-and-guesthouses',
     title: 'Discreet Bed Bug Heat Treatment for Oxford Hotels & B&Bs',
-    metaTitle: 'Hotel & B&B Bed Bug Treatment Oxford | Oxfordshire Bed Bugs Control',
+    metaTitle: 'Hotel & B&B Bed Bug Control | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Zero-downtime discreet bed bug heat treatment for Oxford hotels, college guest rooms & B&Bs. Return suites to paying guests the same evening.',
     category: 'Landlords & Hotels',
     publishedAt: '2026-10-08',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '5 min read',
-    image: '/src/assets/images/blog_hotel_hospitality_1796816456057.webp',
+    image: '/images/blog_hotel_hospitality_1796816456057.webp',
     excerpt:
       'Protect TripAdvisor ratings and eliminate room downtime across central Oxford hotels, Summertown guesthouses, and college conference accommodation.',
     relatedAreaSlugs: ['summertown', 'jericho', 'botley'],
@@ -298,7 +298,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'why-bed-bugs-resist-pyrethroid-chemical-sprays',
     title: 'Why Bed Bugs Resist Chemical Sprays — And Why Heat Never Fails',
-    metaTitle: 'Bed Bug Spray Resistance Explained | Oxfordshire Bed Bugs Control',
+    metaTitle: 'Bed Bug Spray Resistance | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Learn why modern bed bugs resist pyrethroid chemical sprays and supermarket foggers, and why 56°C thermal treatment achieves 100% biological eradication.',
     category: 'Heat Science',
@@ -336,7 +336,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'can-bed-bug-eggs-survive-diy-steamers',
     title: 'Why DIY Steamers & Sprays Fail to Kill Hidden Bed Bug Eggs',
-    metaTitle: 'Why DIY Steamers Fail on Bed Bug Eggs | Oxfordshire Bed Bugs Control',
+    metaTitle: 'DIY Steamers vs Bed Bug Eggs | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Considering a handheld steamer for bed bugs? Understand why spot steaming misses hidden eggs and how whole-room convective heat guarantees full elimination.',
     category: 'Heat Science',
@@ -374,14 +374,14 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'preventing-bed-bugs-after-travel-oxford-commuters',
     title: 'Preventing Bed Bugs After Travel: Practical Advice for Oxford Residents',
-    metaTitle: 'Preventing Bed Bugs After Travel | Oxfordshire Bed Bugs Control',
+    metaTitle: 'Bed Bug Travel Prevention | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Practical post-travel luggage checks for Oxford commuters, academics, and families to stop bed bugs entering your home from hotels, trains, and flights.',
     category: 'Preparation',
     publishedAt: '2026-09-14',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/oxford_architectural_areas_1796816455190.webp',
+    image: '/images/oxford_architectural_areas_1796816455190.webp',
     excerpt:
       'Five smart luggage habits when returning from international conferences or holidays—plus what to do if you suspect a hitchhiker in your suitcase.',
     relatedAreaSlugs: ['summertown', 'jericho', 'botley'],

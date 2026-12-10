@@ -46,6 +46,10 @@ function injectSeoIntoHtml(html: string, reqPath: string, baseUrl: string): stri
     `<meta name="description" content="${safeDesc}" />`
   );
   updated = updated.replace(
+    /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="robots" content="${meta.robots}" />`
+  );
+  updated = updated.replace(
     /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
     `<link rel="canonical" href="${safeCanonical}" />`
   );

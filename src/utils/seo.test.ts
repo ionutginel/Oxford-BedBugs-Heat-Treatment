@@ -98,24 +98,43 @@ test('robots.txt allows Googlebot and links to sitemap.xml', () => {
   assert.ok(txt.includes('Sitemap: https://oxfordshirebedbugscontrol.co.uk/sitemap.xml'));
 });
 
-test('getRouteMeta returns unique canonicals, titles, breadcrumbs, and schemas per route', () => {
-  const home = getRouteMeta('/', 'https://oxfordshirebedbugscontrol.co.uk');
-  const jericho = getRouteMeta('/areas/jericho', 'https://oxfordshirebedbugscontrol.co.uk');
-  const blogPost = getRouteMeta(
-    '/blog/how-bed-bug-heat-treatment-works-oxford',
-    'https://oxfordshirebedbugscontrol.co.uk'
-  );
+test('getRouteMeta returns unique canonicals, <=60 char titles, www defaults, noindex 404, and Botley Road geo', () => {
+  const home = getRouteMeta('/');
+  const areasIndex = getRouteMeta('/areas');
+  const blogIndex = getRouteMeta('/blog');
+  const jericho = getRouteMeta('/areas/jericho');
+  const blogPost = getRouteMeta('/blog/how-bed-bug-heat-treatment-works-oxford');
+  const missing = getRouteMeta('/does-not-exist');
 
   assert.equal(home.title, 'Bed Bug Control Oxford | Steam, Chemical & Heat from £220');
   assert.ok(home.title.length <= 60);
-  assert.equal(home.image, 'https://oxfordshirebedbugscontrol.co.uk/og-share.jpg');
+  assert.ok(areasIndex.title.length <= 60);
+  assert.ok(blogIndex.title.length <= 60);
+  assert.equal(home.canonical, 'https://www.oxfordshirebedbugscontrol.co.uk/');
+  assert.equal(home.image, 'https://www.oxfordshirebedbugscontrol.co.uk/og-share.jpg');
+  assert.equal(home.robots, 'index, follow');
+
+  const localBiz = home.schemas.find((s) => s['@type'] === 'LocalBusiness') as
+    | { geo?: { latitude?: number; longitude?: number } }
+    | undefined;
+  assert.equal(localBiz?.geo?.latitude, 51.7524);
+  assert.equal(localBiz?.geo?.longitude, -1.2782);
+
+  for (const area of OXFORD_AREAS) {
+    assert.ok(area.metaTitle.length <= 60, `Area title too long (${area.metaTitle.length}) on ${area.slug}`);
+  }
+  for (const post of BLOG_POSTS) {
+    assert.ok(post.metaTitle.length <= 60, `Blog title too long (${post.metaTitle.length}) on ${post.slug}`);
+  }
+
   assert.notEqual(home.title, jericho.title);
   assert.notEqual(jericho.title, blogPost.title);
-  assert.equal(jericho.canonical, 'https://oxfordshirebedbugscontrol.co.uk/areas/jericho');
-  assert.equal(jericho.image, 'https://oxfordshirebedbugscontrol.co.uk/og-share.jpg');
+  assert.equal(jericho.canonical, 'https://www.oxfordshirebedbugscontrol.co.uk/areas/jericho');
+  assert.equal(jericho.image, 'https://www.oxfordshirebedbugscontrol.co.uk/og-share.jpg');
   assert.equal(jericho.breadcrumbs.length, 3);
   assert.equal(blogPost.ogType, 'article');
   assert.ok(blogPost.schemas.some((s) => s['@type'] === 'BlogPosting'));
+  assert.equal(missing.robots, 'noindex, nofollow');
 });
 
 test('estimateBedBugQuote matches exact Oxford price list across Inspection, Steam & Chemical, and Heat plans', () => {

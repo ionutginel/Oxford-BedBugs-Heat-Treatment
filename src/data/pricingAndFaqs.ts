@@ -53,35 +53,35 @@ export const ACCREDITATION_BADGES: AccreditationBadge[] = [
     id: 'npta',
     name: 'NPTA — National Pest Technicians Association',
     role: 'NPTA Accredited Member',
-    url: 'https://pestcontrol24london.co.uk/wp-content/uploads/2025/11/NPTA.png',
+    url: '/assets/badges/npta.png',
     fallbackSrc: '/assets/badges/npta.png',
   },
   {
     id: 'basis-professional',
     name: 'BASIS Professional',
     role: 'BASIS Professional',
-    url: 'https://pestcontrol24london.co.uk/wp-content/uploads/2025/11/BASIS-Professional.png',
+    url: '/assets/badges/basis-professional.png',
     fallbackSrc: '/assets/badges/basis-professional.png',
   },
   {
     id: 'prompt',
     name: 'BASIS PROMPT Professional Pest Controllers Register',
     role: 'PROMPT Registered',
-    url: 'https://pestcontrol24london.co.uk/wp-content/uploads/2025/11/PROMPT-min.png',
+    url: '/assets/badges/prompt.png',
     fallbackSrc: '/assets/badges/prompt.png',
   },
   {
     id: 'think-wildlife',
     name: 'Think Wildlife — Campaign for Responsible Rodenticide Use',
-    role: 'Think Wildlife Certified',
-    url: 'https://pestcontrol24london.co.uk/wp-content/uploads/2025/11/Think-Wildlife-min.png',
+    role: 'Think Wildlife supporter',
+    url: '/assets/badges/think-wildlife.png',
     fallbackSrc: '/assets/badges/think-wildlife.png',
   },
   {
     id: 'axa',
     name: 'AXA XL Insurance Reinsurance',
     role: 'AXA Liability Insured',
-    url: 'https://pestcontrol24london.co.uk/wp-content/uploads/2025/11/AXA.png',
+    url: '/assets/badges/axa.png',
     fallbackSrc: '/assets/badges/axa.png',
   },
 ];
@@ -104,7 +104,7 @@ export const TREATMENT_METHODS: TreatmentMethod[] = [
     id: 'chemical',
     num: '02',
     name: 'Targeted Chemical Treatment',
-    temperatureOrType: 'BPCA-Approved Residuals',
+    temperatureOrType: 'Professional-use residual insecticides',
     summary:
       'Professional-grade micro-encapsulated insecticides applied carefully to bed frame joints, skirting perimeters, carpet edges, and hidden harbourages—creating a persistent active barrier that stops bugs emerging after treatment.',
     highlights: [
@@ -238,7 +238,7 @@ export const SERVICE_COMPARISON_ROWS: ServiceComparisonRow[] = [
   {
     factor: 'Methods Included',
     inspection: 'Visual, torch & crevice diagnostic inspection across beds and furniture',
-    steamChemical: 'High-temp dry steam + BPCA residual chemical barrier application',
+    steamChemical: 'High-temp dry steam + residual insecticide barrier',
     heatCombo: '56°C whole-room convective heat + dry steam + residual chemical barrier',
   },
   {
