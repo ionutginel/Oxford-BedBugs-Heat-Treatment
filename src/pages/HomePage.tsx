@@ -117,7 +117,7 @@ export function HomePage() {
             <div className="lg:col-span-6">
               <div className="h-full min-h-[280px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                 <img
-                  src="/src/assets/images/hero_heat_machine_1796819964669.jpg"
+                  src="/src/assets/images/hero_heat_machine_1796819964669.webp"
                   alt="Oxfordshire Bed Bugs Control technician preparing commercial bed bug treatment equipment in an Oxford bedroom"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-center"
@@ -169,7 +169,7 @@ export function HomePage() {
 
               <div className="overflow-hidden rounded-xl border border-[#1a4d8f] bg-[#06326b]">
                 <img
-                  src="/src/assets/images/process_thermal_monitoring_1796816456313.jpg"
+                  src="/src/assets/images/process_thermal_monitoring_1796816456313.webp"
                   alt="Technician inspecting bedroom skirting board and mattress perimeter in Oxford"
                   loading="lazy"
                   referrerPolicy="no-referrer"

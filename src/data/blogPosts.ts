@@ -41,7 +41,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-11-14',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '4 min read',
-    image: '/src/assets/images/process_thermal_monitoring_1796816456313.jpg',
+    image: '/src/assets/images/process_thermal_monitoring_1796816456313.webp',
     excerpt:
       'A closer look at thermal lethality curves, wireless probe placement, and why controlled convective airflow kills every hidden bed bug egg in a single afternoon.',
     relatedAreaSlugs: ['jericho', 'summertown', 'headington'],
@@ -78,7 +78,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-11-10',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/blog_heat_vs_chemical_1796816456035.jpg',
+    image: '/src/assets/images/blog_heat_vs_chemical_1796816456035.webp',
     excerpt:
       'We deliver dry steam, chemical, and 56°C heat treatments in-house. Here is how to decide between Steam & Chemical and Heat, Steam & Chemical for your Oxford property.',
     relatedAreaSlugs: ['cowley', 'botley', 'jericho'],
@@ -116,7 +116,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-11-04',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '5 min read',
-    image: '/src/assets/images/blog_mattress_inspection_1796816456051.jpg',
+    image: '/src/assets/images/blog_mattress_inspection_1796816456051.webp',
     excerpt:
       'How to tell the difference between mosquito bites, carpet beetles, and true Cimex lectularius harbourages using a structured 5-minute torch inspection.',
     relatedAreaSlugs: ['summertown', 'marston', 'iffley'],
@@ -153,7 +153,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-10-28',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/hero_thermal_treatment_1796816454336.jpg',
+    image: '/src/assets/images/hero_thermal_treatment_1796816454336.webp',
     excerpt:
       'Full Oxford pricing across Inspection (£120), Steam & Chemical (£220–£760), and Heat, Steam & Chemical with 3-month warranty (£650–£1,650) — all prices not subject to VAT.',
     relatedAreaSlugs: ['jericho', 'cowley', 'headington'],
@@ -267,7 +267,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-10-08',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '5 min read',
-    image: '/src/assets/images/blog_hotel_hospitality_1796816456057.jpg',
+    image: '/src/assets/images/blog_hotel_hospitality_1796816456057.webp',
     excerpt:
       'Protect TripAdvisor ratings and eliminate room downtime across central Oxford hotels, Summertown guesthouses, and college conference accommodation.',
     relatedAreaSlugs: ['summertown', 'jericho', 'botley'],
@@ -381,7 +381,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-09-14',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/oxford_architectural_areas_1796816455190.jpg',
+    image: '/src/assets/images/oxford_architectural_areas_1796816455190.webp',
     excerpt:
       'Five smart luggage habits when returning from international conferences or holidays—plus what to do if you suspect a hitchhiker in your suitcase.',
     relatedAreaSlugs: ['summertown', 'jericho', 'botley'],

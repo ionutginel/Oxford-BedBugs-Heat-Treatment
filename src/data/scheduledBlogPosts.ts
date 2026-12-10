@@ -11,7 +11,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-11',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '4 min read',
-    image: '/src/assets/images/blog_mattress_inspection_1796816456051.jpg',
+    image: '/src/assets/images/blog_mattress_inspection_1796816456051.webp',
     excerpt:
       'Unsure whether bites or dark flecks mean active bed bugs? See every step our technicians follow during a diagnostic £120 inspection across Oxford.',
     relatedAreaSlugs: ['jericho', 'summertown', 'headington'],
@@ -87,7 +87,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-13',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '4 min read',
-    image: '/src/assets/images/blog_hotel_hospitality_1796816456057.jpg',
+    image: '/src/assets/images/blog_hotel_hospitality_1796816456057.webp',
     excerpt:
       'Oxford’s vibrant student and vintage markets make second-hand furniture popular—just make sure hidden bed bug eggs don’t hitch a free ride inside.',
     relatedAreaSlugs: ['cowley', 'headington', 'jericho'],
@@ -204,7 +204,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-16',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/hero_thermal_treatment_1796816454336.jpg',
+    image: '/src/assets/images/hero_thermal_treatment_1796816454336.webp',
     excerpt:
       'Can you treat just one affected bedroom for £220, or should you book a whole-home programme? Learn the clear signs technicians look for.',
     relatedAreaSlugs: ['headington', 'cowley', 'botley'],
@@ -360,7 +360,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-20',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/process_thermal_monitoring_1796816456313.jpg',
+    image: '/src/assets/images/process_thermal_monitoring_1796816456313.webp',
     excerpt:
       'Replacing an old mattress rarely fixes an established infestation—because up to 70% of colonies shelter in surrounding bedroom woodwork and fittings.',
     relatedAreaSlugs: ['jericho', 'iffley', 'summertown'],
@@ -439,7 +439,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-22',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '4 min read',
-    image: '/src/assets/images/oxford_architectural_areas_1796816455190.jpg',
+    image: '/src/assets/images/oxford_architectural_areas_1796816455190.webp',
     excerpt:
       'Festive hotel stays, train journeys, and rotating spare-bedroom guests increase winter transfer risks—these quick precautions prevent surprise January bites.',
     relatedAreaSlugs: ['summertown', 'jericho', 'wolvercote'],
@@ -517,7 +517,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-24',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/hero_heat_machine_1796819964669.jpg',
+    image: '/src/assets/images/hero_heat_machine_1796819964669.webp',
     excerpt:
       'Hollow divan drawers and black under-bed dust cloths are favourite bed bug strongholds—learn how professional steam, chemical, and heat save your bed.',
     relatedAreaSlugs: ['headington', 'summertown', 'marston'],
@@ -635,7 +635,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-27',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '5 min read',
-    image: '/src/assets/images/blog_heat_vs_chemical_1796816456035.jpg',
+    image: '/src/assets/images/blog_heat_vs_chemical_1796816456035.webp',
     excerpt:
       'Escaping your bed to sleep on the downstairs sofa quickly pulls bed bugs into living-room upholstery—here is how technicians save your suite.',
     relatedAreaSlugs: ['summertown', 'wolvercote', 'botley'],
@@ -754,7 +754,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-30',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '4 min read',
-    image: '/src/assets/images/blog_mattress_inspection_1796816456051.jpg',
+    image: '/src/assets/images/blog_mattress_inspection_1796816456051.webp',
     excerpt:
       'Period cottages and riverside terraces in Oxford often see faint damp speckles too—discover how technicians instantly distinguish digested blood stains.',
     relatedAreaSlugs: ['botley', 'iffley', 'jericho'],
@@ -834,7 +834,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2027-01-01',
     author: 'Dr. Oliver Bennett, Thermal Lead',
     readTime: '4 min read',
-    image: '/src/assets/images/blog_hotel_hospitality_1796816456057.jpg',
+    image: '/src/assets/images/blog_hotel_hospitality_1796816456057.webp',
     excerpt:
       'Nobody wants giant bug graphics parked outside a residential townhouse or boutique Oxford guesthouse. Here is how our stealth fleet works.',
     relatedAreaSlugs: ['summertown', 'jericho', 'wolvercote'],
@@ -1033,7 +1033,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2027-01-06',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '4 min read',
-    image: '/src/assets/images/oxford_architectural_areas_1796816455190.jpg',
+    image: '/src/assets/images/oxford_architectural_areas_1796816455190.webp',
     excerpt:
       'High-frequency rail journeys, busy waiting rooms, and overnight work conferences require smart bag storage habits when coming home to Oxford.',
     relatedAreaSlugs: ['botley', 'jericho', 'summertown'],
@@ -1153,7 +1153,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
     publishedAt: '2027-01-09',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
-    image: '/src/assets/images/process_thermal_monitoring_1796816456313.jpg',
+    image: '/src/assets/images/process_thermal_monitoring_1796816456313.webp',
     excerpt:
       'Everything you need in one clear action list—from spotting the very first sign on mattress piping through confirmed bug-free nights.',
     relatedAreaSlugs: ['jericho', 'summertown', 'headington'],

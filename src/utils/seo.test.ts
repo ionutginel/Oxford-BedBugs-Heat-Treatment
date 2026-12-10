@@ -106,9 +106,13 @@ test('getRouteMeta returns unique canonicals, titles, breadcrumbs, and schemas p
     'https://oxfordshirebedbugscontrol.co.uk'
   );
 
+  assert.equal(home.title, 'Bed Bug Control Oxford | Steam, Chemical & Heat from £220');
+  assert.ok(home.title.length <= 60);
+  assert.equal(home.image, 'https://oxfordshirebedbugscontrol.co.uk/og-share.jpg');
   assert.notEqual(home.title, jericho.title);
   assert.notEqual(jericho.title, blogPost.title);
   assert.equal(jericho.canonical, 'https://oxfordshirebedbugscontrol.co.uk/areas/jericho');
+  assert.equal(jericho.image, 'https://oxfordshirebedbugscontrol.co.uk/og-share.jpg');
   assert.equal(jericho.breadcrumbs.length, 3);
   assert.equal(blogPost.ogType, 'article');
   assert.ok(blogPost.schemas.some((s) => s['@type'] === 'BlogPosting'));

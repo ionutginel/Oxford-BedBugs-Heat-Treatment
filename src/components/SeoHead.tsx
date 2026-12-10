@@ -27,8 +27,10 @@ export function SeoHead({ pathname }: SeoHeadProps) {
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);
     upsertMeta('meta[property="og:url"]', 'property', 'og:url', meta.canonical);
+    upsertMeta('meta[property="og:image"]', 'property', 'og:image', meta.image);
     upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
     upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
+    upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', meta.image);
 
     let canonicalEl = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalEl) {
