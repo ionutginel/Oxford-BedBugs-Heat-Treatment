@@ -4,6 +4,12 @@ import {
   getPublishedBlogPosts,
   getUkTodayDateString,
 } from '../data/blogPosts.ts';
+import {
+  BLOG_ILLUSTRATION_META,
+  OG_SHARE_IMAGE_META,
+  SITE_IMAGES,
+  getImageAssetMeta,
+} from '../data/images.ts';
 import { COMPANY_EMAIL, FAQ_ITEMS, INSPECTION_PRICE, PROPERTY_PRICE_ROWS } from '../data/pricingAndFaqs.ts';
 
 export interface BreadcrumbItem {
@@ -16,6 +22,8 @@ export interface RouteSeoMeta {
   description: string;
   canonical: string;
   image: string;
+  imageAlt: string;
+  imageDescription: string;
   robots: 'index, follow' | 'noindex, nofollow';
   ogType: 'website' | 'article';
   breadcrumbs: BreadcrumbItem[];
@@ -89,6 +97,23 @@ export function estimateBedBugQuote(input: QuoteEstimateInput): QuoteEstimateRes
   };
 }
 
+export function buildImageObjectSchema(
+  url: string,
+  alt: string,
+  description: string,
+  width: number,
+  height: number
+): Record<string, unknown> {
+  return {
+    '@type': 'ImageObject',
+    url,
+    width,
+    height,
+    caption: alt,
+    description,
+  };
+}
+
 export function buildLocalBusinessSchema(baseUrl: string): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -96,7 +121,13 @@ export function buildLocalBusinessSchema(baseUrl: string): Record<string, unknow
     '@id': `${baseUrl}/#localbusiness`,
     name: 'Oxfordshire Bed Bugs Control',
     url: baseUrl,
-    image: `${baseUrl}/og-share.jpg`,
+    image: buildImageObjectSchema(
+      `${baseUrl}/og-share.jpg`,
+      OG_SHARE_IMAGE_META.alt,
+      OG_SHARE_IMAGE_META.description,
+      OG_SHARE_IMAGE_META.width,
+      OG_SHARE_IMAGE_META.height
+    ),
     telephone: '+44-1865-575-112',
     email: COMPANY_EMAIL,
     priceRange: '£120–£1,650',
@@ -168,6 +199,8 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         'Bed bug treatments in Oxford using dry steam, chemical, and 56°C heat. Inspection £120, single-room Steam & Chemical £220, and 3-month warranty Heat packages.',
       canonical: `${baseUrl}/`,
       image: shareImage,
+      imageAlt: OG_SHARE_IMAGE_META.alt,
+      imageDescription: OG_SHARE_IMAGE_META.description,
       robots: 'index, follow',
       ogType: 'website',
       breadcrumbs,
@@ -186,6 +219,8 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         'Local steam, chemical, and heat bed bug treatments across Oxford: Jericho, Summertown, Headington, Cowley, Botley, Marston, Iffley & Wolvercote.',
       canonical: `${baseUrl}/areas`,
       image: shareImage,
+      imageAlt: SITE_IMAGES.oxfordArchitecturalAreas.alt,
+      imageDescription: SITE_IMAGES.oxfordArchitecturalAreas.description,
       robots: 'index, follow',
       ogType: 'website',
       breadcrumbs,
@@ -202,11 +237,20 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         { name: 'Areas Covered', path: '/areas' },
         { name: area.name, path: `/areas/${area.slug}` },
       ];
+      const areaImageAlt = `Oxfordshire Bed Bugs Control unmarked dispatch and treatment service in ${area.name}, Oxford (${area.postcode})`;
+      const areaImageDescription = `${area.name} (${area.postcode}) local bed bug dry steam, chemical, and 56°C heat treatment coverage by Oxfordshire Bed Bugs Control.`;
       const serviceSchema = {
         '@context': 'https://schema.org',
         '@type': 'Service',
         name: area.h1,
         serviceType: 'Bed Bug Steam, Chemical & Heat Treatment',
+        image: buildImageObjectSchema(
+          shareImage,
+          areaImageAlt,
+          areaImageDescription,
+          OG_SHARE_IMAGE_META.width,
+          OG_SHARE_IMAGE_META.height
+        ),
         provider: {
           '@type': 'LocalBusiness',
           name: 'Oxfordshire Bed Bugs Control',
@@ -235,6 +279,8 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         description: area.metaDescription,
         canonical: `${baseUrl}/areas/${area.slug}`,
         image: shareImage,
+        imageAlt: areaImageAlt,
+        imageDescription: areaImageDescription,
         robots: 'index, follow',
         ogType: 'website',
         breadcrumbs,
@@ -254,6 +300,8 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         'Expert Oxford guides on steam, chemical, and 56°C heat bed bug treatments, transparent pricing, mattress checks, HMO compliance, and preparation.',
       canonical: `${baseUrl}/blog`,
       image: shareImage,
+      imageAlt: SITE_IMAGES.blogMattressInspection.alt,
+      imageDescription: SITE_IMAGES.blogMattressInspection.description,
       robots: 'index, follow',
       ogType: 'website',
       breadcrumbs,
@@ -270,12 +318,39 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         { name: 'Blog', path: '/blog' },
         { name: post.title, path: `/blog/${post.slug}` },
       ];
+      const postAssetMeta = post.image ? getImageAssetMeta(post.image) : undefined;
+      const variantMeta = post.illustrationVariant
+        ? BLOG_ILLUSTRATION_META[post.illustrationVariant]
+        : undefined;
+      const postImageAlt =
+        post.imageAlt ?? postAssetMeta?.alt ?? variantMeta?.alt ?? OG_SHARE_IMAGE_META.alt;
+      const postImageDescription =
+        post.imageDescription ??
+        postAssetMeta?.description ??
+        variantMeta?.description ??
+        post.metaDescription;
+      const schemaImage = post.image
+        ? buildImageObjectSchema(
+            `${baseUrl}${post.image}`,
+            postImageAlt,
+            postImageDescription,
+            postAssetMeta?.width ?? 1200,
+            postAssetMeta?.height ?? 896
+          )
+        : buildImageObjectSchema(
+            shareImage,
+            postImageAlt,
+            postImageDescription,
+            OG_SHARE_IMAGE_META.width,
+            OG_SHARE_IMAGE_META.height
+          );
+
       const articleSchema = {
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
         headline: post.title,
         description: post.metaDescription,
-        image: shareImage,
+        image: schemaImage,
         datePublished: post.publishedAt,
         dateModified: post.publishedAt,
         author: {
@@ -296,6 +371,8 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         description: post.metaDescription,
         canonical: `${baseUrl}/blog/${post.slug}`,
         image: shareImage,
+        imageAlt: postImageAlt,
+        imageDescription: postImageDescription,
         robots: 'index, follow',
         ogType: 'article',
         breadcrumbs,
@@ -310,6 +387,8 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
     description: 'The requested page could not be found on Oxfordshire Bed Bugs Control.',
     canonical: `${baseUrl}/`,
     image: shareImage,
+    imageAlt: OG_SHARE_IMAGE_META.alt,
+    imageDescription: OG_SHARE_IMAGE_META.description,
     robots: 'noindex, nofollow',
     ogType: 'website',
     breadcrumbs: fallbackCrumbs,

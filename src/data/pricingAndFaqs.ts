@@ -39,9 +39,13 @@ export interface FaqItem {
 export interface AccreditationBadge {
   id: string;
   name: string;
+  alt: string;
+  description: string;
   role: string;
   url: string;
   fallbackSrc: string;
+  width: number;
+  height: number;
 }
 
 export const COMPANY_PHONE = '01865 575 112';
@@ -52,37 +56,62 @@ export const ACCREDITATION_BADGES: AccreditationBadge[] = [
   {
     id: 'npta',
     name: 'NPTA — National Pest Technicians Association',
+    alt: 'NPTA National Pest Technicians Association accredited member badge',
+    description:
+      'Official National Pest Technicians Association membership confirming audited UK residential and commercial pest control standards.',
     role: 'NPTA Accredited Member',
     url: '/assets/badges/npta.png',
     fallbackSrc: '/assets/badges/npta.png',
+    width: 180,
+    height: 65,
   },
   {
     id: 'basis-professional',
     name: 'BASIS Professional',
+    alt: 'BASIS Professional pesticide safety accreditation badge',
+    description:
+      'BASIS Professional qualification certifying safe, compliant storage, transport, and targeted application of public health insecticides.',
     role: 'BASIS Professional',
     url: '/assets/badges/basis-professional.png',
     fallbackSrc: '/assets/badges/basis-professional.png',
+    width: 390,
+    height: 140,
   },
   {
     id: 'prompt',
     name: 'BASIS PROMPT Professional Pest Controllers Register',
+    alt: 'BASIS PROMPT Professional Pest Controllers Register badge',
+    description:
+      'Active enrolment on the BASIS PROMPT Register requiring verified continuing professional development in bed bug biology and treatment.',
     role: 'PROMPT Registered',
     url: '/assets/badges/prompt.png',
     fallbackSrc: '/assets/badges/prompt.png',
+    width: 390,
+    height: 140,
   },
   {
     id: 'think-wildlife',
     name: 'Think Wildlife — Campaign for Responsible Rodenticide Use',
+    alt: 'Think Wildlife environmental stewardship supporter logo',
+    description:
+      'Supporter of the Think Wildlife Campaign promoting targeted low-impact pest treatments and strict environmental care across Oxfordshire.',
     role: 'Think Wildlife supporter',
     url: '/assets/badges/think-wildlife.png',
     fallbackSrc: '/assets/badges/think-wildlife.png',
+    width: 390,
+    height: 140,
   },
   {
     id: 'axa',
     name: 'AXA XL Insurance Reinsurance',
+    alt: 'AXA Public Liability Insurance badge',
+    description:
+      'Comprehensive AXA public liability insurance covering residential homes, student HMOs, and hospitality venues during treatment.',
     role: 'AXA Liability Insured',
     url: '/assets/badges/axa.png',
     fallbackSrc: '/assets/badges/axa.png',
+    width: 390,
+    height: 140,
   },
 ];
 

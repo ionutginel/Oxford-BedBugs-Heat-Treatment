@@ -35,6 +35,7 @@ function injectSeoIntoHtml(html: string, reqPath: string, baseUrl: string): stri
   const safeDesc = escapeHtmlAttr(meta.description);
   const safeCanonical = escapeHtmlAttr(meta.canonical);
   const safeImage = escapeHtmlAttr(meta.image);
+  const safeImageAlt = escapeHtmlAttr(meta.imageAlt);
   const schemasJson = meta.schemas
     .map((schema) => `<script type="application/ld+json">${JSON.stringify(schema)}</script>`)
     .join('\n    ');
@@ -74,6 +75,10 @@ function injectSeoIntoHtml(html: string, reqPath: string, baseUrl: string): stri
     `<meta property="og:image" content="${safeImage}" />`
   );
   updated = updated.replace(
+    /<meta\s+[^>]*?property="og:image:alt"[^>]*?\/?>/i,
+    `<meta property="og:image:alt" content="${safeImageAlt}" />`
+  );
+  updated = updated.replace(
     /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="twitter:title" content="${safeTitle}" />`
   );
@@ -84,6 +89,10 @@ function injectSeoIntoHtml(html: string, reqPath: string, baseUrl: string): stri
   updated = updated.replace(
     /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="twitter:image" content="${safeImage}" />`
+  );
+  updated = updated.replace(
+    /<meta\s+[^>]*?name="twitter:image:alt"[^>]*?\/?>/i,
+    `<meta name="twitter:image:alt" content="${safeImageAlt}" />`
   );
 
   return updated.replace('</head>', `    ${schemasJson}\n  </head>`);

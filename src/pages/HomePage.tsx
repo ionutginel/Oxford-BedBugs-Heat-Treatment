@@ -8,6 +8,7 @@ import { ContactSection } from '../components/ContactSection';
 import { OxfordMap } from '../components/OxfordMap';
 import { OXFORD_AREAS, type OxfordArea } from '../data/areas';
 import { getPublishedBlogPosts } from '../data/blogPosts';
+import { SITE_IMAGES } from '../data/images';
 import {
   COMPANY_PHONE,
   FAQ_ITEMS,
@@ -115,16 +116,26 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="h-full min-h-[280px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                <img
-                  src="/images/hero_heat_machine_1796819964669.webp"
-                  alt="Oxfordshire Bed Bugs Control technician preparing commercial bed bug treatment equipment in an Oxford bedroom"
-                  width={1200}
-                  height={896}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
+              <figure className="h-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 flex flex-col">
+                <div className="flex-1 min-h-[260px] overflow-hidden bg-slate-100">
+                  <img
+                    src={SITE_IMAGES.heroHeatMachine.src}
+                    alt={SITE_IMAGES.heroHeatMachine.alt}
+                    title={SITE_IMAGES.heroHeatMachine.description}
+                    aria-describedby="home-hero-photo-desc"
+                    width={SITE_IMAGES.heroHeatMachine.width}
+                    height={SITE_IMAGES.heroHeatMachine.height}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
+                <figcaption
+                  id="home-hero-photo-desc"
+                  className="border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-xs leading-relaxed text-slate-600"
+                >
+                  {SITE_IMAGES.heroHeatMachine.description}
+                </figcaption>
+              </figure>
             </div>
           </div>
 
@@ -169,26 +180,27 @@ export function HomePage() {
                 </p>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-[#1a4d8f] bg-[#06326b]">
+              <figure className="overflow-hidden rounded-xl border border-[#1a4d8f] bg-[#06326b]">
                 <img
-                  src="/images/process_thermal_monitoring_1796816456313.webp"
-                  alt="Technician inspecting bedroom skirting board and mattress perimeter in Oxford"
-                  width={1200}
-                  height={896}
+                  src={SITE_IMAGES.processThermalMonitoring.src}
+                  alt={SITE_IMAGES.processThermalMonitoring.alt}
+                  title={SITE_IMAGES.processThermalMonitoring.description}
+                  aria-describedby="home-process-photo-desc"
+                  width={SITE_IMAGES.processThermalMonitoring.width}
+                  height={SITE_IMAGES.processThermalMonitoring.height}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <div className="border-t border-[#1a4d8f] p-5">
+                <figcaption id="home-process-photo-desc" className="border-t border-[#1a4d8f] p-5">
                   <p className="text-sm font-semibold tracking-[0.01em] text-white">
                     Targeted Multi-Method Eradication
                   </p>
                   <p className="mt-1 text-sm text-slate-200">
-                    Combining dry steam on fabrics, residual chemical around frames and skirting, and calibrated room
-                    heat eliminates both exposed insects and deeply hidden eggs.
+                    {SITE_IMAGES.processThermalMonitoring.description}
                   </p>
-                </div>
-              </div>
+                </figcaption>
+              </figure>
             </div>
 
             <div className="lg:col-span-7 space-y-5">

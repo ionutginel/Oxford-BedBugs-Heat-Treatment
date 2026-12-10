@@ -17,6 +17,8 @@ export interface BlogPost {
   author: string;
   readTime: string;
   image?: string;
+  imageAlt?: string;
+  imageDescription?: string;
   illustrationVariant?: 'hmo' | 'prep' | 'resistance' | 'steam';
   excerpt: string;
   sections: BlogSection[];

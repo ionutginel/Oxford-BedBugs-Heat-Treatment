@@ -5,6 +5,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactSection } from '../components/ContactSection';
 import { OxfordMap } from '../components/OxfordMap';
 import { OXFORD_AREAS, type OxfordArea } from '../data/areas';
+import { SITE_IMAGES } from '../data/images';
 
 export function AreasIndexPage() {
   const [selectedArea, setSelectedArea] = useState<OxfordArea>(OXFORD_AREAS[0]);
@@ -32,16 +33,24 @@ export function AreasIndexPage() {
             </p>
           </div>
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-xl border border-slate-200">
+            <figure className="overflow-hidden rounded-xl border border-slate-200 bg-white">
               <img
-                src="/images/oxford_architectural_areas_1796816455190.webp"
-                alt="Classic honey-limestone residential street in Oxford served by unmarked thermal pest control vans"
-                width={1080}
-                height={603}
+                src={SITE_IMAGES.oxfordArchitecturalAreas.src}
+                alt={SITE_IMAGES.oxfordArchitecturalAreas.alt}
+                title={SITE_IMAGES.oxfordArchitecturalAreas.description}
+                aria-describedby="areas-hero-photo-desc"
+                width={SITE_IMAGES.oxfordArchitecturalAreas.width}
+                height={SITE_IMAGES.oxfordArchitecturalAreas.height}
                 referrerPolicy="no-referrer"
                 className="aspect-[16/9] w-full object-cover"
               />
-            </div>
+              <figcaption
+                id="areas-hero-photo-desc"
+                className="border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-xs leading-relaxed text-slate-600"
+              >
+                {SITE_IMAGES.oxfordArchitecturalAreas.description}
+              </figcaption>
+            </figure>
           </div>
         </div>
 

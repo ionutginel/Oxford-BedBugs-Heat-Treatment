@@ -8,6 +8,14 @@ import {
   isBlogPostPublished,
 } from '../data/blogPosts.ts';
 import {
+  BLOG_ILLUSTRATION_META,
+  BRAND_LOGO_META,
+  OG_SHARE_IMAGE_META,
+  SITE_IMAGES,
+  getImageAssetMeta,
+} from '../data/images.ts';
+import { ACCREDITATION_BADGES } from '../data/pricingAndFaqs.ts';
+import {
   countBlogWords,
   estimateBedBugQuote,
   generateRobotsTxt,
@@ -149,4 +157,45 @@ test('estimateBedBugQuote matches exact Oxford price list across Inspection, Ste
   assert.equal(estimateBedBugQuote({ serviceTier: 'heat_combo', propertySize: '3-bed' }).estimatedPriceGbp, 1350);
   assert.equal(estimateBedBugQuote({ serviceTier: 'steam_chemical', propertySize: '4-bed' }).estimatedPriceGbp, 760);
   assert.equal(estimateBedBugQuote({ serviceTier: 'heat_combo', propertySize: '4-bed' }).estimatedPriceGbp, 1650);
+});
+
+test('every image asset, badge, illustration, and route schema has alt text and description', () => {
+  const allAssets = [BRAND_LOGO_META, OG_SHARE_IMAGE_META, ...Object.values(SITE_IMAGES)];
+  for (const asset of allAssets) {
+    assert.ok(asset.alt.trim().length >= 20, `Missing descriptive alt on ${asset.src}`);
+    assert.ok(asset.description.trim().length >= 30, `Missing description on ${asset.src}`);
+    assert.ok(asset.width > 0 && asset.height > 0, `Invalid dimensions on ${asset.src}`);
+  }
+
+  for (const badge of ACCREDITATION_BADGES) {
+    assert.ok(badge.alt.trim().length >= 15, `Missing alt on badge ${badge.id}`);
+    assert.ok(badge.description.trim().length >= 30, `Missing description on badge ${badge.id}`);
+    assert.ok(badge.width > 0 && badge.height > 0, `Invalid dimensions on badge ${badge.id}`);
+  }
+
+  for (const [variant, meta] of Object.entries(BLOG_ILLUSTRATION_META)) {
+    assert.ok(meta.alt.trim().length >= 20, `Missing alt on illustration ${variant}`);
+    assert.ok(meta.description.trim().length >= 30, `Missing description on illustration ${variant}`);
+  }
+
+  for (const post of BLOG_POSTS) {
+    if (post.image) {
+      const asset = getImageAssetMeta(post.image);
+      assert.ok(asset, `Blog post "${post.slug}" references unregistered image "${post.image}"`);
+    }
+  }
+
+  const homeMeta = getRouteMeta('/');
+  const blogPostMeta = getRouteMeta('/blog/how-bed-bug-heat-treatment-works-oxford');
+  const jerichoMeta = getRouteMeta('/areas/jericho');
+  for (const meta of [homeMeta, blogPostMeta, jerichoMeta]) {
+    assert.ok(meta.imageAlt.trim().length >= 20);
+    assert.ok(meta.imageDescription.trim().length >= 30);
+    const schemaWithImage = meta.schemas.find((s) => typeof s.image === 'object' && s.image !== null) as
+      | { image?: { '@type'?: string; caption?: string; description?: string } }
+      | undefined;
+    assert.equal(schemaWithImage?.image?.['@type'], 'ImageObject');
+    assert.ok((schemaWithImage?.image?.caption ?? '').length >= 20);
+    assert.ok((schemaWithImage?.image?.description ?? '').length >= 30);
+  }
 });

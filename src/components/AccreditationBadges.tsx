@@ -5,7 +5,15 @@ interface AccreditationBadgesProps {
   variant?: 'section' | 'footer';
 }
 
-function BadgeImage({ badge, compact }: { badge: AccreditationBadge; compact?: boolean }) {
+function BadgeImage({
+  badge,
+  compact,
+  descriptionId,
+}: {
+  badge: AccreditationBadge;
+  compact?: boolean;
+  descriptionId: string;
+}) {
   const [stage, setStage] = useState<'primary' | 'local' | 'text'>('primary');
 
   if (stage === 'text') {
@@ -19,9 +27,11 @@ function BadgeImage({ badge, compact }: { badge: AccreditationBadge; compact?: b
   return (
     <img
       src={stage === 'primary' ? badge.url : badge.fallbackSrc}
-      alt={badge.name}
-      width={180}
-      height={65}
+      alt={badge.alt}
+      title={badge.description}
+      aria-describedby={descriptionId}
+      width={badge.width}
+      height={badge.height}
       referrerPolicy="no-referrer"
       onError={() => setStage((prev) => (prev === 'primary' ? 'local' : 'text'))}
       className={
@@ -41,17 +51,23 @@ export function AccreditationBadges({ variant = 'section' }: AccreditationBadges
           Industry Accreditations &amp; Public Liability Insurance
         </p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {ACCREDITATION_BADGES.map((badge, index) => (
-            <div
-              key={badge.id}
-              className={`flex h-14 items-center justify-center rounded-lg bg-white px-3 py-2 ${
-                index === ACCREDITATION_BADGES.length - 1 ? 'col-span-2 sm:col-span-1' : ''
-              }`}
-              title={badge.name}
-            >
-              <BadgeImage badge={badge} compact />
-            </div>
-          ))}
+          {ACCREDITATION_BADGES.map((badge, index) => {
+            const descId = `footer-badge-desc-${badge.id}`;
+            return (
+              <figure
+                key={badge.id}
+                className={`flex h-14 items-center justify-center rounded-lg bg-white px-3 py-2 ${
+                  index === ACCREDITATION_BADGES.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                }`}
+                title={badge.description}
+              >
+                <BadgeImage badge={badge} compact descriptionId={descId} />
+                <figcaption id={descId} className="sr-only">
+                  {badge.description}
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       </div>
     );
@@ -78,19 +94,28 @@ export function AccreditationBadges({ variant = 'section' }: AccreditationBadges
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {ACCREDITATION_BADGES.map((badge, index) => (
-            <div
-              key={badge.id}
-              className={`flex flex-col items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-4 text-center ${
-                index === ACCREDITATION_BADGES.length - 1 ? 'col-span-2 sm:col-span-1' : ''
-              }`}
-            >
-              <div className="flex h-14 w-full items-center justify-center">
-                <BadgeImage badge={badge} />
-              </div>
-              <p className="text-xs font-medium text-slate-600 leading-tight">{badge.role}</p>
-            </div>
-          ))}
+          {ACCREDITATION_BADGES.map((badge, index) => {
+            const descId = `section-badge-desc-${badge.id}`;
+            return (
+              <figure
+                key={badge.id}
+                className={`flex flex-col items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-4 text-center ${
+                  index === ACCREDITATION_BADGES.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                }`}
+              >
+                <div className="flex h-14 w-full items-center justify-center">
+                  <BadgeImage badge={badge} descriptionId={descId} />
+                </div>
+                <figcaption className="text-xs font-medium text-slate-600 leading-tight">
+                  {badge.role}
+                  <span id={descId} className="sr-only">
+                    {' '}
+                    — {badge.description}
+                  </span>
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       </div>
     </section>

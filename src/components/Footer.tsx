@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { OXFORD_AREAS } from '../data/areas';
+import { BRAND_LOGO_META } from '../data/images';
 import { COMPANY_EMAIL, COMPANY_PHONE, COMPANY_PHONE_HREF } from '../data/pricingAndFaqs';
 import { AccreditationBadges } from './AccreditationBadges';
 
@@ -20,19 +21,26 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div className="space-y-3">
-            <Link
-              to="/"
-              className="inline-block rounded-lg bg-white px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <img
-                src="/assets/aistudio/logo_14b8adfc.png"
-                alt="Oxfordshire Bed Bugs Control"
-                width={300}
-                height={113}
-                referrerPolicy="no-referrer"
-                className="h-11 w-auto object-contain"
-              />
-            </Link>
+            <div>
+              <Link
+                to="/"
+                className="inline-block rounded-lg bg-white px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <img
+                  src={BRAND_LOGO_META.src}
+                  alt={BRAND_LOGO_META.alt}
+                  title={BRAND_LOGO_META.description}
+                  aria-describedby="footer-logo-description"
+                  width={BRAND_LOGO_META.width}
+                  height={BRAND_LOGO_META.height}
+                  referrerPolicy="no-referrer"
+                  className="h-11 w-auto object-contain"
+                />
+              </Link>
+              <span id="footer-logo-description" className="sr-only">
+                {BRAND_LOGO_META.description}
+              </span>
+            </div>
             <p className="text-sm leading-relaxed text-slate-200">
               Specialist steam, chemical, and 56°C heat bed bug treatments across Oxford and Oxfordshire. Discreet
               unmarked vehicles and transparent fixed prices not subject to VAT.

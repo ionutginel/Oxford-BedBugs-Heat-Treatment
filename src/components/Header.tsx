@@ -1,6 +1,7 @@
 import { Menu, Phone, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { BRAND_LOGO_META } from '../data/images';
 import { COMPANY_PHONE, COMPANY_PHONE_HREF } from '../data/pricingAndFaqs';
 
 interface HeaderProps {
@@ -41,25 +42,32 @@ export function Header({ onSectionJump }: HeaderProps) {
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
         {/* Zone 1: Brand logo */}
-        <Link
-          to="/"
-          onClick={() => {
-            setMobileOpen(false);
-            if (location.pathname === '/') {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-          }}
-          className="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e10c0f]"
-        >
-          <img
-            src="/assets/aistudio/logo_14b8adfc.png"
-            alt="Oxfordshire Bed Bugs Control"
-            width={300}
-            height={113}
-            referrerPolicy="no-referrer"
-            className="h-10 sm:h-11 w-auto object-contain"
-          />
-        </Link>
+        <div className="shrink-0">
+          <Link
+            to="/"
+            onClick={() => {
+              setMobileOpen(false);
+              if (location.pathname === '/') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+            className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e10c0f]"
+          >
+            <img
+              src={BRAND_LOGO_META.src}
+              alt={BRAND_LOGO_META.alt}
+              title={BRAND_LOGO_META.description}
+              aria-describedby="header-logo-description"
+              width={BRAND_LOGO_META.width}
+              height={BRAND_LOGO_META.height}
+              referrerPolicy="no-referrer"
+              className="h-10 sm:h-11 w-auto object-contain"
+            />
+          </Link>
+          <span id="header-logo-description" className="sr-only">
+            {BRAND_LOGO_META.description}
+          </span>
+        </div>
 
         {/* Zone 2: Single-line navigation links */}
         <nav
