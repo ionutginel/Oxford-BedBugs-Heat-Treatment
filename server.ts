@@ -92,6 +92,11 @@ async function startServer() {
     res.send(generateRobotsTxt(baseUrl));
   });
 
+  app.get('/google00b7beb096829b79.html', (_req, res) => {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.send('google-site-verification: google00b7beb096829b79.html');
+  });
+
   app.post('/api/contact', (req, res) => {
     const { name, email, phone, area, propertySize, message } = req.body ?? {};
     if (!name || typeof name !== 'string' || name.trim().length < 2) {
