@@ -7,7 +7,7 @@ import { BlogVisual } from '../components/BlogVisual';
 import { ContactSection } from '../components/ContactSection';
 import { OxfordMap } from '../components/OxfordMap';
 import { OXFORD_AREAS, type OxfordArea } from '../data/areas';
-import { BLOG_POSTS } from '../data/blogPosts';
+import { getPublishedBlogPosts } from '../data/blogPosts';
 import {
   COMPANY_PHONE,
   FAQ_ITEMS,
@@ -50,7 +50,7 @@ export function HomePage() {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  const featuredPosts = BLOG_POSTS.slice(0, 3);
+  const featuredPosts = getPublishedBlogPosts().slice(0, 3);
 
   function renderMethodIcon(id: 'steam' | 'chemical' | 'heat') {
     if (id === 'steam') {

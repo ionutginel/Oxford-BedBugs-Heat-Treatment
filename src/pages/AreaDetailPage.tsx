@@ -4,7 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactSection } from '../components/ContactSection';
 import { OxfordMap } from '../components/OxfordMap';
 import { OXFORD_AREAS, getAreaBySlug } from '../data/areas';
-import { BLOG_POSTS } from '../data/blogPosts';
+import { getPublishedBlogPosts } from '../data/blogPosts';
 
 export function AreaDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -29,7 +29,9 @@ export function AreaDetailPage() {
     .map((s) => OXFORD_AREAS.find((a) => a.slug === s))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
-  const relatedGuides = BLOG_POSTS.filter((p) => p.relatedAreaSlugs.includes(area.slug)).slice(0, 3);
+  const relatedGuides = getPublishedBlogPosts()
+    .filter((p) => p.relatedAreaSlugs.includes(area.slug))
+    .slice(0, 3);
 
   return (
     <div className="bg-white text-slate-900">

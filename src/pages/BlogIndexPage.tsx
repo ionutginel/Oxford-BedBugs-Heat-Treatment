@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { BlogVisual } from '../components/BlogVisual';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactSection } from '../components/ContactSection';
-import { BLOG_POSTS, type BlogCategory } from '../data/blogPosts';
+import { getPublishedBlogPosts, type BlogCategory } from '../data/blogPosts';
 import { countBlogWords } from '../utils/seo';
 
 const CATEGORIES: ('All' | BlogCategory)[] = [
@@ -17,9 +17,12 @@ const CATEGORIES: ('All' | BlogCategory)[] = [
 
 export function BlogIndexPage() {
   const [activeCategory, setActiveCategory] = useState<'All' | BlogCategory>('All');
+  const publishedPosts = getPublishedBlogPosts();
 
   const filteredPosts =
-    activeCategory === 'All' ? BLOG_POSTS : BLOG_POSTS.filter((post) => post.category === activeCategory);
+    activeCategory === 'All'
+      ? publishedPosts
+      : publishedPosts.filter((post) => post.category === activeCategory);
 
   return (
     <div className="bg-white text-slate-900">

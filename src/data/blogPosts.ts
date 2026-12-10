@@ -1,3 +1,5 @@
+import { SCHEDULED_BLOG_POSTS } from './scheduledBlogPosts.ts';
+
 export type BlogCategory = 'Heat Science' | 'Comparisons' | 'Preparation' | 'Landlords & Hotels';
 
 export interface BlogSection {
@@ -21,6 +23,13 @@ export interface BlogPost {
   relatedAreaSlugs: string[];
 }
 
+/**
+ * Automatic daily blog scheduling:
+ * Add new articles anywhere in BLOG_POSTS with a future ISO date in `publishedAt`
+ * (YYYY-MM-DD, e.g. '2026-12-11', '2026-12-12', ...).
+ * Articles go live automatically across the site, blog, and /sitemap.xml
+ * at 00:00 Europe/London time on their scheduled `publishedAt` date.
+ */
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'how-bed-bug-heat-treatment-works-oxford',
@@ -400,8 +409,49 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  ...SCHEDULED_BLOG_POSTS,
 ];
 
+export function getUkTodayDateString(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/London',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+}
+
+export function isBlogPostPublished(
+  post: Pick<BlogPost, 'publishedAt'>,
+  referenceDate: string = getUkTodayDateString()
+): boolean {
+  return post.publishedAt <= referenceDate;
+}
+
+export function filterPublishedBlogPosts(
+  posts: readonly BlogPost[],
+  referenceDate: string = getUkTodayDateString()
+): BlogPost[] {
+  return posts
+    .filter((post) => isBlogPostPublished(post, referenceDate))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
+export function getPublishedBlogPosts(referenceDate: string = getUkTodayDateString()): BlogPost[] {
+  return filterPublishedBlogPosts(BLOG_POSTS, referenceDate);
+}
+
+export function getPublishedBlogPostBySlug(
+  slug: string,
+  referenceDate: string = getUkTodayDateString()
+): BlogPost | undefined {
+  const post = BLOG_POSTS.find((item) => item.slug === slug);
+  if (!post || !isBlogPostPublished(post, referenceDate)) {
+    return undefined;
+  }
+  return post;
+}
+
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
-  return BLOG_POSTS.find((post) => post.slug === slug);
+  return getPublishedBlogPostBySlug(slug);
 }

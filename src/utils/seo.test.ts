@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { OXFORD_AREAS } from '../data/areas.ts';
-import { BLOG_POSTS } from '../data/blogPosts.ts';
+import {
+  BLOG_POSTS,
+  filterPublishedBlogPosts,
+  getPublishedBlogPosts,
+  isBlogPostPublished,
+} from '../data/blogPosts.ts';
 import {
   countBlogWords,
   estimateBedBugQuote,
@@ -11,14 +16,48 @@ import {
   getRouteMeta,
 } from './seo.ts';
 
-test('all 10 SEO blog articles exist and each has at least 300 words', () => {
-  assert.equal(BLOG_POSTS.length, 10);
+test('all 40 SEO blog articles (10 live + 30 scheduled) exist, meet SEO lengths, and have >= 300 words', () => {
+  assert.equal(BLOG_POSTS.length, 40);
+  const slugs = new Set<string>();
   for (const post of BLOG_POSTS) {
+    assert.equal(slugs.has(post.slug), false, `Duplicate slug ${post.slug}`);
+    slugs.add(post.slug);
     const words = countBlogWords(post);
     assert.ok(words >= 300, `Expected "${post.slug}" to have >= 300 words, found ${words}`);
-    assert.ok(post.metaTitle.length >= 25 && post.metaTitle.length <= 75);
-    assert.ok(post.metaDescription.length >= 110 && post.metaDescription.length <= 165);
+    assert.ok(
+      post.metaTitle.length >= 25 && post.metaTitle.length <= 75,
+      `Invalid metaTitle length (${post.metaTitle.length}) on "${post.slug}"`
+    );
+    assert.ok(
+      post.metaDescription.length >= 110 && post.metaDescription.length <= 165,
+      `Invalid metaDescription length (${post.metaDescription.length}) on "${post.slug}"`
+    );
   }
+});
+
+test('date-based scheduler publishes 1 new scheduled article per day from 2026-12-11 to 2027-01-09', () => {
+  assert.equal(getPublishedBlogPosts('2026-12-10').length, 10);
+  assert.equal(isBlogPostPublished({ publishedAt: '2026-12-11' }, '2026-12-10'), false);
+  assert.equal(isBlogPostPublished({ publishedAt: '2026-12-11' }, '2026-12-11'), true);
+
+  // Verify daily progression across all 30 scheduled days
+  const dayOne = getPublishedBlogPosts('2026-12-11');
+  assert.equal(dayOne.length, 11);
+  assert.equal(dayOne[0].publishedAt, '2026-12-11');
+
+  const dayFifteen = getPublishedBlogPosts('2026-12-25');
+  assert.equal(dayFifteen.length, 25);
+  assert.equal(dayFifteen[0].publishedAt, '2026-12-25');
+
+  const dayThirty = getPublishedBlogPosts('2027-01-09');
+  assert.equal(dayThirty.length, 40);
+  assert.equal(dayThirty[0].publishedAt, '2027-01-09');
+
+  // Verify synthetic date filter helper keeps ascending chronological releases strictly sorted newest-first
+  const sampleSubset = filterPublishedBlogPosts(BLOG_POSTS, '2026-12-12');
+  assert.equal(sampleSubset.length, 12);
+  assert.equal(sampleSubset[0].publishedAt, '2026-12-12');
+  assert.equal(sampleSubset[1].publishedAt, '2026-12-11');
 });
 
 test('all 8 Oxford micro-areas have unique slugs, valid coordinates, and nearby internal links', () => {
@@ -38,9 +77,9 @@ test('all 8 Oxford micro-areas have unique slugs, valid coordinates, and nearby 
 });
 
 test('sitemap.xml includes all 21 canonical URLs', () => {
-  const paths = getAllCanonicalPaths();
+  const paths = getAllCanonicalPaths('2026-12-10');
   assert.equal(paths.length, 21);
-  const xml = generateSitemapXml('https://oxfordshirebedbugscontrol.co.uk');
+  const xml = generateSitemapXml('https://oxfordshirebedbugscontrol.co.uk', '2026-12-10');
   assert.ok(xml.startsWith('<?xml version="1.0"'));
   for (const p of paths) {
     assert.ok(
@@ -48,6 +87,8 @@ test('sitemap.xml includes all 21 canonical URLs', () => {
       `Missing ${p} in sitemap`
     );
   }
+  // Verify historical date excludes future posts from sitemap
+  assert.equal(getAllCanonicalPaths('2026-09-22').length, 13);
 });
 
 test('robots.txt allows Googlebot and links to sitemap.xml', () => {

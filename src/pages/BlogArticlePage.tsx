@@ -4,12 +4,12 @@ import { BlogVisual } from '../components/BlogVisual';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactSection } from '../components/ContactSection';
 import { OXFORD_AREAS } from '../data/areas';
-import { BLOG_POSTS, getBlogPostBySlug } from '../data/blogPosts';
+import { getPublishedBlogPostBySlug, getPublishedBlogPosts } from '../data/blogPosts';
 import { countBlogWords } from '../utils/seo';
 
 export function BlogArticlePage() {
   const { slug } = useParams<{ slug: string }>();
-  const post = slug ? getBlogPostBySlug(slug) : undefined;
+  const post = slug ? getPublishedBlogPostBySlug(slug) : undefined;
 
   if (!post) {
     return (
@@ -30,7 +30,9 @@ export function BlogArticlePage() {
   const relatedAreas = post.relatedAreaSlugs
     .map((s) => OXFORD_AREAS.find((a) => a.slug === s))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
-  const otherPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const otherPosts = getPublishedBlogPosts()
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 3);
 
   return (
     <div className="bg-white text-slate-900">

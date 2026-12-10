@@ -1,5 +1,9 @@
 import { OXFORD_AREAS, getAreaBySlug } from '../data/areas.ts';
-import { BLOG_POSTS, getBlogPostBySlug } from '../data/blogPosts.ts';
+import {
+  getPublishedBlogPostBySlug,
+  getPublishedBlogPosts,
+  getUkTodayDateString,
+} from '../data/blogPosts.ts';
 import { COMPANY_EMAIL, FAQ_ITEMS, INSPECTION_PRICE, PROPERTY_PRICE_ROWS } from '../data/pricingAndFaqs.ts';
 
 export interface BreadcrumbItem {
@@ -247,7 +251,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
 
   if (cleanPath.startsWith('/blog/')) {
     const slug = cleanPath.replace('/blog/', '');
-    const post = getBlogPostBySlug(slug);
+    const post = getPublishedBlogPostBySlug(slug);
     if (post) {
       const breadcrumbs: BreadcrumbItem[] = [
         { name: 'Home', path: '/' },
@@ -296,13 +300,13 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
   };
 }
 
-export function getAllCanonicalPaths(): string[] {
+export function getAllCanonicalPaths(referenceDate: string = getUkTodayDateString()): string[] {
   return [
     '/',
     '/areas',
     ...OXFORD_AREAS.map((area) => `/areas/${area.slug}`),
     '/blog',
-    ...BLOG_POSTS.map((post) => `/blog/${post.slug}`),
+    ...getPublishedBlogPosts(referenceDate).map((post) => `/blog/${post.slug}`),
   ];
 }
 
@@ -315,15 +319,21 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-export function generateSitemapXml(rawBaseUrl?: string): string {
+export function generateSitemapXml(
+  rawBaseUrl?: string,
+  referenceDate: string = getUkTodayDateString()
+): string {
   const baseUrl = normalizeBaseUrl(rawBaseUrl);
-  const today = '2026-12-10';
-  const urls = getAllCanonicalPaths().map((path) => {
+  const publishedPostsByPath = new Map(
+    getPublishedBlogPosts(referenceDate).map((post) => [`/blog/${post.slug}`, post.publishedAt])
+  );
+  const urls = getAllCanonicalPaths(referenceDate).map((path) => {
     const priority = path === '/' ? '1.0' : path === '/areas' || path === '/blog' ? '0.9' : '0.8';
     const changefreq = path === '/' || path === '/blog' ? 'weekly' : 'monthly';
+    const lastmod = publishedPostsByPath.get(path) ?? referenceDate;
     return `  <url>
     <loc>${escapeXml(`${baseUrl}${path}`)}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
