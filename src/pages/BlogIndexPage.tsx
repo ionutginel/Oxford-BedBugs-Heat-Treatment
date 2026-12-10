@@ -34,11 +34,11 @@ export function BlogIndexPage() {
         <div className="max-w-3xl">
           <p className="text-sm font-medium text-[#e10c0f]">Oxfordshire Bed Bugs Control Resource Centre</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
-            Bed Bug Heat Treatment Blog & Technical Guides
+            Bed Bug Control Blog &amp; Technical Guides
           </h1>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
-            Comprehensive, field-tested articles covering 56°C thermal science, chemical spray resistance, Oxford
-            student HMO compliance, hotel turnaround protocols, and home preparation.
+            Comprehensive, field-tested articles covering dry steam, targeted chemical treatments, 56°C convective heat,
+            Oxford student HMO compliance, hotel turnaround protocols, and home preparation.
           </p>
         </div>
 

@@ -54,45 +54,45 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Verified Single-Visit Clearance for Oxford Residents',
         paragraphs: [
-          'Once the dwell period completes, heaters are switched off and passive cooling begins. Within 45 to 60 minutes, bedroom temperatures settle back to comfortable living levels with zero insecticide smell or wet surfaces. Families in Summertown, Headington, and Cowley can sleep safely in their own treated beds the very same night, backed by our 12-week clearance warranty.',
+          'Once the dwell period completes, heaters are switched off and passive cooling begins. Within 45 to 60 minutes, bedroom temperatures settle back to comfortable living levels with zero insecticide smell or wet surfaces. Families in Summertown, Headington, and Cowley can sleep safely in their own treated beds the very same night, backed by our 3-month written warranty.',
         ],
       },
     ],
   },
   {
     slug: 'heat-treatment-vs-chemical-sprays-bed-bugs',
-    title: 'Heat Treatment vs Chemical Sprays: Why Single-Visit Thermal Wins',
-    metaTitle: 'Heat vs Chemical Sprays for Bed Bugs | Oxfordshire Bed Bugs Control',
+    title: 'Steam & Chemical vs Heat, Steam & Chemical: Which Plan Fits Your Home?',
+    metaTitle: 'Steam & Chemical vs Heat Plans | Oxfordshire Bed Bugs Control',
     metaDescription:
-      'Compare bed bug heat treatment against chemical insecticide sprays. Learn why Oxford homeowners choose chemical-free single-day thermal eradication.',
+      'Compare Steam & Chemical against Heat, Steam & Chemical packages in Oxford. Learn when each bed bug method works best and view VAT-free prices.',
     category: 'Comparisons',
     publishedAt: '2026-11-10',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
     image: '/src/assets/images/blog_heat_vs_chemical_1796816456035.jpg',
     excerpt:
-      'Why repeated chemical spray programmes frequently stretch past six weeks—and how one calibrated thermal cycle solves the entire infestation immediately.',
+      'We deliver dry steam, chemical, and 56°C heat treatments in-house. Here is how to decide between Steam & Chemical and Heat, Steam & Chemical for your Oxford property.',
     relatedAreaSlugs: ['cowley', 'botley', 'jericho'],
     sections: [
       {
-        heading: 'The Hidden Cost of Multi-Visit Chemical Spraying',
+        heading: 'How Dry Steam and Residual Chemical Work Together',
         paragraphs: [
-          'At first glance, a chemical spray callout can appear cheaper than thermal remediation. However, liquid residual insecticides cannot penetrate the protective chorion shell of unhatched bed bug eggs. Because eggs take 7 to 14 days to hatch depending on room warmth, standard chemical protocols require at least three separate visits spaced fortnightly—meaning households endure five or more weeks of ongoing bites, sealed laundry bags, and exhausting sleep disruption.',
-          'Worse still, contact sprays only act where insects physically walk across treated floorboards or mattress borders. Bed bugs hiding inside deep box-spring cavities, behind loose wallpaper edges, or beneath fitted wardrobe plinths often avoid treated zones altogether, triggering frustrating rebound infestations months after you thought the problem was resolved.',
+          'Commercial dry steam and BPCA-approved residual chemical sprays complement each other effectively. High-temperature dry vapour immediately destroys adult bed bugs, nymphs, and surface eggs inside mattress seams, upholstered headboards, and slatted frames without soaking fabric or leaving chemical scents on sleeping surfaces.',
+          'Once steamed zones are dry, applying targeted micro-encapsulated residual insecticides around skirting boards, bed-frame joints, and perimeter floor junctions builds an active ongoing barrier. For single bedrooms (£220, 1 visit) and early-to-moderate 1–4 bedroom homes (£420–£760), Steam & Chemical provides rapid, cost-effective control.',
         ],
       },
       {
-        heading: 'Widespread Pyrethroid Resistance in UK Bed Bug Populations',
+        heading: 'When Adding 56°C Convective Heat Makes the Difference',
         paragraphs: [
-          'Entomological surveys across UK cities—including high-turnover university hubs like Oxford—demonstrate that over 75% of sampled bed bug strains carry genetic knockdown resistance (kdr) mutations conferring immunity to common pyrethroid insecticides. When exposed to sub-lethal spray residues, resilient insects simply disperse into adjacent rooms through wall sockets and skirting gaps.',
-          'Thermal energy circumvents biological resistance entirely. No strain of Cimex lectularius can evolve resistance against 56°C protein denaturation, making heat treatment the gold-standard solution for stubborn infestations in Cowley Road HMOs, Headington terraces, and Botley apartments.',
+          'In older Oxford properties—such as Victorian terraces in Jericho, student HMOs along Cowley Road, or stone cottages in Iffley—bed bugs frequently tuck behind deep timber skirting, floorboards, electrical conduits, or hollow partition walls where direct steam nozzles and liquid sprays cannot easily reach.',
+          'Our Heat, Steam & Chemical packages (£650 for 1 room, or £750–£1,650 for 1–4 bedroom homes) raise ambient structural temperatures uniformly to 52°C–60°C alongside targeted steam and residual barriers, complete with a scheduled follow-up visit and a 3-month written warranty on 1–4 bed programmes.',
         ],
       },
       {
-        heading: 'Protecting Mattresses, Pets, and Indoor Air Quality',
+        heading: 'Start with a £120 Diagnostic Inspection If Unsure',
         paragraphs: [
-          'Many families contact our Oxford team after being advised by traditional pest controllers to throw away £1,200 mattresses, divan bases, and upholstered sofas. With calibrated convective heat treatment, mattresses remain inside the room and are sanitised completely inside out—destroying every insect and egg deep within pocket springs.',
-          'Best of all, zero neurotoxic sprays, aerosols, or synthetic biocides enter your indoor bedroom air. Babies, expectant mothers, pets, and residents with asthma or eczema can re-enter and sleep comfortably in their own beds the exact same evening with complete peace of mind.',
+          'If you have noticed bites or occasional spotting around your mattress but are not certain how far bed bugs have spread across adjoining rooms, booking a standalone £120 Inspection across OX1–OX4 gives you an honest, evidence-led recommendation first.',
+          'Because Oxfordshire Bed Bugs Control provides all three methods under one roof—and none of our prices are subject to VAT—you only pay for the exact treatment intensity your property genuinely requires.',
         ],
       },
     ],
@@ -136,38 +136,38 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'bed-bug-heat-treatment-cost-oxford-guide',
-    title: 'Bed Bug Heat Treatment Cost in Oxford: Complete 2026 Pricing Guide',
-    metaTitle: 'Bed Bug Heat Treatment Cost Oxford | Oxfordshire Bed Bugs Control',
+    title: 'Bed Bug Treatment Prices in Oxford: Complete 2026 Non-VAT Guide',
+    metaTitle: 'Bed Bug Treatment Prices Oxford | Oxfordshire Bed Bugs Control',
     metaDescription:
-      'Transparent breakdown of bed bug heat treatment costs in Oxford for studios, 2–3 bed terraces, and student HMOs. Compare total value against chemical sprays.',
+      'Transparent 2026 bed bug control prices in Oxford: £120 inspection, Steam & Chemical from £220, and Heat, Steam & Chemical from £650. Not subject to VAT.',
     category: 'Comparisons',
     publishedAt: '2026-10-28',
     author: 'Hannah Pritchard, Senior Technician',
     readTime: '5 min read',
     image: '/src/assets/images/hero_thermal_treatment_1796816454336.jpg',
     excerpt:
-      'Understand what drives thermal remediation pricing across OX1–OX4, why fixed-price quotes prevent hidden add-ons, and how thermal protects costly furniture.',
+      'Full Oxford pricing across Inspection (£120), Steam & Chemical (£220–£760), and Heat, Steam & Chemical with 3-month warranty (£650–£1,650) — all prices not subject to VAT.',
     relatedAreaSlugs: ['jericho', 'cowley', 'headington'],
     sections: [
       {
-        heading: 'Standard Oxford Pricing by Property Size',
+        heading: 'Fixed Oxford Pricing for Inspection and Steam & Chemical',
         paragraphs: [
-          'Across Oxford, professional bed bug heat treatment starts from £220 for a single room or studio, £450 for a two-bedroom terrace or apartment, and £650 for a standard three-bedroom family house. Larger four-bedroom properties, multi-occupancy student HMOs, and boutique hotels are quoted from £895 depending on total room count, ceiling height, and floor layout.',
-          'Why does thermal treatment carry a higher upfront ticket than a single chemical spray visit? Because industrial electric convective heaters, high-temperature air circulators, wireless telemetry probes, and two certified Oxford technicians remain dedicated on-site for 5 to 7 continuous hours to guarantee 100% single-visit eradication.',
+          'If you need confirmation before committing to treatment, our diagnostic Oxford Bed Bug Inspection costs £120. Once bed bug activity is mapped, homeowners looking for an economical, high-precision treatment can book our Steam & Chemical programme—priced at £220 for 1 room (1 visit), £420 for a 1-bed property, £520 for a 2-bed home, £650 for a 3-bed house, and £760 for a 4-bed property.',
+          'Steam & Chemical pairs high-temperature dry vapour on mattress seams and upholstery with professional BPCA-approved residual chemical sprays along bed frames, skirting boards, and floor junctions. None of our prices are subject to VAT, meaning the quoted figure is final.',
         ],
       },
       {
-        heading: 'Comparing True Total Cost: Heat vs Repeated Sprays',
+        heading: 'Complete Heat, Steam & Chemical Packages with 3-Month Warranty',
         paragraphs: [
-          'When homeowners calculate total out-of-pocket costs over a full infestation lifecycle, thermal treatment frequently works out significantly cheaper than multi-visit chemical programmes. Four repeat spray appointments, replacing a discarded £900 mattress and divan base, repeated laundrette bills across five weeks, and lost workdays or temporary hotel stays easily exceed £1,400—often without resolving resistant eggs.',
-          'Because our Oxford thermal service penetrates deep inside memory foam mattresses, upholstered sofas, and oak bed frames, you keep every piece of furniture completely intact and avoid council bulky-waste collection fees.',
+          'For severe or multi-room harbourages—or households wanting whole-room thermal penetration combined with dry steam and residual chemical barrier protection—our triple-method programme is £650 for 1 room (1 visit). Full-property plans include a scheduled follow-up visit and a 3-month written warranty at £750 (1-bed), £1,050 (2-bed), £1,350 (3-bed), and £1,650 (4-bed).',
+          'Because convective heat penetrates deep inside pocket-sprung mattresses, timber headboards, and skirting voids without harming furnishings, you keep your existing beds and avoid expensive replacement bills.',
         ],
       },
       {
-        heading: 'What Is Included in Our Fixed Oxford Quote',
+        heading: 'What Is Included in Every Quote from Oxfordshire Bed Bugs Control',
         paragraphs: [
-          'Every fixed-price quote from Oxfordshire Bed Bugs Control covers pre-treatment thermal scoping across adjacent rooms, full convective heating with real-time wireless digital data logging, post-treatment infrared camera verification, discreet unmarked van attendance across OX1–OX4, and a written 12-week clearance warranty with zero hidden weekend or callout surcharges.',
-          'Before any equipment is brought inside, your lead technician walks through every bedroom to map likely harbourage zones—including timber headboard joints, skirting board gaps, and fitted bedside drawers—so you receive a confirmed fixed price and exact completion time before work begins.',
+          'Every fixed-price appointment from Oxfordshire Bed Bugs Control includes discreet unmarked vehicle attendance across OX1–OX4, full room scoping by experienced local technicians, clear preparation instructions, and zero hidden weekend surcharges—with all listed fees strictly not subject to VAT.',
+          'You can use our online calculator or call 01865 575 112 (or email info@oxfordshirebedbugscontrol.co.uk) to confirm the right service package for your property and arrange same-day or next-day attendance.',
         ],
       },
     ],
@@ -280,7 +280,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Proactive Perimeter Inspections for Hospitality Managers',
         paragraphs: [
-          'Whenever a single hotel suite reports insect activity, we systematically inspect adjoining rooms sharing plumbing risers, headboard party walls, and housekeeping linen trolleys at no extra diagnostic charge. Combined with our 12-week written warranty and downloadable digital thermal logs, Oxford accommodation managers gain rapid, auditable protection against recurring infestations.',
+          'Whenever a single hotel suite reports insect activity, we systematically inspect adjoining rooms sharing plumbing risers, headboard party walls, and housekeeping linen trolleys at no extra diagnostic charge. Combined with our 3-month written warranty on Heat packages and downloadable digital thermal logs, Oxford accommodation managers gain rapid, auditable protection against recurring infestations.',
           'We also offer quarterly staff awareness briefings and discreet annual preventative inspections for Oxford housekeeping teams so early mattress seam signs are spotted during routine turnovers before a paying guest ever notices a bite or leaves a public review.',
         ],
       },

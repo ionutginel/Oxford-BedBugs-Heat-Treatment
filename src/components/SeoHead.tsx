@@ -17,7 +17,8 @@ function upsertMeta(selector: string, attrName: 'name' | 'property', attrValue: 
 
 export function SeoHead({ pathname }: SeoHeadProps) {
   useEffect(() => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://oxfordthermal.co.uk';
+    const origin =
+      typeof window !== 'undefined' ? window.location.origin : 'https://oxfordshirebedbugscontrol.co.uk';
     const meta = getRouteMeta(pathname, origin);
 
     document.title = meta.title;

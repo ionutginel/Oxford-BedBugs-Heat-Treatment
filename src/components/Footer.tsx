@@ -1,5 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { OXFORD_AREAS } from '../data/areas';
+import { COMPANY_EMAIL, COMPANY_PHONE, COMPANY_PHONE_HREF } from '../data/pricingAndFaqs';
+import { AccreditationBadges } from './AccreditationBadges';
 
 export function Footer() {
   const location = useLocation();
@@ -30,23 +32,29 @@ export function Footer() {
               />
             </Link>
             <p className="text-sm leading-relaxed text-slate-200">
-              Chemical-free 56°C bed bug heat treatment across Oxford and Oxfordshire. Single-visit eradication in
-              unmarked vehicles, backed by a 12-week written warranty.
+              Specialist steam, chemical, and 56°C heat bed bug treatments across Oxford and Oxfordshire. Discreet
+              unmarked vehicles and transparent fixed prices not subject to VAT.
             </p>
-            <p className="font-mono text-xs text-slate-300 tabular-nums">
-              <a href="tel:+441865509412" className="hover:text-white transition-colors">
-                01865 509 412
-              </a>{' '}
-              · hello@oxfordthermal.co.uk
-            </p>
+            <div className="space-y-1 font-mono text-xs text-slate-300 tabular-nums">
+              <p>
+                <a href={COMPANY_PHONE_HREF} className="hover:text-white transition-colors">
+                  {COMPANY_PHONE}
+                </a>
+              </p>
+              <p>
+                <a href={`mailto:${COMPANY_EMAIL}`} className="break-all hover:text-white transition-colors">
+                  {COMPANY_EMAIL}
+                </a>
+              </p>
+            </div>
           </div>
 
           <div>
             <h3 className="mb-3 text-sm font-semibold text-white">Sections</h3>
             <ul className="space-y-2 text-sm">
               {[
-                { label: 'BedBug Heat Treatment', id: 'heat-treatment' },
-                { label: 'Heat vs Chemical', id: 'heat-vs-chemical' },
+                { label: 'Steam, Chemical & Heat', id: 'treatments' },
+                { label: 'Treatment Plans', id: 'our-approach' },
                 { label: 'Prices & Estimator', id: 'prices' },
                 { label: 'FAQs', id: 'faqs' },
                 { label: 'Contact & Booking', id: 'contact' },
@@ -103,19 +111,21 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/blog/heat-treatment-vs-chemical-sprays-bed-bugs"
+                  to="/blog/bed-bug-heat-treatment-cost-oxford-guide"
                   className="text-slate-300 hover:text-white transition-colors"
                 >
-                  Heat vs Chemical Guide
+                  2026 Oxford Price Guide
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#1a4d8f] pt-8 text-xs text-slate-300 sm:flex-row sm:items-center">
+        <AccreditationBadges variant="footer" />
+
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#1a4d8f] pt-8 text-xs text-slate-300 sm:flex-row sm:items-center">
           <p>© 2026 Oxfordshire Bed Bugs Control. Unit 4, Botley Road Enterprise Park, Oxford OX2 0AB.</p>
-          <p>Serving OX1, OX2, OX3 & OX4 · Mon–Sun 07:00–21:00</p>
+          <p>Serving OX1, OX2, OX3 & OX4 · Prices not subject to VAT</p>
         </div>
       </div>
     </footer>

@@ -1,14 +1,15 @@
 import { Menu, Phone, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { COMPANY_PHONE, COMPANY_PHONE_HREF } from '../data/pricingAndFaqs';
 
 interface HeaderProps {
   onSectionJump?: (sectionId: string) => void;
 }
 
 const NAV_LINKS = [
-  { label: 'BedBug Heat Treatment', sectionId: 'heat-treatment', path: '/#heat-treatment' },
-  { label: 'Heat vs Chemical', sectionId: 'heat-vs-chemical', path: '/#heat-vs-chemical' },
+  { label: 'Bed Bugs Treatments', sectionId: 'treatments', path: '/#treatments' },
+  { label: 'Treatment Plans', sectionId: 'our-approach', path: '/#our-approach' },
   { label: 'Prices', sectionId: 'prices', path: '/#prices' },
   { label: 'Areas Covered', sectionId: 'areas-covered', path: '/#areas-covered' },
   { label: 'FAQs', sectionId: 'faqs', path: '/#faqs' },
@@ -61,7 +62,7 @@ export function Header({ onSectionJump }: HeaderProps) {
         {/* Zone 2: Single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-medium text-[#012555]/85"
+          className="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] xl:text-sm font-medium text-[#012555]/85"
         >
           {NAV_LINKS.map((item) => (
             <a
@@ -81,7 +82,7 @@ export function Header({ onSectionJump }: HeaderProps) {
         {/* Zone 3: Call us now link-to-call CTA */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="tel:+441865509412"
+            href={COMPANY_PHONE_HREF}
             className="hidden sm:inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#e10c0f] px-4 py-2 text-sm font-medium text-white hover:bg-[#b80a0d] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e10c0f]"
           >
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -120,11 +121,11 @@ export function Header({ onSectionJump }: HeaderProps) {
               </a>
             ))}
             <a
-              href="tel:+441865509412"
+              href={COMPANY_PHONE_HREF}
               className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#e10c0f] px-4 text-sm font-semibold text-white hover:bg-[#b80a0d]"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
-              <span>Call us now · 01865 509 412</span>
+              <span>Call us now · {COMPANY_PHONE}</span>
             </a>
           </div>
         </nav>

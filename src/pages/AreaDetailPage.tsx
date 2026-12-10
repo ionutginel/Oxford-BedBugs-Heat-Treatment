@@ -106,13 +106,14 @@ export function AreaDetailPage() {
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
-            <h2 className="text-xl font-bold text-[#012555]">Our 56°C Thermal Process in {area.name}</h2>
+            <h2 className="text-xl font-bold text-[#012555]">Steam, Chemical &amp; Heat Treatments in {area.name}</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.howWeTreat}</p>
             <ul className="mt-5 space-y-2 text-sm text-slate-700">
               {[
                 'Unmarked van attendance protecting resident and landlord privacy',
-                '100% egg, nymph & adult eradication in one 4–6 hour session',
-                '12-week written clearance guarantee across ' + area.postcode,
+                'Choice of Steam & Chemical (from £220) or Heat, Steam & Chemical (from £650)',
+                '3-month written warranty on 1–4 bed Heat packages · Prices not subject to VAT across ' +
+                  area.postcode,
               ].map((bullet) => (
                 <li key={bullet} className="flex items-start gap-2">
                   <Check className="mt-0.5 h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
@@ -170,9 +171,9 @@ export function AreaDetailPage() {
             <div className="mt-4 flex items-center gap-2 text-xs text-slate-500">
               <ShieldCheck className="h-4 w-4 text-[#e10c0f]" aria-hidden="true" />
               <span>
-                Comparing options? Read our{' '}
-                <Link to="/#heat-vs-chemical" className="font-medium text-[#e10c0f] underline">
-                  Heat vs Chemical comparison
+                Comparing options? View our{' '}
+                <Link to="/#our-approach" className="font-medium text-[#e10c0f] underline">
+                  Steam, Chemical &amp; Heat plans
                 </Link>{' '}
                 before booking.
               </span>
@@ -183,7 +184,7 @@ export function AreaDetailPage() {
 
       <ContactSection
         defaultArea={`${area.name} (${area.postcode})`}
-        defaultMessage={`Inquiry for ${area.name} (${area.postcode}) thermal bed bug treatment.`}
+        defaultMessage={`Inquiry for ${area.name} (${area.postcode}) bed bug treatment.`}
       />
     </div>
   );

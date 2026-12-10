@@ -79,13 +79,13 @@ export function BlogArticlePage() {
         <div className="mt-12 rounded-xl border border-slate-200 bg-slate-50 p-6">
           <h2 className="text-lg font-bold text-[#012555]">Oxfordshire Bed Bugs Control & Local Coverage</h2>
           <p className="mt-2 text-sm text-slate-600">
-            Ready to resolve a bed bug issue in one visit? Compare{' '}
-            <Link to="/#heat-vs-chemical" className="font-semibold text-[#e10c0f] underline underline-offset-4">
-              Heat vs Chemical treatment
+            Ready to book an inspection or multi-method treatment? Compare our{' '}
+            <Link to="/#our-approach" className="font-semibold text-[#e10c0f] underline underline-offset-4">
+              Steam, Chemical &amp; Heat plans
             </Link>
             , view our{' '}
             <Link to="/#prices" className="font-semibold text-[#e10c0f] underline underline-offset-4">
-              fixed Oxford prices
+              fixed VAT-free Oxford prices
             </Link>
             , or check dispatch coverage in your neighbourhood:
           </p>

@@ -28,10 +28,10 @@ export const OXFORD_AREAS: OxfordArea[] = [
     responseTime: '25 mins',
     metaTitle: 'Bed Bug Heat Treatment Jericho Oxford (OX2) | Oxfordshire Bed Bugs Control',
     metaDescription:
-      'Same-day chemical-free bed bug heat treatment in Jericho, Oxford (OX2). Single-visit thermal eradication for Victorian terraces & college lets. 12-week guarantee.',
+      'Bed bug steam, chemical & heat treatment in Jericho, Oxford (OX2). Inspection £120, Steam & Chemical from £220, or Heat plans with a 3-month warranty.',
     h1: 'Bed Bug Heat Treatment in Jericho, Oxford',
     heroSummary:
-      'Discreet, unmarked-van thermal bed bug eradication across Walton Street, Canal Street, and Cardigan Street with zero toxic sprays.',
+      'Discreet, unmarked-van steam, chemical, and 56°C thermal bed bug treatments across Walton Street, Canal Street, and Cardigan Street.',
     propertyProfile: 'Victorian Terraces, Canal Cottages & College Guest Suites',
     localChallenge:
       'Jericho’s dense rows of 19th-century brick terraces and narrow party-wall joists allow bed bugs to migrate easily between adjoining bedrooms, floorboards, and timber sash frames. Traditional chemical sprays struggle to reach deep behind original skirting boards or inside antique wooden bed frames without multiple disruptive visits.',
@@ -76,7 +76,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     responseTime: '30 mins',
     metaTitle: 'Bed Bug Heat Treatment Headington Oxford (OX3) | Oxfordshire Bed Bugs Control',
     metaDescription:
-      'Fast bed bug heat treatment in Headington, Oxford (OX3). Ideal for medical staff housing, Oxford Brookes student lets & family homes. 12-week warranty.',
+      'Fast bed bug steam, chemical & heat treatment in Headington, Oxford (OX3). Ideal for medical staff housing, student lets & family homes. 3-month Heat warranty.',
     h1: 'Bed Bug Heat Treatment in Headington, Oxford',
     heroSummary:
       'Rapid single-day thermal eradication near London Road, John Radcliffe Hospital, and Oxford Brookes campuses.',
@@ -124,7 +124,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     responseTime: '20 mins',
     metaTitle: 'Bed Bug Heat Treatment Botley & West Oxford (OX2) | Oxfordshire Bed Bugs Control',
     metaDescription:
-      'Trusted bed bug heat treatment in Botley, Osney Island & West Oxford (OX2). Chemical-free single-day elimination near Botley Road with 12-week cover.',
+      'Trusted bed bug steam, chemical & heat treatment in Botley, Osney Island & West Oxford (OX2). Inspection £120, treatments from £220 with 3-month Heat warranty.',
     h1: 'Bed Bug Heat Treatment in Botley & West Oxford',
     heroSummary:
       'Fast local dispatch across Botley Road, Osney Island, North Hinksey, and West Way apartments.',
@@ -148,7 +148,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     responseTime: '30 mins',
     metaTitle: 'Bed Bug Heat Treatment Marston Oxford (OX3) | Oxfordshire Bed Bugs Control',
     metaDescription:
-      'Chemical-free bed bug heat treatment in Marston & New Marston, Oxford (OX3). Safe for children & pets, completed in one visit with 12-week guarantee.',
+      'Professional bed bug steam, chemical & 56°C heat treatment in Marston & New Marston, Oxford (OX3). Non-VAT prices from £220 and 3-month warranty on Heat plans.',
     h1: 'Bed Bug Heat Treatment in Marston & New Marston',
     heroSummary:
       'Odourless, non-toxic thermal pest elimination along Marston Road, Cherwell Drive, and Old Marston village.',
@@ -196,7 +196,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     responseTime: '30 mins',
     metaTitle: 'Bed Bug Heat Treatment Wolvercote & Cutteslowe (OX2) | Oxfordshire Bed Bugs Control',
     metaDescription:
-      'Reliable bed bug heat treatment in Wolvercote and Cutteslowe, Oxford (OX2). One-day thermal elimination with unmarked vehicles & 12-week warranty.',
+      'Reliable bed bug steam, chemical & heat treatment in Wolvercote and Cutteslowe, Oxford (OX2). Unmarked vehicles, non-VAT prices & 3-month Heat warranty.',
     h1: 'Bed Bug Heat Treatment in Wolvercote & Cutteslowe',
     heroSummary:
       'Complete same-day thermal eradication across Upper Wolvercote, Lower Wolvercote, and the Cutteslowe Park corridor.',

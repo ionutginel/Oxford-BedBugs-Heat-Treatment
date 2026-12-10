@@ -1,6 +1,6 @@
 import { OXFORD_AREAS, getAreaBySlug } from '../data/areas.ts';
 import { BLOG_POSTS, getBlogPostBySlug } from '../data/blogPosts.ts';
-import { FAQ_ITEMS } from '../data/pricingAndFaqs.ts';
+import { COMPANY_EMAIL, FAQ_ITEMS, INSPECTION_PRICE, PROPERTY_PRICE_ROWS } from '../data/pricingAndFaqs.ts';
 
 export interface BreadcrumbItem {
   name: string;
@@ -16,21 +16,24 @@ export interface RouteSeoMeta {
   schemas: Record<string, unknown>[];
 }
 
+export type QuoteServiceTier = 'inspection' | 'steam_chemical' | 'heat_combo';
+export type QuotePropertySize = '1-room' | '1-bed' | '2-bed' | '3-bed' | '4-bed';
+
 export interface QuoteEstimateInput {
-  bedrooms: number;
-  propertyType: 'residential' | 'hmo' | 'hotel';
-  severity: 'early' | 'moderate' | 'severe';
+  serviceTier: QuoteServiceTier;
+  propertySize: QuotePropertySize;
 }
 
 export interface QuoteEstimateResult {
   estimatedPriceGbp: number;
-  durationHours: string;
-  heatersDeployed: number;
-  wirelessProbes: number;
+  packageLabel: string;
+  visitsLabel: string;
+  methodsLabel: string;
+  warrantyLabel: string;
 }
 
 export function normalizeBaseUrl(rawUrl?: string): string {
-  const fallback = 'https://oxfordthermal.co.uk';
+  const fallback = 'https://oxfordshirebedbugscontrol.co.uk';
   if (!rawUrl || !rawUrl.trim()) {
     return fallback;
   }
@@ -49,38 +52,34 @@ export function countBlogWords(post: { title: string; excerpt: string; sections:
     .filter(Boolean).length;
 }
 
-export function estimateHeatTreatmentQuote(input: QuoteEstimateInput): QuoteEstimateResult {
-  const bedrooms = Math.max(1, Math.min(8, Math.round(input.bedrooms)));
-  const baseMap: Record<number, number> = {
-    1: 220,
-    2: 450,
-    3: 650,
-    4: 895,
-  };
-  let price = bedrooms <= 4 ? baseMap[bedrooms] : 895 + (bedrooms - 4) * 180;
-
-  if (input.propertyType === 'hmo') {
-    price += 90;
-  } else if (input.propertyType === 'hotel') {
-    price += 140;
+export function estimateBedBugQuote(input: QuoteEstimateInput): QuoteEstimateResult {
+  if (input.serviceTier === 'inspection') {
+    return {
+      estimatedPriceGbp: INSPECTION_PRICE.priceGbp,
+      packageLabel: INSPECTION_PRICE.packageLabel,
+      visitsLabel: '1 diagnostic visit',
+      methodsLabel: 'Full room-by-room visual & harbourage survey',
+      warrantyLabel: 'Written report & clear price quote (No VAT)',
+    };
   }
 
-  if (input.severity === 'moderate') {
-    price += 60;
-  } else if (input.severity === 'severe') {
-    price += 140;
+  const row = PROPERTY_PRICE_ROWS.find((item) => item.sizeId === input.propertySize) ?? PROPERTY_PRICE_ROWS[0];
+  if (input.serviceTier === 'steam_chemical') {
+    return {
+      estimatedPriceGbp: row.steamChemical.priceGbp,
+      packageLabel: row.steamChemical.packageLabel,
+      visitsLabel: row.sizeId === '1-room' ? '1 visit' : 'Complete steam & chemical treatment',
+      methodsLabel: '160°C+ dry steam + BPCA residual chemical barrier',
+      warrantyLabel: 'Prices are not subject to VAT',
+    };
   }
-
-  const heatersDeployed = Math.min(8, Math.max(2, bedrooms * 2));
-  const wirelessProbes = Math.min(20, Math.max(6, bedrooms * 4 + 2));
-  const minHours = Math.min(10, 3 + bedrooms);
-  const maxHours = minHours + 1;
 
   return {
-    estimatedPriceGbp: price,
-    durationHours: `${minHours}–${maxHours} hours`,
-    heatersDeployed,
-    wirelessProbes,
+    estimatedPriceGbp: row.heatCombo.priceGbp,
+    packageLabel: row.heatCombo.packageLabel,
+    visitsLabel: row.sizeId === '1-room' ? '1 visit' : 'Main treatment + follow-up visit',
+    methodsLabel: '56°C whole-room heat + dry steam + residual chemical',
+    warrantyLabel: row.heatCombo.warranty ? `${row.heatCombo.warranty} (No VAT)` : 'Prices are not subject to VAT',
   };
 }
 
@@ -91,11 +90,11 @@ export function buildLocalBusinessSchema(baseUrl: string): Record<string, unknow
     '@id': `${baseUrl}/#localbusiness`,
     name: 'Oxfordshire Bed Bugs Control',
     url: baseUrl,
-    telephone: '+44-1865-509-412',
-    email: 'hello@oxfordthermal.co.uk',
-    priceRange: '££',
+    telephone: '+44-1865-575-112',
+    email: COMPANY_EMAIL,
+    priceRange: '£120–£1,650',
     description:
-      'Specialist chemical-free bed bug heat treatment across Oxford and Oxfordshire (OX1–OX4). Single-visit 56°C eradication with a 12-week clearance guarantee.',
+      'Specialist bed bug treatments in Oxford and Oxfordshire (OX1–OX4): dry steam, targeted chemical, and 56°C convective heat protocols. Inspection from £120, prices not subject to VAT.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Unit 4, Botley Road Enterprise Park',
@@ -156,9 +155,9 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
       })),
     };
     return {
-      title: 'Bed Bug Heat Treatment Oxford | Oxfordshire Bed Bugs Control',
+      title: 'Oxfordshire Bed Bugs Control | Steam, Chemical & Heat Treatments',
       description:
-        'Chemical-free bed bug heat treatment in Oxford. Single-visit thermal eradication across Jericho, Summertown, Headington & Cowley with a 12-week guarantee.',
+        'Bed bug treatments in Oxford using dry steam, chemical, and 56°C heat. Inspection £120, single-room Steam & Chemical £220, and 3-month warranty Heat packages.',
       canonical: `${baseUrl}/`,
       ogType: 'website',
       breadcrumbs,
@@ -174,7 +173,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
     return {
       title: 'Areas Covered in Oxford (OX1–OX4) | Oxfordshire Bed Bugs Control',
       description:
-        'Local bed bug heat treatment dispatch across Oxford micro-areas: Jericho, Summertown, Headington, Cowley, Botley, Marston, Iffley & Wolvercote.',
+        'Local steam, chemical, and heat bed bug treatments across Oxford: Jericho, Summertown, Headington, Cowley, Botley, Marston, Iffley & Wolvercote.',
       canonical: `${baseUrl}/areas`,
       ogType: 'website',
       breadcrumbs,
@@ -195,11 +194,11 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         '@context': 'https://schema.org',
         '@type': 'Service',
         name: area.h1,
-        serviceType: 'Bed Bug Heat Treatment',
+        serviceType: 'Bed Bug Steam, Chemical & Heat Treatment',
         provider: {
           '@type': 'LocalBusiness',
           name: 'Oxfordshire Bed Bugs Control',
-          telephone: '+44-1865-509-412',
+          telephone: '+44-1865-575-112',
         },
         areaServed: {
           '@type': 'Place',
@@ -236,9 +235,9 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
       { name: 'Blog', path: '/blog' },
     ];
     return {
-      title: 'Bed Bug Heat Treatment Guides | Oxfordshire Bed Bugs Control Blog',
+      title: 'Bed Bug Treatment Guides | Oxfordshire Bed Bugs Control Blog',
       description:
-        'Expert guides on 56°C bed bug heat treatment, chemical spray comparisons, mattress inspection, Oxford HMO compliance, and travel prevention.',
+        'Expert Oxford guides on steam, chemical, and 56°C heat bed bug treatments, transparent pricing, mattress checks, HMO compliance, and preparation.',
       canonical: `${baseUrl}/blog`,
       ogType: 'website',
       breadcrumbs,
@@ -318,7 +317,7 @@ function escapeXml(value: string): string {
 
 export function generateSitemapXml(rawBaseUrl?: string): string {
   const baseUrl = normalizeBaseUrl(rawBaseUrl);
-  const today = '2026-12-09';
+  const today = '2026-12-10';
   const urls = getAllCanonicalPaths().map((path) => {
     const priority = path === '/' ? '1.0' : path === '/areas' || path === '/blog' ? '0.9' : '0.8';
     const changefreq = path === '/' || path === '/blog' ? 'weekly' : 'monthly';

@@ -1,6 +1,12 @@
 import { CheckCircle2, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { OXFORD_AREAS } from '../data/areas';
+import {
+  COMPANY_EMAIL,
+  COMPANY_PHONE,
+  COMPANY_PHONE_HREF,
+  CONTACT_PACKAGE_OPTIONS,
+} from '../data/pricingAndFaqs';
 
 interface ContactSectionProps {
   defaultArea?: string;
@@ -10,7 +16,7 @@ interface ContactSectionProps {
 
 export function ContactSection({
   defaultArea = 'Jericho (OX2)',
-  defaultPropertySize = '2 Bedroom Home or Flat (£450)',
+  defaultPropertySize = CONTACT_PACKAGE_OPTIONS[1],
   defaultMessage = '',
 }: ContactSectionProps) {
   const [name, setName] = useState('');
@@ -72,7 +78,7 @@ export function ContactSection({
       setPhone('');
       setMessage('');
     } catch {
-      setErrorMsg('Network error submitting your request. Please call 01865 509 412 directly.');
+      setErrorMsg(`Network error submitting your request. Please call ${COMPANY_PHONE} directly.`);
     } finally {
       setSubmitting(false);
     }
@@ -84,13 +90,14 @@ export function ContactSection({
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="text-sm font-medium text-[#e10c0f]">Rapid Oxford Dispatch</p>
+              <p className="text-sm font-semibold text-[#e10c0f]">Rapid Oxford Dispatch</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
-                Book a Same-Day Survey or Fixed Quote
+                Book an Inspection or Treatment Today
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Speak directly with our Oxfordshire Bed Bugs Control specialists. Every visit is carried out in plain,
-                unmarked vehicles with zero exterior pest-control signage.
+                Speak directly with our Oxfordshire Bed Bugs Control specialists to arrange a £120 inspection, Steam &amp;
+                Chemical treatment, or full Heat, Steam &amp; Chemical programme. All visits use plain unmarked
+                vehicles.
               </p>
             </div>
 
@@ -99,14 +106,23 @@ export function ContactSection({
                 <Phone className="mt-0.5 h-5 w-5 text-[#e10c0f] shrink-0" aria-hidden="true" />
                 <div>
                   <p className="font-semibold text-[#012555]">Oxford Direct Line</p>
-                  <p className="font-mono tabular-nums text-slate-600">01865 509 412 (Mon–Sun, 07:00–21:00)</p>
+                  <p className="font-mono tabular-nums text-slate-600">
+                    <a href={COMPANY_PHONE_HREF} className="hover:text-[#e10c0f] transition-colors">
+                      {COMPANY_PHONE}
+                    </a>{' '}
+                    (Mon–Sun, 07:00–21:00)
+                  </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-5 w-5 text-[#e10c0f] shrink-0" aria-hidden="true" />
                 <div>
                   <p className="font-semibold text-[#012555]">Email Enquiries</p>
-                  <p className="text-slate-600">hello@oxfordthermal.co.uk</p>
+                  <p className="text-slate-600 break-all">
+                    <a href={`mailto:${COMPANY_EMAIL}`} className="hover:text-[#e10c0f] transition-colors">
+                      {COMPANY_EMAIL}
+                    </a>
+                  </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -119,8 +135,10 @@ export function ContactSection({
               <div className="flex items-start gap-3">
                 <ShieldCheck className="mt-0.5 h-5 w-5 text-[#e10c0f] shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-[#012555]">12-Week Written Guarantee</p>
-                  <p className="text-slate-600">Full single-visit thermal clearance certificate included</p>
+                  <p className="font-semibold text-[#012555]">Transparent Non-VAT Pricing</p>
+                  <p className="text-slate-600">
+                    Prices are not subject to VAT · 3-month warranty on 1–4 bed Heat packages
+                  </p>
                 </div>
               </div>
             </div>
@@ -132,19 +150,19 @@ export function ContactSection({
                 <div className="space-y-4 py-6" role="status" aria-live="polite">
                   <div className="flex items-center gap-3 text-emerald-700">
                     <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
-                    <h3 className="text-xl font-bold text-slate-900">Quote Request Received</h3>
+                    <h3 className="text-xl font-bold text-[#012555]">Booking Request Received</h3>
                   </div>
                   <p className="text-sm leading-relaxed text-slate-600">
-                    Thank you. An Oxford thermal technician will call or email within 30 minutes during dispatch hours
-                    with your fixed-price schedule.
+                    Thank you. An Oxfordshire Bed Bugs Control specialist will call or email within 30 minutes during
+                    dispatch hours to confirm your appointment.
                   </p>
-                  <p className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                  <p className="font-mono text-sm font-semibold text-[#012555] tabular-nums">
                     Reference ID: {submittedRef}
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmittedRef(null)}
-                    className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 transition-colors"
+                    className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-[#012555] hover:bg-slate-50 transition-colors"
                   >
                     Send Another Enquiry
                   </button>
@@ -164,7 +182,7 @@ export function ContactSection({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Emma Richardson"
-                        className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
+                        className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#012555] placeholder:text-slate-400 focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
                       />
                     </div>
                     <div>
@@ -179,7 +197,7 @@ export function ContactSection({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="01865 or 07..."
-                        className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
+                        className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#012555] placeholder:text-slate-400 focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
                       />
                     </div>
                   </div>
@@ -197,7 +215,7 @@ export function ContactSection({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.co.uk"
-                        className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
+                        className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#012555] placeholder:text-slate-400 focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
                       />
                     </div>
                     <div>
@@ -209,7 +227,7 @@ export function ContactSection({
                         name="area"
                         value={area}
                         onChange={(e) => setArea(e.target.value)}
-                        className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
+                        className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#012555] focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
                       >
                         {OXFORD_AREAS.map((a) => (
                           <option key={a.slug} value={`${a.name} (${a.postcode})`}>
@@ -224,21 +242,20 @@ export function ContactSection({
 
                   <div>
                     <label htmlFor="contact-size" className="block text-sm font-medium text-slate-800">
-                      Property Size
+                      Inspection or Treatment Package
                     </label>
                     <select
                       id="contact-size"
                       name="propertySize"
                       value={propertySize}
                       onChange={(e) => setPropertySize(e.target.value)}
-                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
+                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#012555] focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
                     >
-                      <option value="Single Room / Studio (From £220)">Single Room / Studio (From £220)</option>
-                      <option value="2 Bedroom Home or Flat (£450)">2 Bedroom Home or Flat (£450)</option>
-                      <option value="3 Bedroom Family House (£650)">3 Bedroom Family House (£650)</option>
-                      <option value="4+ Bed / Student HMO & Hotel (From £895)">
-                        4+ Bed / Student HMO & Hotel (From £895)
-                      </option>
+                      {CONTACT_PACKAGE_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -252,8 +269,8 @@ export function ContactSection({
                       rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Number of affected bedrooms, preferred dates, or parking notes..."
-                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
+                      placeholder="Number of affected rooms, preferred appointment day, or parking notes..."
+                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#012555] placeholder:text-slate-400 focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
                     />
                   </div>
 
@@ -272,9 +289,9 @@ export function ContactSection({
                       disabled={submitting}
                       className="inline-flex items-center justify-center rounded-lg bg-[#e10c0f] px-6 py-3 text-sm font-semibold text-white hover:bg-[#b80a0d] disabled:opacity-60 transition-colors whitespace-nowrap"
                     >
-                      {submitting ? 'Sending Request...' : 'Request Free Oxford Quote'}
+                      {submitting ? 'Sending Request...' : 'Request Oxford Booking'}
                     </button>
-                    <p className="text-xs text-slate-500">Zero obligation · Unmarked vans · Same-day reply</p>
+                    <p className="text-xs text-slate-500">Prices not subject to VAT · Unmarked vans</p>
                   </div>
                 </form>
               )}

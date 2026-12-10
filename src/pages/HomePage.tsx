@@ -1,14 +1,27 @@
-import { ArrowRight, Check, ChevronDown, Flame, Shield, Thermometer, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Droplets, Flame, Shield, SprayCan, Thermometer } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AccreditationBadges } from '../components/AccreditationBadges';
 import { BlogVisual } from '../components/BlogVisual';
 import { ContactSection } from '../components/ContactSection';
 import { OxfordMap } from '../components/OxfordMap';
 import { OXFORD_AREAS, type OxfordArea } from '../data/areas';
 import { BLOG_POSTS } from '../data/blogPosts';
-import { COMPARISON_ROWS, FAQ_ITEMS, PRICING_TIERS } from '../data/pricingAndFaqs';
-import { estimateHeatTreatmentQuote, type QuoteEstimateInput } from '../utils/seo';
+import {
+  COMPANY_PHONE,
+  FAQ_ITEMS,
+  INSPECTION_PRICE,
+  PROPERTY_PRICE_ROWS,
+  SERVICE_COMPARISON_ROWS,
+  TREATMENT_METHODS,
+} from '../data/pricingAndFaqs';
+import {
+  estimateBedBugQuote,
+  type QuoteEstimateInput,
+  type QuotePropertySize,
+  type QuoteServiceTier,
+} from '../utils/seo';
 
 export function HomePage() {
   const [selectedArea, setSelectedArea] = useState<OxfordArea>(OXFORD_AREAS[0]);
@@ -16,29 +29,38 @@ export function HomePage() {
 
   // Interactive Quote Estimator State
   const [quoteInput, setQuoteInput] = useState<QuoteEstimateInput>({
-    bedrooms: 2,
-    propertyType: 'residential',
-    severity: 'early',
+    serviceTier: 'heat_combo',
+    propertySize: '2-bed',
   });
-  const quoteResult = estimateHeatTreatmentQuote(quoteInput);
+  const quoteResult = estimateBedBugQuote(quoteInput);
 
-  // Pre-filled contact state from estimator or pricing card
+  // Pre-filled contact state from estimator or pricing table
   const [contactPreset, setContactPreset] = useState<{
     area?: string;
     propertySize?: string;
     message?: string;
   }>({});
 
-  function applyPresetAndScrollToContact(propertySize: string, message?: string) {
+  function applyPresetAndScrollToContact(packageLabel: string, message?: string) {
     setContactPreset({
       area: `${selectedArea.name} (${selectedArea.postcode})`,
-      propertySize,
+      propertySize: packageLabel,
       message,
     });
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   const featuredPosts = BLOG_POSTS.slice(0, 3);
+
+  function renderMethodIcon(id: 'steam' | 'chemical' | 'heat') {
+    if (id === 'steam') {
+      return <Droplets className="h-4 w-4 text-red-300 shrink-0" aria-hidden="true" />;
+    }
+    if (id === 'chemical') {
+      return <SprayCan className="h-4 w-4 text-red-300 shrink-0" aria-hidden="true" />;
+    }
+    return <Flame className="h-4 w-4 text-red-300 shrink-0" aria-hidden="true" />;
+  }
 
   return (
     <div className="bg-white text-[#012555]">
@@ -48,15 +70,15 @@ export function HomePage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
               <p className="text-sm font-semibold text-[#e10c0f]">
-                Oxford & Oxfordshire (OX1–OX4) · Chemical-Free · Single Visit
+                Oxford & Oxfordshire (OX1–OX4) · Steam, Chemical & Heat Treatments
               </p>
               <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#012555] sm:text-5xl leading-[1.1]">
-                Bed Bug Heat Treatment in Oxford — Eradicated in One Visit
+                Bed Bug Control in Oxford — Steam, Chemical &amp; Heat Treatments
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                Controlled 56°C convective thermal remediation destroys adult bed bugs, nymphs, and unhatched eggs
-                deep inside mattresses, bed frames, and skirting boards in 4–6 hours. Zero toxic sprays, unmarked
-                vehicles, and a 12-week written guarantee.
+                Professional bed bug inspection and complete multi-method eradication across Oxford. We deliver precision
+                dry steam, targeted BPCA chemical treatments, and 56°C whole-room heat programmes tailored to your room,
+                home, or HMO—with fixed transparent prices and unmarked vehicles.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -68,7 +90,7 @@ export function HomePage() {
                   }}
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#e10c0f] px-6 py-3 text-sm font-semibold text-white hover:bg-[#b80a0d] transition-colors whitespace-nowrap"
                 >
-                  <span>Book Same-Day Survey</span>
+                  <span>Book Inspection or Quote</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
@@ -84,11 +106,11 @@ export function HomePage() {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
-                <span>BPCA Compliant Technicians</span>
+                <span>BPCA Certified Technicians</span>
                 <span className="hidden sm:inline" aria-hidden="true">·</span>
-                <span>Sleep in Your Bed Tonight</span>
+                <span className="font-mono tabular-nums">{COMPANY_PHONE}</span>
                 <span className="hidden sm:inline" aria-hidden="true">·</span>
-                <span className="font-mono tabular-nums">01865 509 412</span>
+                <span>Prices not subject to VAT</span>
               </div>
             </div>
 
@@ -96,7 +118,7 @@ export function HomePage() {
               <div className="h-full min-h-[280px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                 <img
                   src="/src/assets/images/hero_heat_machine_1796819964669.jpg"
-                  alt="Oxfordshire Bed Bugs Control technician calibrating a commercial industrial bed bug heat treatment machine with insulated thermal ducting in an Oxford bedroom"
+                  alt="Oxfordshire Bed Bugs Control technician preparing commercial bed bug treatment equipment in an Oxford bedroom"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-center"
                 />
@@ -107,16 +129,16 @@ export function HomePage() {
           {/* 4-column Proof Strip */}
           <div className="mt-12 grid grid-cols-2 gap-4 border-t border-slate-200 pt-8 sm:grid-cols-4 sm:gap-8">
             <div>
-              <p className="font-mono text-2xl font-bold text-[#012555] tabular-nums sm:text-3xl">56°C</p>
-              <p className="mt-1 text-sm text-slate-600">Lethal convective core heat</p>
+              <p className="font-mono text-2xl font-bold text-[#012555] tabular-nums sm:text-3xl">3 Methods</p>
+              <p className="mt-1 text-sm text-slate-600">Steam, chemical &amp; heat protocols</p>
             </div>
             <div>
-              <p className="font-mono text-2xl font-bold text-[#012555] tabular-nums sm:text-3xl">1 Visit</p>
-              <p className="mt-1 text-sm text-slate-600">100% egg, nymph & adult kill</p>
+              <p className="font-mono text-2xl font-bold text-[#012555] tabular-nums sm:text-3xl">£120</p>
+              <p className="mt-1 text-sm text-slate-600">Full Oxford bed bug inspection</p>
             </div>
             <div>
-              <p className="font-mono text-2xl font-bold text-[#012555] tabular-nums sm:text-3xl">12 Weeks</p>
-              <p className="mt-1 text-sm text-slate-600">Written clearance guarantee</p>
+              <p className="font-mono text-2xl font-bold text-[#012555] tabular-nums sm:text-3xl">3 Months</p>
+              <p className="mt-1 text-sm text-slate-600">Written warranty on Heat plans</p>
             </div>
             <div>
               <p className="font-mono text-2xl font-bold text-[#012555] tabular-nums sm:text-3xl">Unmarked</p>
@@ -126,130 +148,120 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* HOW BEDBUG HEAT TREATMENT WORKS */}
-      <section id="heat-treatment" className="scroll-mt-16 border-b border-[#1a4d8f] bg-[#012555] py-16 text-white sm:py-20">
+      <AccreditationBadges />
+
+      {/* 2. OUR 3 BED BUG TREATMENTS (STEAM, CHEMICAL & HEAT) */}
+      <section id="treatments" className="scroll-mt-16 border-b border-[#1a4d8f] bg-[#012555] py-16 text-white sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <div>
+                <p className="text-sm font-medium text-red-300">Complete In-House Capabilities</p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
+                  Steam, Chemical &amp; Heat Treatments Under One Roof
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-slate-200">
+                  Every property layout and infestation stage responds best to the right combination of methods. Unlike
+                  single-method contractors, Oxfordshire Bed Bugs Control performs commercial dry steam, BPCA residual
+                  chemical spraying, and 56°C convective heating in-house.
+                </p>
+              </div>
+
               <div className="overflow-hidden rounded-xl border border-[#1a4d8f] bg-[#06326b]">
                 <img
                   src="/src/assets/images/process_thermal_monitoring_1796816456313.jpg"
-                  alt="Technician inspecting bedroom skirting board with thermal imaging camera in Oxford"
+                  alt="Technician inspecting bedroom skirting board and mattress perimeter in Oxford"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className="aspect-[4/3] w-full object-cover"
                 />
                 <div className="border-t border-[#1a4d8f] p-5">
-                  <p className="text-sm font-semibold tracking-[0.01em] text-white">Real-Time Wireless Telemetry</p>
+                  <p className="text-sm font-semibold tracking-[0.01em] text-white">
+                    Targeted Multi-Method Eradication
+                  </p>
                   <p className="mt-1 text-sm text-slate-200">
-                    Up to 10 wireless thermal probes verify deep mattress seams, timber bed joints, and skirting
-                    cavities hold 52°C–60°C for a full 90-minute dwell window.
+                    Combining dry steam on fabrics, residual chemical around frames and skirting, and calibrated room
+                    heat eliminates both exposed insects and deeply hidden eggs.
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-6">
-              <div>
-                <p className="text-sm font-medium text-red-300">How Thermal Remediation Works</p>
-                <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
-                  Engineered to Reach Every Hiding Place in One Afternoon
-                </h2>
-                <p className="mt-3 text-base leading-relaxed text-slate-200">
-                  Unlike surface sprays that insects avoid or resist, dry convective heat saturates every cubic metre
-                  of the room—including behind period plasterwork, inside pocket springs, and beneath floorboards.
-                </p>
-              </div>
+            <div className="lg:col-span-7 space-y-5">
+              {TREATMENT_METHODS.map((method, index) => (
+                <motion.div
+                  key={method.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: index * 0.06 }}
+                  className="rounded-xl border border-[#1a4d8f] bg-[#06326b] p-6"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      {renderMethodIcon(method.id)}
+                      <span className="font-mono text-xs font-semibold text-red-300 tabular-nums">
+                        {method.num}.
+                      </span>
+                      <h3 className="text-lg font-bold tracking-[0.01em] text-white">{method.name}</h3>
+                    </div>
+                    <span className="font-mono text-xs text-slate-300">{method.temperatureOrType}</span>
+                  </div>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                {[
-                  {
-                    num: '01',
-                    title: 'Thermal Scoping & Sensor Setup',
-                    text: 'We inspect adjoining rooms and place wireless thermocouples inside the coldest mattress and skirting spots.',
-                  },
-                  {
-                    num: '02',
-                    title: 'Controlled Ramp to 56°C',
-                    text: 'High-airflow electric heaters circulate clean dry air evenly, preventing cool pockets without scorching wood.',
-                  },
-                  {
-                    num: '03',
-                    title: '90-Minute Lethal Soak',
-                    text: 'Once the coldest probe exceeds 52°C, proteins inside adults, nymphs, and unhatched eggs coagulate irreversibly.',
-                  },
-                  {
-                    num: '04',
-                    title: 'Same-Evening Safe Return',
-                    text: 'Rooms cool naturally within an hour. Zero chemical residue means babies and pets sleep safely the same night.',
-                  },
-                ].map((step, index) => (
-                  <motion.div
-                    key={step.num}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.35, delay: index * 0.06 }}
-                    className="rounded-xl border border-[#1a4d8f] bg-[#06326b] p-5"
-                  >
-                    <p className="font-mono text-xs font-semibold text-red-300 tabular-nums">{step.num}.</p>
-                    <h3 className="mt-1.5 text-base font-semibold tracking-[0.01em] text-white">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-200">{step.text}</p>
-                  </motion.div>
-                ))}
-              </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-200">{method.summary}</p>
+
+                  <ul className="mt-4 grid grid-cols-1 gap-2 border-t border-[#1a4d8f] pt-4 text-xs text-slate-200 sm:grid-cols-1">
+                    {method.highlights.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-3.5 w-3.5 text-red-300 shrink-0" aria-hidden="true" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. HEAT VS CHEMICAL */}
-      <section id="heat-vs-chemical" className="border-b border-slate-200 bg-white py-20">
+      {/* 3. TREATMENT PLANS COMPARISON (STEAM & CHEMICAL VS HEAT, STEAM & CHEMICAL) */}
+      <section id="our-approach" className="scroll-mt-16 border-b border-slate-200 bg-white py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#e10c0f]">Heat vs Chemical Comparison</p>
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold text-[#e10c0f]">How Our Programmes Work Together</p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
-              Why Oxford Homeowners Choose Heat Over Chemical Sprays
+              Choosing Between Inspection, Steam &amp; Chemical, or Heat, Steam &amp; Chemical
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Over 75% of UK urban bed bug strains now resist standard pyrethroid insecticides, and liquid sprays
-              cannot penetrate sealed eggs. Thermal treatment solves the entire infestation in one scheduled day.
+              Because we deliver all three treatment disciplines ourselves, we match the plan to your infestation level,
+              property layout, and budget—whether you want a diagnostic £120 inspection first, a direct Steam &amp;
+              Chemical service, or our full triple-method Heat, Steam &amp; Chemical programme with follow-up and a
+              3-month warranty.
             </p>
           </div>
 
           <div className="mt-10 overflow-x-auto rounded-xl border border-slate-200 bg-white">
-            <table className="w-full min-w-[680px] text-left text-sm">
+            <table className="w-full min-w-[760px] text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50">
-                  <th className="px-5 py-4 font-semibold text-[#012555]">Comparison Factor</th>
-                  <th className="bg-red-50/70 px-5 py-4 font-semibold text-[#012555]">
-                    <span className="inline-flex items-center gap-2">
-                      <Flame className="h-4 w-4 text-[#e10c0f]" aria-hidden="true" />
-                      56°C Thermal Heat Treatment
-                    </span>
+                  <th className="px-5 py-4 font-semibold text-[#012555]">Service Feature</th>
+                  <th className="px-5 py-4 font-semibold text-[#012555]">Inspection (£120)</th>
+                  <th className="bg-slate-100/70 px-5 py-4 font-semibold text-[#012555]">
+                    Steam &amp; Chemical (From £220)
                   </th>
-                  <th className="px-5 py-4 font-semibold text-slate-700">Traditional Chemical Sprays</th>
+                  <th className="bg-red-50/70 px-5 py-4 font-semibold text-[#012555]">
+                    Heat, Steam &amp; Chemical (From £650)
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.criterion} className="align-top">
-                    <td className="px-5 py-4 font-medium text-[#012555]">{row.criterion}</td>
-                    <td className="bg-red-50/30 px-5 py-4 text-slate-800">
-                      <div className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 h-4 w-4 text-emerald-700 shrink-0" aria-hidden="true" />
-                        <div>
-                          <p className="font-medium text-[#012555]">{row.heat}</p>
-                          <p className="mt-0.5 text-xs font-medium text-[#e10c0f]">{row.heatAdvantage}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-5 py-4 text-slate-600">
-                      <div className="flex items-start gap-2.5">
-                        <X className="mt-0.5 h-4 w-4 text-slate-400 shrink-0" aria-hidden="true" />
-                        <span>{row.chemical}</span>
-                      </div>
-                    </td>
+                {SERVICE_COMPARISON_ROWS.map((row) => (
+                  <tr key={row.factor} className="align-top">
+                    <td className="px-5 py-4 font-medium text-[#012555]">{row.factor}</td>
+                    <td className="px-5 py-4 text-slate-600">{row.inspection}</td>
+                    <td className="bg-slate-50/50 px-5 py-4 text-slate-700">{row.steamChemical}</td>
+                    <td className="bg-red-50/30 px-5 py-4 text-[#012555] font-medium">{row.heatCombo}</td>
                   </tr>
                 ))}
               </tbody>
@@ -259,202 +271,236 @@ export function HomePage() {
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
               <div className="flex items-center gap-2.5 text-[#012555]">
-                <Shield className="h-5 w-5 text-[#e10c0f]" aria-hidden="true" />
-                <h3 className="text-lg font-semibold">Keep Your Mattresses & Upholstered Furniture</h3>
+                <Thermometer className="h-5 w-5 text-[#e10c0f]" aria-hidden="true" />
+                <h3 className="text-lg font-semibold">When Steam &amp; Chemical Works Best</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                Traditional spray contractors routinely tell households to discard expensive mattresses and divan beds.
-                Thermal heat penetrates right to the core of pocket springs and hardwood slats—saving you £1,000+ in
-                replacement costs.
+                Starting at £220 for a single room (1 visit) and £420–£760 for 1–4 bedroom properties, combining
+                160°C+ dry steam with residual insecticide provides rapid, economical knockdown when bed bugs are focused
+                on mattresses, frames, and skirting boards.
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
               <div className="flex items-center gap-2.5 text-[#012555]">
-                <Thermometer className="h-5 w-5 text-[#e10c0f]" aria-hidden="true" />
-                <h3 className="text-lg font-semibold">Zero Pesticides for Children, Pets & Asthma</h3>
+                <Shield className="h-5 w-5 text-[#e10c0f]" aria-hidden="true" />
+                <h3 className="text-lg font-semibold">When Heat, Steam &amp; Chemical Is Recommended</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                No neurotoxic residual sprays, aerosols, or lingering chemical odours touch your sheets or carpets. Once
-                rooms cool back to ambient temperature, babies, dogs, and allergy sufferers can enter immediately.
+                For deep-seated infestations across floorboards, wall voids, or multiple bedrooms—or when landlords and
+                families want complete certainty—adding 56°C whole-room heat plus steam, chemical, follow-up, and a
+                3-month written warranty provides maximum protection.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. PRICES & INTERACTIVE QUOTE ESTIMATOR */}
-      <section id="prices" className="border-b border-slate-200 bg-slate-50 py-20">
+      {/* 4. PRICES & INTERACTIVE QUOTE ESTIMATOR */}
+      <section id="prices" className="scroll-mt-16 border-b border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#e10c0f]">Transparent Oxford Pricing</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
-              Fixed-Price Bed Bug Heat Treatment Packages
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Bed bug heat treatment in Oxford starts from £220. All packages include wireless thermal probe
-              monitoring, unmarked van attendance across OX1–OX4, post-treatment verification, and our 12-week written
-              clearance warranty.
-            </p>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold text-[#e10c0f]">Transparent Oxford Pricing</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
+                Fixed Inspection &amp; Bed Bug Treatment Prices
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
+                Every treatment price below is transparent and final—
+                <strong className="font-semibold text-[#012555]">prices are not subject to VAT.</strong> Choose a
+                diagnostic inspection, a Steam &amp; Chemical package, or a Heat, Steam &amp; Chemical package.
+              </p>
+            </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {PRICING_TIERS.map((tier) => (
-              <div
-                key={tier.id}
-                className={`flex flex-col justify-between rounded-xl border bg-white p-6 ${
-                  tier.recommended ? 'border-[#e10c0f] ring-1 ring-[#e10c0f]' : 'border-slate-200'
-                }`}
-              >
-                <div>
-                  <p className="text-xs font-medium text-slate-500">
-                    {tier.recommended ? 'Most Popular · ' : ''}
-                    {tier.duration}
+          {/* Standalone £120 Inspection Card */}
+          <div className="mt-10 rounded-xl border border-slate-200 bg-white p-6 sm:p-7">
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold text-[#e10c0f]">Diagnostic Property Survey</p>
+                <h3 className="mt-1 text-xl font-bold text-[#012555]">{INSPECTION_PRICE.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{INSPECTION_PRICE.description}</p>
+              </div>
+              <div className="flex flex-col items-start gap-3 sm:items-end shrink-0">
+                <div className="sm:text-right">
+                  <p className="font-mono text-3xl font-bold text-[#012555] tabular-nums">
+                    {INSPECTION_PRICE.priceDisplay}
                   </p>
-                  <h3 className="mt-1.5 text-lg font-bold text-[#012555]">{tier.title}</h3>
-                  <p className="mt-2 font-mono text-3xl font-bold text-[#012555] tabular-nums">
-                    {tier.priceDisplay}
-                  </p>
-                  <p className="mt-2 text-sm text-slate-600">{tier.subtitle}</p>
-
-                  <ul className="mt-5 space-y-2.5 border-t border-slate-200 pt-5 text-sm text-slate-700">
-                    {tier.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-xs text-slate-500">Not subject to VAT</p>
                 </div>
-
                 <button
                   type="button"
                   onClick={() =>
                     applyPresetAndScrollToContact(
-                      tier.id === '1-bed'
-                        ? 'Single Room / Studio (From £220)'
-                        : tier.id === '2-bed'
-                        ? '2 Bedroom Home or Flat (£450)'
-                        : tier.id === '3-bed'
-                        ? '3 Bedroom Family House (£650)'
-                        : '4+ Bed / Student HMO & Hotel (From £895)',
-                      `Selected package: ${tier.title} (${tier.priceDisplay})`
+                      INSPECTION_PRICE.packageLabel,
+                      'Requesting a £120 Bed Bug Inspection in Oxford.'
                     )
                   }
-                  className={`mt-6 inline-flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
-                    tier.recommended
-                      ? 'bg-[#e10c0f] text-white hover:bg-[#b80a0d]'
-                      : 'border border-slate-300 bg-white text-[#012555] hover:bg-slate-50'
-                  }`}
+                  className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#012555] hover:border-[#e10c0f] hover:bg-slate-50 transition-colors whitespace-nowrap"
                 >
-                  Book This Package
+                  Book Inspection — £120
                 </button>
               </div>
-            ))}
+            </div>
           </div>
 
-          {/* Interactive Quote Estimator */}
+          {/* Complete 5-Size x 2-Tier Price Matrix */}
+          <div className="mt-8 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-[#012555] text-white">
+                  <th className="px-5 py-4 font-semibold">Property Size</th>
+                  <th className="px-5 py-4 font-semibold">Steam &amp; Chemical</th>
+                  <th className="bg-[#06326b] px-5 py-4 font-semibold">
+                    Heat, Steam &amp; Chemical
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {PROPERTY_PRICE_ROWS.map((row) => (
+                  <tr key={row.sizeId} className="align-middle hover:bg-slate-50/70 transition-colors">
+                    <td className="px-5 py-5">
+                      <p className="font-bold text-[#012555]">{row.label}</p>
+                      <p className="mt-0.5 text-xs text-slate-500">{row.sublabel}</p>
+                    </td>
+                    <td className="px-5 py-5">
+                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                          <p className="font-mono text-xl font-bold text-[#012555] tabular-nums">
+                            {row.steamChemical.priceDisplay}
+                          </p>
+                          <p className="text-xs text-slate-600">{row.steamChemical.summary}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            applyPresetAndScrollToContact(
+                              row.steamChemical.packageLabel,
+                              `Selected package: ${row.steamChemical.packageLabel}`
+                            )
+                          }
+                          className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#012555] hover:border-[#e10c0f] hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+                        >
+                          Select {row.steamChemical.priceDisplay}
+                        </button>
+                      </div>
+                    </td>
+                    <td className="bg-red-50/25 px-5 py-5">
+                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                          <p className="font-mono text-xl font-bold text-[#e10c0f] tabular-nums">
+                            {row.heatCombo.priceDisplay}
+                          </p>
+                          <p className="text-xs font-medium text-[#012555]">{row.heatCombo.summary}</p>
+                          {row.heatCombo.warranty && (
+                            <p className="text-xs font-semibold text-[#e10c0f]">{row.heatCombo.warranty}</p>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            applyPresetAndScrollToContact(
+                              row.heatCombo.packageLabel,
+                              `Selected package: ${row.heatCombo.packageLabel}`
+                            )
+                          }
+                          className="inline-flex items-center justify-center rounded-lg bg-[#e10c0f] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#b80a0d] transition-colors whitespace-nowrap shrink-0"
+                        >
+                          Select {row.heatCombo.priceDisplay}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="mt-4 text-center text-xs font-semibold text-[#012555]">
+            Prices are not subject to VAT. Zero hidden weekend or callout fees across Oxford (OX1–OX4).
+          </p>
+
+          {/* Interactive Quote Selector */}
           <div className="mt-10 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-5">
                 <div>
-                  <h3 className="text-xl font-bold text-[#012555]">Instant Oxford Heat Treatment Estimator</h3>
+                  <h3 className="text-xl font-bold text-[#012555]">Quick Package &amp; Price Calculator</h3>
                   <p className="mt-1 text-sm text-slate-600">
-                    Configure your property layout to see heater capacity, sensor count, and estimated fixed fee.
+                    Pick your treatment method and property size to check the exact VAT-free price and pre-fill your
+                    booking request.
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="est-bedrooms" className="block text-xs font-medium text-slate-700">
-                      Bedrooms to Treat
+                    <label htmlFor="est-service" className="block text-xs font-medium text-slate-700">
+                      Service Option
                     </label>
                     <select
-                      id="est-bedrooms"
-                      value={quoteInput.bedrooms}
-                      onChange={(e) => setQuoteInput((prev) => ({ ...prev, bedrooms: Number(e.target.value) }))}
-                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#012555]"
-                    >
-                      {[1, 2, 3, 4, 5, 6].map((n) => (
-                        <option key={n} value={n}>
-                          {n} {n === 1 ? 'Bedroom' : 'Bedrooms'}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="est-type" className="block text-xs font-medium text-slate-700">
-                      Property Type
-                    </label>
-                    <select
-                      id="est-type"
-                      value={quoteInput.propertyType}
+                      id="est-service"
+                      value={quoteInput.serviceTier}
                       onChange={(e) =>
                         setQuoteInput((prev) => ({
                           ...prev,
-                          propertyType: e.target.value as QuoteEstimateInput['propertyType'],
+                          serviceTier: e.target.value as QuoteServiceTier,
                         }))
                       }
                       className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#012555]"
                     >
-                      <option value="residential">Home / Flat</option>
-                      <option value="hmo">Student HMO</option>
-                      <option value="hotel">Hotel / Guesthouse</option>
+                      <option value="inspection">Inspection (£120)</option>
+                      <option value="steam_chemical">Steam &amp; Chemical (From £220)</option>
+                      <option value="heat_combo">Heat, Steam &amp; Chemical (From £650)</option>
                     </select>
                   </div>
 
                   <div>
-                    <label htmlFor="est-severity" className="block text-xs font-medium text-slate-700">
-                      Infestation Stage
+                    <label htmlFor="est-size" className="block text-xs font-medium text-slate-700">
+                      Property Size
                     </label>
                     <select
-                      id="est-severity"
-                      value={quoteInput.severity}
+                      id="est-size"
+                      value={quoteInput.propertySize}
+                      disabled={quoteInput.serviceTier === 'inspection'}
                       onChange={(e) =>
                         setQuoteInput((prev) => ({
                           ...prev,
-                          severity: e.target.value as QuoteEstimateInput['severity'],
+                          propertySize: e.target.value as QuotePropertySize,
                         }))
                       }
-                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#012555]"
+                      className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#012555] disabled:bg-slate-100 disabled:text-slate-500"
                     >
-                      <option value="early">Early (1 bed area)</option>
-                      <option value="moderate">Moderate (2+ spots)</option>
-                      <option value="severe">Established / Heavy</option>
+                      <option value="1-room">1 Room / Studio (1 visit)</option>
+                      <option value="1-bed">1-Bed Property</option>
+                      <option value="2-bed">2-Bed Property</option>
+                      <option value="3-bed">3-Bed Property</option>
+                      <option value="4-bed">4-Bed Property</option>
                     </select>
                   </div>
                 </div>
               </div>
 
               <div className="lg:col-span-5 rounded-xl border border-[#1a4d8f] bg-[#012555] p-6 text-white">
-                <p className="text-xs font-medium text-slate-300">Estimated Fixed Price</p>
+                <p className="text-xs font-medium text-slate-300">Exact Fixed Price (No VAT)</p>
                 <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-white" data-testid="estimator-price">
-                  £{quoteResult.estimatedPriceGbp}
+                  £{quoteResult.estimatedPriceGbp.toLocaleString('en-GB')}
                 </p>
-                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-200 font-mono tabular-nums">
-                  <span>{quoteResult.durationHours}</span>
+                <p className="mt-2 text-xs text-slate-200">{quoteResult.methodsLabel}</p>
+                <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-red-300 font-medium">
+                  <span>{quoteResult.visitsLabel}</span>
                   <span aria-hidden="true">·</span>
-                  <span>{quoteResult.heatersDeployed} convective units</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{quoteResult.wirelessProbes} probes</span>
+                  <span>{quoteResult.warrantyLabel}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() =>
                     applyPresetAndScrollToContact(
-                      quoteInput.bedrooms === 1
-                        ? 'Single Room / Studio (From £220)'
-                        : quoteInput.bedrooms === 2
-                        ? '2 Bedroom Home or Flat (£450)'
-                        : quoteInput.bedrooms === 3
-                        ? '3 Bedroom Family House (£650)'
-                        : '4+ Bed / Student HMO & Hotel (From £895)',
-                      `Quote Estimator: ${quoteInput.bedrooms} bedrooms (${quoteInput.propertyType}, ${quoteInput.severity}) — Est. £${quoteResult.estimatedPriceGbp}`
+                      quoteResult.packageLabel,
+                      `Calculator selection: ${quoteResult.packageLabel} (not subject to VAT)`
                     )
                   }
                   className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-[#e10c0f] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#b80a0d] transition-colors whitespace-nowrap"
                 >
-                  Lock In This Estimate
+                  Lock In This Price
                 </button>
               </div>
             </div>
@@ -462,14 +508,14 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. AREAS COVERED (OXFORD MICRO-ZONES) */}
-      <section id="areas-covered" className="border-b border-[#1a4d8f] bg-[#012555] py-20 text-white">
+      {/* 5. AREAS COVERED (OXFORD MICRO-ZONES) */}
+      <section id="areas-covered" className="scroll-mt-16 border-b border-[#1a4d8f] bg-[#012555] py-20 text-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <p className="text-sm font-medium text-red-300">Oxford Micro-Zone Coverage</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Local Bed Bug Heat Treatment Across Oxford
+                Local Bed Bug Control Across Oxford
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-200">
                 Select any Oxford district on our dispatch map or below to view its dedicated local page, postcode
@@ -544,13 +590,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. FAQS */}
-      <section id="faqs" className="border-b border-slate-200 bg-slate-50 py-20">
+      {/* 6. FAQS */}
+      <section id="faqs" className="scroll-mt-16 border-b border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <div className="text-center">
             <p className="text-sm font-semibold text-[#e10c0f]">Frequently Asked Questions</p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
-              Everything You Need to Know Before Treatment
+              Everything You Need to Know Before Booking
             </h2>
           </div>
 
@@ -583,18 +629,18 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. BLOG PREVIEW */}
-      <section id="blog" className="border-b border-slate-200 bg-white py-20">
+      {/* 7. BLOG PREVIEW */}
+      <section id="blog" className="scroll-mt-16 border-b border-slate-200 bg-white py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold text-[#e10c0f]">Oxfordshire Bed Bugs Control Knowledge Base</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
-                Guides on Bed Bug Heat Treatment & Prevention
+                Guides on Steam, Chemical &amp; Heat Bed Bug Control
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-600">
-                Read our in-depth SEO guides written by Oxford thermal specialists covering preparation, landlord HMO
-                rules, spray resistance, and inspection tips.
+                Read our practical guides written by Oxford technicians covering dry steam, chemical barriers, 56°C
+                thermal treatment, HMO rules, and bedroom preparation.
               </p>
             </div>
             <Link
@@ -637,7 +683,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. CONTACT */}
+      {/* 8. CONTACT */}
       <ContactSection
         defaultArea={contactPreset.area}
         defaultPropertySize={contactPreset.propertySize}

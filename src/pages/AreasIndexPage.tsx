@@ -23,11 +23,12 @@ export function AreasIndexPage() {
           <div className="lg:col-span-6">
             <p className="text-sm font-medium text-[#e10c0f]">Oxfordshire Local Dispatch</p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">
-              Oxford Micro-Areas Covered for Bed Bug Heat Treatment
+              Oxford Micro-Areas Covered for Bed Bug Control
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Our unmarked thermal fleet operates daily across Oxford’s OX1, OX2, OX3, and OX4 postcode sectors. Explore
-              each local page below for tailored housing-stock guidance, response times, and interactive district maps.
+              Our unmarked fleet operates daily across Oxford’s OX1, OX2, OX3, and OX4 postcode sectors delivering £120
+              inspections, Steam &amp; Chemical plans, and Heat, Steam &amp; Chemical treatments. Explore each local
+              page below.
             </p>
           </div>
           <div className="lg:col-span-6">

@@ -1,12 +1,33 @@
-export interface PricingTier {
-  id: string;
-  title: string;
-  subtitle: string;
+export interface TreatmentMethod {
+  id: 'steam' | 'chemical' | 'heat';
+  num: string;
+  name: string;
+  temperatureOrType: string;
+  summary: string;
+  highlights: string[];
+}
+
+export interface PricePlanOption {
+  packageLabel: string;
   priceGbp: number;
   priceDisplay: string;
-  duration: string;
-  recommended?: boolean;
-  features: string[];
+  summary: string;
+  warranty?: string;
+}
+
+export interface PropertyPriceRow {
+  sizeId: '1-room' | '1-bed' | '2-bed' | '3-bed' | '4-bed';
+  label: string;
+  sublabel: string;
+  steamChemical: PricePlanOption;
+  heatCombo: PricePlanOption;
+}
+
+export interface ServiceComparisonRow {
+  factor: string;
+  inspection: string;
+  steamChemical: string;
+  heatCombo: string;
 }
 
 export interface FaqItem {
@@ -15,165 +36,290 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface ComparisonRow {
-  criterion: string;
-  heat: string;
-  chemical: string;
-  heatAdvantage: string;
+export interface AccreditationBadge {
+  id: string;
+  name: string;
+  role: string;
+  url: string;
+  fallbackSrc: string;
 }
 
-export const PRICING_TIERS: PricingTier[] = [
+export const COMPANY_PHONE = '01865 575 112';
+export const COMPANY_PHONE_HREF = 'tel:+441865575112';
+export const COMPANY_EMAIL = 'info@oxfordshirebedbugscontrol.co.uk';
+
+export const ACCREDITATION_BADGES: AccreditationBadge[] = [
   {
-    id: '1-bed',
-    title: 'Single Room / Studio',
-    subtitle: 'Starting price for contained single-room Oxford treatments',
-    priceGbp: 220,
-    priceDisplay: 'From £220',
-    duration: '3–4 hours',
-    features: [
-      'Full 56°C convective heat treatment in 1 bedroom or studio',
-      'Wireless probe thermal logging across mattresses & skirting',
-      '100% egg, nymph & adult elimination in 1 visit',
-      'Unmarked Oxford vehicle & 12-week written clearance warranty',
+    id: 'npta',
+    name: 'NPTA — National Pest Technicians Association',
+    role: 'NPTA Accredited Member',
+    url: 'https://pestcontrol24london.co.uk/wp-content/uploads/2025/11/NPTA.png',
+    fallbackSrc: '/assets/badges/npta.png',
+  },
+  {
+    id: 'basis-professional',
+    name: 'BASIS Professional',
+    role: 'BASIS Professional',
+    url: 'https://pestcontrol24london.co.uk/wp-content/uploads/2025/11/BASIS-Professional.png',
+    fallbackSrc: '/assets/badges/basis-professional.png',
+  },
+  {
+    id: 'prompt',
+    name: 'BASIS PROMPT Professional Pest Controllers Register',
+    role: 'PROMPT Registered',
+    url: 'https://pestcontrol24london.co.uk/wp-content/uploads/2025/11/PROMPT-min.png',
+    fallbackSrc: '/assets/badges/prompt.png',
+  },
+  {
+    id: 'think-wildlife',
+    name: 'Think Wildlife — Campaign for Responsible Rodenticide Use',
+    role: 'Think Wildlife Certified',
+    url: 'https://pestcontrol24london.co.uk/wp-content/uploads/2025/11/Think-Wildlife-min.png',
+    fallbackSrc: '/assets/badges/think-wildlife.png',
+  },
+  {
+    id: 'axa',
+    name: 'AXA XL Insurance Reinsurance',
+    role: 'AXA Liability Insured',
+    url: 'https://pestcontrol24london.co.uk/wp-content/uploads/2025/11/AXA.png',
+    fallbackSrc: '/assets/badges/axa.png',
+  },
+];
+
+export const TREATMENT_METHODS: TreatmentMethod[] = [
+  {
+    id: 'steam',
+    num: '01',
+    name: 'Dry Steam Treatment',
+    temperatureOrType: '160°C+ Precision Vapour',
+    summary:
+      'Commercial dry-steam applicators inject superheated, low-moisture vapour directly into mattress tufts, upholstered headboards, bed slats, and fabric seams—destroying adult bed bugs and surface eggs on immediate contact.',
+    highlights: [
+      'Instant contact kill on mattresses, cushions & soft furnishings',
+      'Ultra-low moisture prevents dampness in timber & upholstery',
+      'Safe to combine directly with residual chemical or heat cycles',
     ],
   },
   {
-    id: '2-bed',
-    title: '2 Bedroom Home or Flat',
-    subtitle: 'Most popular for Jericho, Cowley & Botley terraces',
-    priceGbp: 450,
-    priceDisplay: '£450',
-    duration: '5–6 hours',
-    recommended: true,
-    features: [
-      'Simultaneous thermal coverage across 2 bedrooms & hallway perimeter',
-      'Deep penetration into bed frames, wardrobes & party-wall voids',
-      'Post-treatment infrared verification & clearance certificate',
-      'Zero toxic residue — safe for same-night sleeping',
+    id: 'chemical',
+    num: '02',
+    name: 'Targeted Chemical Treatment',
+    temperatureOrType: 'BPCA-Approved Residuals',
+    summary:
+      'Professional-grade micro-encapsulated insecticides applied carefully to bed frame joints, skirting perimeters, carpet edges, and hidden harbourages—creating a persistent active barrier that stops bugs emerging after treatment.',
+    highlights: [
+      'Provides weeks of ongoing residual knockdown protection',
+      'Reaches narrow timber joints, sockets & wall-floor junctions',
+      'Cost-effective solution for 1 room and 1–4 bed properties',
     ],
   },
   {
-    id: '3-bed',
-    title: '3 Bedroom Family House',
-    subtitle: 'Complete protection for Summertown, Headington & Marston homes',
-    priceGbp: 650,
-    priceDisplay: '£650',
-    duration: '6–7 hours',
-    features: [
-      'High-output multi-heater convective circuit across 3 bedrooms',
-      'Sofa & soft-furnishing thermal sanitisation included',
-      '10 wireless thermal sensors monitored continuously',
-      '12-week guarantee with free follow-up inspection if needed',
-    ],
-  },
-  {
-    id: 'hmo-commercial',
-    title: '4+ Bed / Student HMO & Hotel',
-    subtitle: 'Tailored SLA & certified logs for Oxford landlords & guesthouses',
-    priceGbp: 895,
-    priceDisplay: 'From £895',
-    duration: 'Same-day / Multi-zone',
-    features: [
-      'Rapid room-by-room turnaround minimising lost bookings or rent',
-      'Official thermal compliance certificate for HMO licensing',
-      'Discreet early-morning or off-peak scheduling in unmarked vans',
-      'Volume multi-room pricing available across OX1–OX4',
+    id: 'heat',
+    num: '03',
+    name: 'Convective Heat Treatment',
+    temperatureOrType: '56°C Whole-Room Thermal',
+    summary:
+      'High-airflow electric convective heaters raise room air and structural cold spots—verified with wireless probes—to 52°C–60°C, eliminating bed bugs and concealed eggs inside walls, floorboards, and furniture frames.',
+    highlights: [
+      'Penetrates deep structural cavities and pocket-sprung mattresses',
+      'Combined with steam, chemical & follow-up on 1–4 bed packages',
+      'Includes a 3-month written warranty on 1–4 bed Heat plans',
     ],
   },
 ];
 
-export const COMPARISON_ROWS: ComparisonRow[] = [
+export const INSPECTION_PRICE = {
+  title: 'Full Property Bed Bug Inspection',
+  packageLabel: 'Inspection — £120',
+  priceGbp: 120,
+  priceDisplay: '£120',
+  description:
+    'Comprehensive room-by-room visual and torch inspection of mattresses, bed frames, skirting boards, and upholstery across your Oxford property with a clear written treatment recommendation.',
+};
+
+export const PROPERTY_PRICE_ROWS: PropertyPriceRow[] = [
   {
-    criterion: 'Visits Required',
-    heat: '1 single visit (4–6 hours)',
-    chemical: '3 to 4 separate visits over 4–6 weeks',
-    heatAdvantage: 'Saves weeks of disruption',
+    sizeId: '1-room',
+    label: '1 Room / Studio',
+    sublabel: 'Single affected bedroom or contained bedsit',
+    steamChemical: {
+      packageLabel: '1 room, steam and chemical, 1 visit — £220',
+      priceGbp: 220,
+      priceDisplay: '£220',
+      summary: '1 room, steam and chemical, 1 visit',
+    },
+    heatCombo: {
+      packageLabel: '1 room, heat, steam and chemical, 1 visit — £650',
+      priceGbp: 650,
+      priceDisplay: '£650',
+      summary: '1 room, heat, steam and chemical, 1 visit',
+    },
   },
   {
-    criterion: 'Bed Bug Eggs',
-    heat: '100% destroyed in one cycle (52°C+ denatures egg proteins)',
-    chemical: 'Sprays rarely kill eggs; must wait for hatch cycles',
-    heatAdvantage: 'Stops re-infestation immediately',
+    sizeId: '1-bed',
+    label: '1 Bedroom Property',
+    sublabel: '1-bed flat, cottage, or annexe',
+    steamChemical: {
+      packageLabel: '1-bed: steam and chemical — £420',
+      priceGbp: 420,
+      priceDisplay: '£420',
+      summary: '1-bed: steam and chemical',
+    },
+    heatCombo: {
+      packageLabel: '1-bed: heat, steam and chemical, with follow-up, 3-month warranty — £750',
+      priceGbp: 750,
+      priceDisplay: '£750',
+      summary: '1-bed: heat, steam and chemical, with follow-up',
+      warranty: '3-month warranty included',
+    },
   },
   {
-    criterion: 'Chemical Resistance',
-    heat: 'Immune-proof — no insect survives sustained 56°C heat',
-    chemical: 'Up to 80% of UK strains resist pyrethroid sprays',
-    heatAdvantage: 'Guaranteed biological lethality',
+    sizeId: '2-bed',
+    label: '2 Bedroom Home or Flat',
+    sublabel: 'Terraces, apartments & student lets',
+    steamChemical: {
+      packageLabel: '2-bed: steam and chemical — £520',
+      priceGbp: 520,
+      priceDisplay: '£520',
+      summary: '2-bed: steam and chemical',
+    },
+    heatCombo: {
+      packageLabel: '2-bed: heat, steam and chemical, with follow-up, 3-month warranty — £1,050',
+      priceGbp: 1050,
+      priceDisplay: '£1,050',
+      summary: '2-bed: heat, steam and chemical, with follow-up',
+      warranty: '3-month warranty included',
+    },
   },
   {
-    criterion: 'Toxic Residues & Odours',
-    heat: 'Zero chemicals, zero fumes, zero staining',
-    chemical: 'Persistent insecticide film & chemical odour',
-    heatAdvantage: 'Safe for children, asthma & pets',
+    sizeId: '3-bed',
+    label: '3 Bedroom House',
+    sublabel: 'Family homes & multi-room lets',
+    steamChemical: {
+      packageLabel: '3-bed: steam and chemical — £650',
+      priceGbp: 650,
+      priceDisplay: '£650',
+      summary: '3-bed: steam and chemical',
+    },
+    heatCombo: {
+      packageLabel: '3-bed: heat, steam and chemical, with follow-up, 3-month warranty — £1,350',
+      priceGbp: 1350,
+      priceDisplay: '£1,350',
+      summary: '3-bed: heat, steam and chemical, with follow-up',
+      warranty: '3-month warranty included',
+    },
   },
   {
-    criterion: 'Room Re-Entry Time',
-    heat: 'Same evening once cooled (within 1 hour of finish)',
-    chemical: 'Multiple evacuation windows across weeks',
-    heatAdvantage: 'Sleep in your own bed tonight',
+    sizeId: '4-bed',
+    label: '4 Bedroom House / HMO',
+    sublabel: 'Larger family homes & shared HMOs',
+    steamChemical: {
+      packageLabel: '4-bed: steam and chemical — £760',
+      priceGbp: 760,
+      priceDisplay: '£760',
+      summary: '4-bed: steam and chemical',
+    },
+    heatCombo: {
+      packageLabel: '4-bed: heat, steam and chemical, with follow-up, 3-month warranty — £1,650',
+      priceGbp: 1650,
+      priceDisplay: '£1,650',
+      summary: '4-bed: heat, steam and chemical, with follow-up',
+      warranty: '3-month warranty included',
+    },
+  },
+];
+
+export const CONTACT_PACKAGE_OPTIONS: string[] = [
+  INSPECTION_PRICE.packageLabel,
+  ...PROPERTY_PRICE_ROWS.flatMap((row) => [row.steamChemical.packageLabel, row.heatCombo.packageLabel]),
+];
+
+export const SERVICE_COMPARISON_ROWS: ServiceComparisonRow[] = [
+  {
+    factor: 'Methods Included',
+    inspection: 'Visual, torch & crevice diagnostic inspection across beds and furniture',
+    steamChemical: 'High-temp dry steam + BPCA residual chemical barrier application',
+    heatCombo: '56°C whole-room convective heat + dry steam + residual chemical barrier',
   },
   {
-    criterion: 'Furniture & Mattresses',
-    heat: 'Penetrates deep seams & joints — keep your mattress',
-    chemical: 'Often requires discarding infested beds & sofas',
-    heatAdvantage: 'Avoids £1,000+ replacement costs',
+    factor: 'Best Suited For',
+    inspection: 'Suspected bites, new move-ins, or confirming signs before treatment',
+    steamChemical: 'Early-to-moderate infestations & budget-conscious 1 room to 4-bed homes',
+    heatCombo: 'Established multi-harbourage cases needing maximum depth & warranty',
   },
   {
-    criterion: 'Clearance Warranty',
-    heat: '12-week written guarantee from day one',
-    chemical: 'Typically excludes eggs until final visit',
-    heatAdvantage: 'Immediate peace of mind',
+    factor: 'Appointments Included',
+    inspection: '1 diagnostic visit across the property',
+    steamChemical: '1 visit (1 room £220) or full 1–4 bed treatment protocol',
+    heatCombo: '1 visit (1 room £650) or heat + follow-up visit (1–4 bed plans)',
+  },
+  {
+    factor: 'Mattress & Furniture Safety',
+    inspection: 'Zero disruption to furniture or bedding',
+    steamChemical: 'Treats seams, slats & frames in place — keep your bed',
+    heatCombo: 'Sanitises deep mattress cores & wood frames without discarding furniture',
+  },
+  {
+    factor: 'Warranty Included',
+    inspection: 'Written diagnostic report & treatment quote',
+    steamChemical: 'Residual active chemical barrier post-visit',
+    heatCombo: '3-month written warranty on all 1–4 bed Heat, Steam & Chemical plans',
+  },
+  {
+    factor: 'Oxford Pricing (No VAT)',
+    inspection: '£120 fixed fee',
+    steamChemical: '£220 (1 room) up to £760 (4-bed)',
+    heatCombo: '£650 (1 room) up to £1,650 (4-bed)',
   },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: 'how-hot',
-    question: 'What temperature is needed to kill bed bugs and their eggs?',
+    id: 'three-methods',
+    question: 'Why does Oxfordshire Bed Bugs Control combine steam, chemical, and heat treatments?',
     answer:
-      'Bed bugs at every life stage—adults, nymphs, and unhatched eggs—die rapidly once exposed to temperatures above 48°C–50°C. Our Oxford thermal units raise core temperatures across mattresses, skirting boards, and wall crevices to 52°C–60°C and maintain that lethal threshold for at least 90 minutes, verified with wireless probes.',
+      'Every infestation is different. Dry steam immediately neutralises visible bugs and eggs on mattress seams and upholstery; residual chemical sprays protect skirting boards, bed frames, and floorboards over the weeks that follow; and 56°C convective heat penetrates deep wall cavities and dense furniture cores. By offering both Steam & Chemical packages and complete Heat, Steam & Chemical packages, we tailor the right intensity to your home and budget.',
   },
   {
-    id: 'one-visit',
-    question: 'Does heat treatment really work in just one visit?',
+    id: 'steam-chemical-vs-heat-combo',
+    question: 'Should I choose Steam & Chemical or Heat, Steam & Chemical?',
     answer:
-      'Yes. Unlike chemical sprays that cannot penetrate sealed bed bug eggs and require 3 to 4 follow-up visits as eggs hatch, thermal energy conducts uniformly through fabric, timber, and masonry crevices, neutralising 100% of adults and eggs in a single 4–6 hour appointment.',
+      'Our Steam & Chemical packages (from £220 for 1 room up to £760 for a 4-bed home) work reliably for contained or early-to-moderate infestations where insects are accessible on beds, slats, and perimeter skirting. If bed bugs have spread deeply behind fitted wardrobes, floorboards, or multiple sleeping areas—or if you want a follow-up visit and a 3-month written warranty—our Heat, Steam & Chemical packages (£650–£1,650) provide maximum triple-action coverage.',
   },
   {
-    id: 'safe-furniture-electronics',
-    question: 'Will 56°C heat damage my furniture, TV, or wooden floors?',
+    id: 'inspection-first',
+    question: 'Can I book a bed bug inspection before committing to a full treatment?',
     answer:
-      'No. We use controlled, gradual convective heating and high-airflow circulation monitored by digital sensors so temperatures never exceed safe thresholds for solid timber, upholstery, or drywall. Before heating starts, our technicians give you a simple 10-minute checklist for heat-sensitive items like aerosols, candles, vinyl records, and medicines.',
+      'Yes. We offer a thorough standalone Bed Bug Inspection across Oxford for £120 (not subject to VAT). A technician inspects mattress piping, headboard brackets, timber slats, sockets, and upholstered seating to confirm active activity, identify affected rooms accurately, and recommend the most cost-effective plan.',
   },
   {
-    id: 'pets-children',
-    question: 'Is bed bug heat treatment safe for babies, pets, and allergy sufferers?',
+    id: 'vat-exempt',
+    question: 'Are your quoted Oxford prices subject to VAT?',
     answer:
-      'Completely safe. Because our thermal process uses zero pesticides, biocides, or chemical aerosols, there is no toxic residue left on carpets, sheets, or cots. As soon as the room cools back to ambient temperature—usually within an hour of completion—your family and pets can return immediately.',
+      'No. All our inspection and treatment prices are fixed and not subject to VAT—what you see on our price list (£120 inspection, £220–£760 Steam & Chemical, £650–£1,650 Heat, Steam & Chemical) is the exact total you pay.',
+  },
+  {
+    id: 'warranty-followup',
+    question: 'What is included with the follow-up visit and 3-month warranty?',
+    answer:
+      'Our 1-bed (£750), 2-bed (£1,050), 3-bed (£1,350), and 4-bed (£1,650) Heat, Steam & Chemical packages all include a scheduled follow-up visit plus a 3-month written warranty. If any bed bug activity recurs in the treated property during that 3-month window, we return to re-inspect and carry out remedial treatment at no extra cost.',
+  },
+  {
+    id: 'safe-mattresses',
+    question: 'Will I have to throw away my mattresses or bedroom furniture?',
+    answer:
+      'Almost never. Both our Steam & Chemical and Heat, Steam & Chemical treatments are engineered to treat pocket-sprung mattresses, divan bases, oak frames, and sofas in place—saving households the heavy cost of replacing bedroom furniture.',
   },
   {
     id: 'discreet-vans',
-    question: 'Do you arrive in unmarked vehicles in Oxford?',
+    question: 'Do you attend Oxford addresses in unmarked vehicles?',
     answer:
-      'Yes. Every Oxfordshire Bed Bugs Control service van is completely plain and unmarked with no pest-control branding. Whether you manage a boutique hotel near Beaumont Street, a student HMO on Cowley Road, or a family terrace in Jericho, your privacy is fully protected.',
-  },
-  {
-    id: 'preparation',
-    question: 'What preparation do I need to do before your team arrives?',
-    answer:
-      'Preparation is minimal compared to chemical treatments. Simply remove clutter from floor edges, strip loose bedding for hot washing at 60°C, and place heat-sensitive personal items (aerosols, cosmetics, chocolate, houseplants) in a cool room or vehicle. You do not need to empty wardrobes or throw away your mattress.',
+      'Yes. Every Oxfordshire Bed Bugs Control vehicle is completely plain and unmarked with no pest-control branding, protecting your privacy across residential terraces, student HMOs, and Oxford guesthouses.',
   },
   {
     id: 'areas-covered',
-    question: 'Which areas of Oxford and Oxfordshire do you cover?',
+    question: 'Which Oxford postcodes and areas do you cover?',
     answer:
-      'We operate dedicated local dispatch teams across all Oxford postcodes (OX1, OX2, OX3, OX4), including Jericho, Summertown, Headington, Cowley, Botley, Marston, Iffley, and Wolvercote, as well as surrounding towns like Abingdon, Kidlington, Wheatley, and Witney.',
-  },
-  {
-    id: 'guarantee',
-    question: 'What does your 12-week clearance guarantee include?',
-    answer:
-      'Every full-room or whole-property heat treatment comes with a 12-week written guarantee. If any signs of bed bug activity recur within the treated zone during the warranty period, our Oxford technicians return and perform a follow-up inspection and remedial thermal check at zero extra charge.',
+      'We dispatch daily across all Oxford city micro-areas (OX1, OX2, OX3, OX4)—including Jericho, Summertown, Headington, Cowley, Botley, Marston, Iffley, and Wolvercote—as well as surrounding Oxfordshire towns. Call 01865 575 112 for same-day availability.',
   },
 ];
