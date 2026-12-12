@@ -542,7 +542,7 @@ export function HomePage() {
               to="/areas"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-300 hover:text-red-200 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
             >
-              <span>All 20 Oxfordshire Areas</span>
+              <span>All Oxfordshire Areas</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
