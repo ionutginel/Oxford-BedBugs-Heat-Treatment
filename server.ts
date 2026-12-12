@@ -35,7 +35,7 @@ function injectSeoIntoHtml(html: string, reqPath: string, baseUrl: string): stri
   const safeTitle = escapeHtmlAttr(meta.title);
   const safeDesc = escapeHtmlAttr(meta.description);
   const safeKeywords = escapeHtmlAttr(meta.keywords);
-  const safeCanonical = escapeHtmlAttr(meta.canonical);
+  const safeCanonical = meta.canonical ? escapeHtmlAttr(meta.canonical) : null;
   const safeImage = escapeHtmlAttr(meta.image);
   const safeImageAlt = escapeHtmlAttr(meta.imageAlt);
   const schemasJson = meta.schemas
@@ -57,8 +57,8 @@ function injectSeoIntoHtml(html: string, reqPath: string, baseUrl: string): stri
     `<meta name="robots" content="${meta.robots}" />`
   );
   updated = updated.replace(
-    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
-    `<link rel="canonical" href="${safeCanonical}" />`
+    /\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+    safeCanonical ? `\n    <link rel="canonical" href="${safeCanonical}" />` : ''
   );
   updated = updated.replace(
     /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i,
@@ -73,8 +73,8 @@ function injectSeoIntoHtml(html: string, reqPath: string, baseUrl: string): stri
     `<meta property="og:description" content="${safeDesc}" />`
   );
   updated = updated.replace(
-    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:url" content="${safeCanonical}" />`
+    /\s*<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+    safeCanonical ? `\n    <meta property="og:url" content="${safeCanonical}" />` : ''
   );
   updated = updated.replace(
     /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,

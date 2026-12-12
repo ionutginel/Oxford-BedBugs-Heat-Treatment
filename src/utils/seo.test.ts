@@ -117,14 +117,83 @@ test('all 20 Oxfordshire towns and 8 Oxford districts have unique SEO metadata, 
     descriptions.add(area.metaDescription);
     assert.ok(area.metaDescription.length >= 120 && area.metaDescription.length <= 165, `MetaDesc length on ${area.slug}`);
     assert.ok(area.keywords.length >= 5, `Expected >= 5 keywords on ${area.slug}`);
+    assert.ok(area.housingParagraph.length > 150, `Expected rich housingParagraph on ${area.slug}`);
+    assert.ok(area.hospitalityParagraph.length > 120, `Expected rich hospitalityParagraph on ${area.slug}`);
+    assert.ok(area.villagesDispatchParagraph.length > 150, `Expected rich villagesDispatchParagraph on ${area.slug}`);
+    assert.ok(
+      area.villagesDispatchParagraph.includes('Botley Road'),
+      `Expected Botley Road dispatch time/route on ${area.slug}`
+    );
     assert.ok(area.localChallenge.length > 100);
     assert.ok(area.howWeTreat.length > 100);
+    assert.ok((area.localChallengeExtra ?? '').length > 60, `Missing localChallengeExtra on ${area.slug}`);
+    assert.ok((area.howWeTreatExtra ?? '').length > 60, `Missing howWeTreatExtra on ${area.slug}`);
+    assert.ok((area.localFaqs ?? []).length >= 2, `Expected >= 2 localFaqs on ${area.slug}`);
     assert.ok(area.postcodesCovered.length >= 3);
     assert.ok(area.landmarks.length >= 3);
     for (const nearby of area.nearbySlugs) {
       assert.ok(slugs.has(nearby), `Invalid nearby slug ${nearby} on ${area.slug}`);
     }
   }
+
+  const oxfordTown = OXFORDSHIRE_AREAS.find((a) => a.slug === 'oxford');
+  assert.deepEqual(oxfordTown?.coordinates, { lat: 51.7528, lng: -1.2707 });
+
+  // Measure 3-word shingle Jaccard similarity across all 28 area pages with place names & postcodes masked
+  function buildMaskedTrigrams(area: (typeof OXFORD_AREAS)[number]): Set<string> {
+    const raw = [
+      area.heroSummary,
+      area.propertyProfile,
+      area.housingParagraph,
+      area.hospitalityParagraph,
+      area.villagesDispatchParagraph,
+      area.localChallenge,
+      area.localChallengeExtra ?? '',
+      area.howWeTreat,
+      area.howWeTreatExtra ?? '',
+      ...(area.localFaqs ?? []).flatMap((f) => [f.question, f.answer]),
+    ]
+      .join(' ')
+      .toLowerCase();
+    const cleaned = raw
+      .replace(/\b(ox\d+|rg\d+|sn\d+)\b/g, 'POSTCODE')
+      .replace(new RegExp(area.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), 'AREA')
+      .replace(/[^a-z0-9\s]+/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+    const set = new Set<string>();
+    for (let i = 0; i <= cleaned.length - 3; i++) {
+      set.add(`${cleaned[i]} ${cleaned[i + 1]} ${cleaned[i + 2]}`);
+    }
+    return set;
+  }
+
+  const trigramSets = OXFORD_AREAS.map((area) => ({ slug: area.slug, set: buildMaskedTrigrams(area) }));
+  let totalSim = 0;
+  let pairCount = 0;
+  let maxSim = 0;
+  let maxPair = '';
+  for (let i = 0; i < trigramSets.length; i++) {
+    for (let j = i + 1; j < trigramSets.length; j++) {
+      const a = trigramSets[i];
+      const b = trigramSets[j];
+      let inter = 0;
+      for (const g of a.set) {
+        if (b.set.has(g)) inter++;
+      }
+      const union = a.set.size + b.set.size - inter;
+      const sim = union === 0 ? 0 : inter / union;
+      totalSim += sim;
+      pairCount++;
+      if (sim > maxSim) {
+        maxSim = sim;
+        maxPair = `${a.slug}<->${b.slug}`;
+      }
+    }
+  }
+  const avgSim = totalSim / pairCount;
+  assert.ok(avgSim < 0.15, `Average masked trigram similarity too high: ${(avgSim * 100).toFixed(1)}%`);
+  assert.ok(maxSim < 0.25, `Max masked trigram similarity too high (${maxPair}): ${(maxSim * 100).toFixed(1)}%`);
 });
 
 test('sitemap.xml includes all 41 canonical URLs across 20 Oxfordshire towns, 8 city districts, and 10 live blog posts', () => {
@@ -198,11 +267,14 @@ test('getRouteMeta returns unique canonicals, <=60 char titles, www defaults, no
   assert.equal(blogPost.ogType, 'article');
   assert.ok(blogPost.schemas.some((s) => s['@type'] === 'BlogPosting'));
   assert.equal(missing.robots, 'noindex, nofollow');
+  assert.equal(missing.canonical, null);
 });
 
 test('estimateBedBugQuote matches exact Oxford price list across Inspection, Steam & Chemical, and Heat plans', () => {
   assert.equal(estimateBedBugQuote({ serviceTier: 'inspection', propertySize: '1-room' }).estimatedPriceGbp, 120);
-  assert.equal(estimateBedBugQuote({ serviceTier: 'steam_chemical', propertySize: '1-room' }).estimatedPriceGbp, 220);
+  const steam1Room = estimateBedBugQuote({ serviceTier: 'steam_chemical', propertySize: '1-room' });
+  assert.equal(steam1Room.estimatedPriceGbp, 220);
+  assert.equal(steam1Room.visitsLabel, '2 visits (14 days apart)');
   assert.equal(estimateBedBugQuote({ serviceTier: 'heat_combo', propertySize: '1-room' }).estimatedPriceGbp, 650);
   assert.equal(estimateBedBugQuote({ serviceTier: 'steam_chemical', propertySize: '1-bed' }).estimatedPriceGbp, 420);
   assert.equal(estimateBedBugQuote({ serviceTier: 'heat_combo', propertySize: '1-bed' }).estimatedPriceGbp, 750);

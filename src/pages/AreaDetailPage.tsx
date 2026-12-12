@@ -1,4 +1,4 @@
-import { ArrowRight, Check, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Building2, Check, Compass, Home, MapPin, ShieldCheck } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactSection } from '../components/ContactSection';
@@ -48,7 +48,7 @@ export function AreaDetailPage() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-6 space-y-5">
             <p className="text-sm font-medium text-[#e10c0f]">
-              {area.zoneLabel} · {area.responseTime} average dispatch
+              {area.zoneLabel} · {area.responseTime} from Botley Road
             </p>
             <h1 className="text-3xl font-bold tracking-tight text-[#012555] sm:text-4xl">{area.h1}</h1>
             <p className="text-base leading-relaxed text-slate-600">{area.heroSummary}</p>
@@ -92,15 +92,51 @@ export function AreaDetailPage() {
           </div>
         </div>
 
-        {/* Unique Local Content */}
-        <div className="mt-14 grid grid-cols-1 gap-8 border-t border-slate-200 pt-12 md:grid-cols-2">
+        {/* Dedicated Local Housing, Hospitality & Villages Guide */}
+        <div className="mt-14 border-t border-slate-200 pt-12">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold text-[#e10c0f]">Local Area Guide · {area.postcode}</p>
+            <h2 className="mt-1.5 text-2xl font-bold text-[#012555]">
+              {area.name} Housing, Hospitality &amp; Surrounding Villages
+            </h2>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-white p-6">
+              <div className="flex items-center gap-2 text-[#012555]">
+                <Home className="h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
+                <h3 className="text-base font-bold">{area.name} Housing &amp; Property Types</h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.housingParagraph}</p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-6">
+              <div className="flex items-center gap-2 text-[#012555]">
+                <Building2 className="h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
+                <h3 className="text-base font-bold">Hotels, Guest Houses &amp; Short Lets</h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.hospitalityParagraph}</p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
+              <div className="flex items-center gap-2 text-[#012555]">
+                <Compass className="h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
+                <h3 className="text-base font-bold">Nearby Villages &amp; Botley Road Dispatch</h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.villagesDispatchParagraph}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Treatment & Local Harbourage Profile */}
+        <div className="mt-12 grid grid-cols-1 gap-8 border-t border-slate-200 pt-12 md:grid-cols-2">
           <div className="rounded-xl border border-slate-200 bg-white p-6">
-            <h2 className="text-xl font-bold text-[#012555]">Bed Bug Challenges Specific to {area.name}</h2>
+            <h2 className="text-xl font-bold text-[#012555]">Bed Bug Challenges in {area.name}</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.localChallenge}</p>
             {area.localChallengeExtra && (
               <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.localChallengeExtra}</p>
             )}
-            <h3 className="mt-5 text-sm font-semibold text-[#012555]">Landmarks &amp; Areas Covered</h3>
+            <h3 className="mt-5 text-sm font-semibold text-[#012555]">Key {area.name} Landmarks &amp; Sectors</h3>
             <ul className="mt-2 grid grid-cols-1 gap-2 text-sm text-slate-600 sm:grid-cols-2">
               {area.landmarks.map((landmark) => (
                 <li key={landmark} className="flex items-center gap-1.5">
@@ -112,29 +148,33 @@ export function AreaDetailPage() {
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
-            <h2 className="text-xl font-bold text-[#012555]">Steam, Chemical &amp; Heat Treatments in {area.name}</h2>
+            <h2 className="text-xl font-bold text-[#012555]">
+              How We Treat {area.name} ({area.postcode}) Properties
+            </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.howWeTreat}</p>
             {area.howWeTreatExtra && (
               <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.howWeTreatExtra}</p>
             )}
             <ul className="mt-5 space-y-2 text-sm text-slate-700">
-              {[
-                'Unmarked van attendance protecting resident and landlord privacy',
-                'Choice of Inspection (£120), Steam & Chemical (from £220), or Heat, Steam & Chemical (from £650)',
-                '3-month written warranty on 1–4 bed Heat packages · Prices not subject to VAT across ' +
-                  area.postcode,
-              ].map((bullet) => (
-                <li key={bullet} className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
-                  <span>{bullet}</span>
-                </li>
-              ))}
+              <li className="flex items-start gap-2">
+                <Check className="mt-0.5 h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
+                <span>
+                  {area.responseTime} dispatch from Unit 2, Botley Road Enterprise Park in plain unmarked vehicles
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="mt-0.5 h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
+                <span>
+                  {area.name} fixed non-VAT rates: £120 inspection, £220+ Steam &amp; Chemical (2 visits, 14 days apart),
+                  or £650+ Heat
+                </span>
+              </li>
             </ul>
           </div>
         </div>
 
         {/* Local Q&A & Search Coverage */}
-        {(area.localFaqs && area.localFaqs.length > 0) && (
+        {area.localFaqs && area.localFaqs.length > 0 && (
           <div className="mt-12 rounded-xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <h2 className="text-xl font-bold text-[#012555]">{area.name} Bed Bug Control FAQs</h2>
             <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -167,7 +207,9 @@ export function AreaDetailPage() {
                 >
                   <div>
                     <p className="font-semibold text-[#012555]">{district.name}</p>
-                    <p className="text-xs text-slate-500">{district.postcode} · {district.responseTime}</p>
+                    <p className="text-xs text-slate-500">
+                      {district.postcode} · {district.responseTime}
+                    </p>
                   </div>
                   <ArrowRight className="h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
                 </Link>
@@ -179,7 +221,7 @@ export function AreaDetailPage() {
         {/* Internal Linking: Nearby Areas & Related Guides */}
         <div className="mt-12 grid grid-cols-1 gap-8 border-t border-slate-200 pt-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="text-lg font-bold text-[#012555]">Nearby Oxfordshire Areas We Also Serve</h2>
+            <h2 className="text-lg font-bold text-[#012555]">Nearby Oxfordshire Areas</h2>
             <div className="mt-4 space-y-3">
               {nearbyAreas.map((nearby) => (
                 <Link
@@ -201,7 +243,7 @@ export function AreaDetailPage() {
 
           <div className="lg:col-span-7">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#012555]">Recommended Guides for {area.name} Residents</h2>
+              <h2 className="text-lg font-bold text-[#012555]">Recommended Guides for {area.name}</h2>
               <Link to="/blog" className="text-xs font-semibold text-[#e10c0f] hover:underline">
                 All Blog Guides
               </Link>

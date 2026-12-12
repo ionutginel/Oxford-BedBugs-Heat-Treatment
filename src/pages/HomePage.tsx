@@ -291,9 +291,9 @@ export function HomePage() {
                 <h3 className="text-lg font-semibold">When Steam &amp; Chemical Works Best</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                Starting at £220 for a single room (1 visit) and £420–£760 for 1–4 bedroom properties, combining
-                160°C+ dry steam with residual insecticide provides rapid, economical knockdown when bed bugs are focused
-                on mattresses, frames, and skirting boards.
+                Starting at £220 for a single room and £420–£760 for 1–4 bedroom properties, our Steam &amp; Chemical
+                protocol includes 2 visits spaced 14 days apart so any eggs hatching after the first visit are cleared
+                on the follow-up treatment alongside 160°C+ dry steam and residual insecticide barriers.
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
@@ -485,7 +485,7 @@ export function HomePage() {
                       }
                       className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#012555] disabled:bg-slate-100 disabled:text-slate-500"
                     >
-                      <option value="1-room">1 Room / Studio (1 visit)</option>
+                      <option value="1-room">1 Room / Studio</option>
                       <option value="1-bed">1-Bed Property</option>
                       <option value="2-bed">2-Bed Property</option>
                       <option value="3-bed">3-Bed Property</option>

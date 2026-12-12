@@ -141,9 +141,9 @@ export const TREATMENT_METHODS: TreatmentMethod[] = [
     name: 'Targeted Chemical Treatment',
     temperatureOrType: 'Professional-use residual insecticides',
     summary:
-      'Professional-grade micro-encapsulated insecticides applied carefully to bed frame joints, skirting perimeters, carpet edges, and hidden harbourages—creating a persistent active barrier that stops bugs emerging after treatment.',
+      'Professional-grade micro-encapsulated insecticides applied over 2 scheduled visits spaced 14 days apart to bed frame joints, skirting perimeters, carpet edges, and hidden harbourages—targeting both active adults and nymphs hatching after the initial treatment.',
     highlights: [
-      'Provides weeks of ongoing residual knockdown protection',
+      '2 visits spaced 14 days apart break the 10–14 day egg-hatch cycle',
       'Reaches narrow timber joints, sockets & wall-floor junctions',
       'Cost-effective solution for 1 room and 1–4 bed properties',
     ],
@@ -178,10 +178,10 @@ export const PROPERTY_PRICE_ROWS: PropertyPriceRow[] = [
     label: '1 Room / Studio',
     sublabel: 'Single affected bedroom or contained bedsit',
     steamChemical: {
-      packageLabel: '1 room, steam and chemical, 1 visit — £220',
+      packageLabel: '1 room, steam and chemical, 2 visits (14 days apart) — £220',
       priceGbp: 220,
       priceDisplay: '£220',
-      summary: '1 room, steam and chemical, 1 visit',
+      summary: '1 room, steam and chemical · 2 visits (14 days apart)',
     },
     heatCombo: {
       packageLabel: '1 room, heat, steam and chemical, 1 visit — £650',
@@ -195,10 +195,10 @@ export const PROPERTY_PRICE_ROWS: PropertyPriceRow[] = [
     label: '1 Bedroom Property',
     sublabel: '1-bed flat, cottage, or annexe',
     steamChemical: {
-      packageLabel: '1-bed: steam and chemical — £420',
+      packageLabel: '1-bed: steam and chemical (2 visits, 14 days apart) — £420',
       priceGbp: 420,
       priceDisplay: '£420',
-      summary: '1-bed: steam and chemical',
+      summary: '1-bed: steam and chemical · 2 visits (14 days apart)',
     },
     heatCombo: {
       packageLabel: '1-bed: heat, steam and chemical, with follow-up, 3-month warranty — £750',
@@ -213,10 +213,10 @@ export const PROPERTY_PRICE_ROWS: PropertyPriceRow[] = [
     label: '2 Bedroom Home or Flat',
     sublabel: 'Terraces, apartments & student lets',
     steamChemical: {
-      packageLabel: '2-bed: steam and chemical — £520',
+      packageLabel: '2-bed: steam and chemical (2 visits, 14 days apart) — £520',
       priceGbp: 520,
       priceDisplay: '£520',
-      summary: '2-bed: steam and chemical',
+      summary: '2-bed: steam and chemical · 2 visits (14 days apart)',
     },
     heatCombo: {
       packageLabel: '2-bed: heat, steam and chemical, with follow-up, 3-month warranty — £1,050',
@@ -231,10 +231,10 @@ export const PROPERTY_PRICE_ROWS: PropertyPriceRow[] = [
     label: '3 Bedroom House',
     sublabel: 'Family homes & multi-room lets',
     steamChemical: {
-      packageLabel: '3-bed: steam and chemical — £650',
+      packageLabel: '3-bed: steam and chemical (2 visits, 14 days apart) — £650',
       priceGbp: 650,
       priceDisplay: '£650',
-      summary: '3-bed: steam and chemical',
+      summary: '3-bed: steam and chemical · 2 visits (14 days apart)',
     },
     heatCombo: {
       packageLabel: '3-bed: heat, steam and chemical, with follow-up, 3-month warranty — £1,350',
@@ -249,10 +249,10 @@ export const PROPERTY_PRICE_ROWS: PropertyPriceRow[] = [
     label: '4 Bedroom House / HMO',
     sublabel: 'Larger family homes & shared HMOs',
     steamChemical: {
-      packageLabel: '4-bed: steam and chemical — £760',
+      packageLabel: '4-bed: steam and chemical (2 visits, 14 days apart) — £760',
       priceGbp: 760,
       priceDisplay: '£760',
-      summary: '4-bed: steam and chemical',
+      summary: '4-bed: steam and chemical · 2 visits (14 days apart)',
     },
     heatCombo: {
       packageLabel: '4-bed: heat, steam and chemical, with follow-up, 3-month warranty — £1,650',
@@ -285,7 +285,7 @@ export const SERVICE_COMPARISON_ROWS: ServiceComparisonRow[] = [
   {
     factor: 'Appointments Included',
     inspection: '1 diagnostic visit across the property',
-    steamChemical: '1 visit (1 room £220) or full 1–4 bed treatment protocol',
+    steamChemical: '2 visits, 14 days apart (clears nymphs hatching after visit 1)',
     heatCombo: '1 visit (1 room £650) or heat + follow-up visit (1–4 bed plans)',
   },
   {
@@ -319,7 +319,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'steam-chemical-vs-heat-combo',
     question: 'Should I choose Steam & Chemical or Heat, Steam & Chemical?',
     answer:
-      'Our Steam & Chemical packages (from £220 for 1 room up to £760 for a 4-bed home) work reliably for contained or early-to-moderate infestations where insects are accessible on beds, slats, and perimeter skirting. If bed bugs have spread deeply behind fitted wardrobes, floorboards, or multiple sleeping areas—or if you want a follow-up visit and a 3-month written warranty—our Heat, Steam & Chemical packages (£650–£1,650) provide maximum triple-action coverage.',
+      'Our Steam & Chemical packages (from £220 for 1 room up to £760 for a 4-bed home) are delivered as 2 visits spaced 14 days apart so newly hatched nymphs emerging after the initial visit are cleared on the return treatment. If bed bugs have spread deeply behind fitted wardrobes, floorboards, or multiple sleeping areas—or if you want immediate single-day 56°C egg kill plus a 3-month written warranty—our Heat, Steam & Chemical packages (£650–£1,650) provide maximum triple-action coverage.',
   },
   {
     id: 'inspection-first',

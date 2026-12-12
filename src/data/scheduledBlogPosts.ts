@@ -189,7 +189,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'By combining active residual barriers with 160°C+ dry steam across upholstery, households gain both immediate contact knockdown on beds and ongoing multi-week protection along structural cracks—delivering dependable control without discarding costly bedroom suites.',
           'To keep residual coverage effective across carpet perimeters and behind headboards after attendance, technicians simply ask householders not to wipe or wet-mop treated skirting edges for fourteen days while barriers stay active.',
-          'Our combined Steam & Chemical service starts at £220 for 1 room (1 visit), £420 for a 1-bed flat, £520 for a 2-bed home, £650 for a 3-bed house, and £760 for a 4-bed property. For deep multi-room harbourages needing 56°C convective heat, follow-up, and a 3-month warranty, Heat, Steam & Chemical plans start from £650—strictly free of VAT.',
+          'Our combined Steam & Chemical service starts at £220 for 1 room (2 visits, 14 days apart), £420 for a 1-bed flat, £520 for a 2-bed home, £650 for a 3-bed house, and £760 for a 4-bed property. For deep multi-room harbourages needing 56°C convective heat, follow-up, and a 3-month warranty, Heat, Steam & Chemical plans start from £650—strictly free of VAT.',
         ],
       },
     ],
@@ -213,7 +213,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         heading: 'When a Single-Room Treatment Is Safely Sufficient',
         paragraphs: [
           'If bites began within the last two to three weeks following hotel travel, you spotted bugs exclusively around one bed, and occupants in adjoining bedrooms or living rooms show zero activity, treating a single contained bedroom is completely practical.',
-          'Our 1-room options give Oxford residents clear flexibility: £220 for 1 visit using 160°C+ dry steam and residual chemical spraying, or £650 for 1 visit combining 56°C whole-room convective heat alongside steam and chemical—both completely free of VAT.',
+          'Our 1-room options give Oxford residents clear flexibility: £220 for Steam & Chemical (2 visits, 14 days apart) using 160°C+ dry steam and residual chemical spraying, or £650 for 1 visit combining 56°C whole-room convective heat alongside steam and chemical—both completely free of VAT.',
         ],
       },
       {
@@ -899,7 +899,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'Keeping clear technician reports on file demonstrates immediate professional due diligence to booking platforms—helping protect your Superhost rating and preventing prolonged seasonal revenue freezes.',
           'Having an ongoing relationship with local OX1–OX4 specialists means cleaners know who to call immediately the moment faint seam marks appear, avoiding panic during busy summer graduation or tourist weekends.',
-          'Depending on inspection findings, single-visit 1-room Steam & Chemical (£220) or triple-action Heat, Steam & Chemical (£650, or £750 for 1-bed with follow-up and 3-month warranty, no VAT) restores affected Oxford short lets cleanly with unmarked attendance.',
+          'Depending on inspection findings, two-visit 1-room Steam & Chemical (£220, spaced 14 days apart) or single-day triple-action Heat, Steam & Chemical (£650, or £750 for 1-bed with follow-up and 3-month warranty, no VAT) restores affected Oxford short lets cleanly with unmarked attendance.',
         ],
       },
     ],

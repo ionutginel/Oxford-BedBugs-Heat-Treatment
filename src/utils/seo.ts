@@ -31,7 +31,7 @@ export interface RouteSeoMeta {
   title: string;
   description: string;
   keywords: string;
-  canonical: string;
+  canonical: string | null;
   image: string;
   imageAlt: string;
   imageDescription: string;
@@ -93,7 +93,7 @@ export function estimateBedBugQuote(input: QuoteEstimateInput): QuoteEstimateRes
     return {
       estimatedPriceGbp: row.steamChemical.priceGbp,
       packageLabel: row.steamChemical.packageLabel,
-      visitsLabel: row.sizeId === '1-room' ? '1 visit' : 'Complete steam & chemical treatment',
+      visitsLabel: '2 visits (14 days apart)',
       methodsLabel: '160°C+ dry steam + residual insecticide barrier',
       warrantyLabel: 'Prices are not subject to VAT',
     };
@@ -420,7 +420,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
     title: 'Page Not Found | Oxfordshire Bed Bugs Control',
     description: 'The requested page could not be found on Oxfordshire Bed Bugs Control.',
     keywords: 'Oxfordshire Bed Bugs Control',
-    canonical: `${baseUrl}/`,
+    canonical: null,
     image: shareImage,
     imageAlt: OG_SHARE_IMAGE_META.alt,
     imageDescription: OG_SHARE_IMAGE_META.description,

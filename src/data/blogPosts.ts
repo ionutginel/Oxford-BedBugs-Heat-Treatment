@@ -89,7 +89,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'How Dry Steam and Residual Chemical Work Together',
         paragraphs: [
           'Commercial dry steam and professional-use residual chemical sprays complement each other effectively. High-temperature dry vapour immediately destroys adult bed bugs, nymphs, and surface eggs inside mattress seams, upholstered headboards, and slatted frames without soaking fabric or leaving chemical scents on sleeping surfaces.',
-          'Once steamed zones are dry, applying targeted micro-encapsulated residual insecticides around skirting boards, bed-frame joints, and perimeter floor junctions builds an active ongoing barrier. For single bedrooms (£220, 1 visit) and early-to-moderate 1–4 bedroom homes (£420–£760), Steam & Chemical provides rapid, cost-effective control.',
+          'Once steamed zones are dry, applying targeted micro-encapsulated residual insecticides around skirting boards, bed-frame joints, and perimeter floor junctions builds an active ongoing barrier. For single bedrooms (£220, 2 visits 14 days apart) and early-to-moderate 1–4 bedroom homes (£420–£760), Steam & Chemical provides thorough control that catches eggs hatching after visit one.',
         ],
       },
       {
@@ -163,7 +163,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Fixed Oxford Pricing for Inspection and Steam & Chemical',
         paragraphs: [
-          'If you need confirmation before committing to treatment, our diagnostic Oxford Bed Bug Inspection costs £120. Once bed bug activity is mapped, homeowners looking for an economical, high-precision treatment can book our Steam & Chemical programme—priced at £220 for 1 room (1 visit), £420 for a 1-bed property, £520 for a 2-bed home, £650 for a 3-bed house, and £760 for a 4-bed property.',
+          'If you need confirmation before committing to treatment, our diagnostic Oxford Bed Bug Inspection costs £120. Once bed bug activity is mapped, homeowners looking for an economical, high-precision treatment can book our Steam & Chemical programme—priced at £220 for 1 room (2 visits, 14 days apart), £420 for a 1-bed property, £520 for a 2-bed home, £650 for a 3-bed house, and £760 for a 4-bed property.',
           'Steam & Chemical pairs high-temperature dry vapour on mattress seams and upholstery with professional professional-use residual chemical sprays along bed frames, skirting boards, and floor junctions. None of our prices are subject to VAT, meaning the quoted figure is final.',
         ],
       },

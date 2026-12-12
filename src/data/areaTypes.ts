@@ -16,6 +16,9 @@ export interface OxfordArea {
   h1: string;
   heroSummary: string;
   propertyProfile: string;
+  housingParagraph: string;
+  hospitalityParagraph: string;
+  villagesDispatchParagraph: string;
   localChallenge: string;
   localChallengeExtra?: string;
   howWeTreat: string;
