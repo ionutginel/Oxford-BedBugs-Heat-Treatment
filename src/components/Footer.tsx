@@ -104,7 +104,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/areas" className="text-slate-300 hover:text-white transition-colors">
-                  All 20 Oxfordshire Areas
+                  All Oxfordshire Areas
                 </Link>
               </li>
               <li>
@@ -136,7 +136,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#1a4d8f] pt-8 text-xs text-slate-300 sm:flex-row sm:items-center">
           <p>© 2026 Oxfordshire Bed Bugs Control · {COMPANY_ADDRESS}</p>
-          <p>Serving all 20 Oxfordshire towns · Prices not subject to VAT</p>
+          <p>Serving Oxford &amp; Oxfordshire · Prices not subject to VAT</p>
         </div>
       </div>
     </footer>
