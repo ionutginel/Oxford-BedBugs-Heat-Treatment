@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
+import { processContactSubmission } from '../src/utils/contactEmail.ts';
 
 interface ContactRequest extends IncomingMessage {
   body?: Record<string, unknown>;
@@ -33,40 +34,9 @@ export default async function handler(req: ContactRequest, res: ServerResponse):
   }
 
   const body = await readJsonBody(req);
-  const { name, email, phone, area, propertySize, message } = body;
+  const result = await processContactSubmission(body, process.env);
 
-  if (!name || typeof name !== 'string' || name.trim().length < 2) {
-    res.statusCode = 400;
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.end(JSON.stringify({ error: 'Please enter your full name.' }));
-    return;
-  }
-  if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-    res.statusCode = 400;
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.end(JSON.stringify({ error: 'Please enter a valid email address.' }));
-    return;
-  }
-  if (!phone || typeof phone !== 'string' || phone.replace(/\D/g, '').length < 8) {
-    res.statusCode = 400;
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.end(JSON.stringify({ error: 'Please enter a valid UK contact phone number.' }));
-    return;
-  }
-
-  const referenceId = `OXF-${Date.now().toString().slice(-6)}`;
-  res.statusCode = 200;
+  res.statusCode = result.status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.end(
-    JSON.stringify({
-      ok: true,
-      referenceId,
-      received: {
-        name: name.trim(),
-        area: typeof area === 'string' && area ? area : 'Oxford City',
-        propertySize: typeof propertySize === 'string' && propertySize ? propertySize : '2 Bedroom',
-        notesLength: typeof message === 'string' ? message.trim().length : 0,
-      },
-    })
-  );
+  res.end(JSON.stringify(result.body));
 }

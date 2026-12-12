@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
+import { processContactSubmission } from './src/utils/contactEmail.ts';
 import { generateRobotsTxt, generateSitemapXml, getRouteMeta } from './src/utils/seo.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -124,32 +125,9 @@ async function startServer() {
     res.send('google-site-verification: google00b7beb096829b79.html');
   });
 
-  app.post('/api/contact', (req, res) => {
-    const { name, email, phone, area, propertySize, message } = req.body ?? {};
-    if (!name || typeof name !== 'string' || name.trim().length < 2) {
-      res.status(400).json({ error: 'Please enter your full name.' });
-      return;
-    }
-    if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      res.status(400).json({ error: 'Please enter a valid email address.' });
-      return;
-    }
-    if (!phone || typeof phone !== 'string' || phone.replace(/\D/g, '').length < 8) {
-      res.status(400).json({ error: 'Please enter a valid UK contact phone number.' });
-      return;
-    }
-
-    const referenceId = `OXF-${Date.now().toString().slice(-6)}`;
-    res.status(200).json({
-      ok: true,
-      referenceId,
-      received: {
-        name: name.trim(),
-        area: typeof area === 'string' && area ? area : 'Oxford (OX1–OX4)',
-        propertySize: typeof propertySize === 'string' && propertySize ? propertySize : '2 Bedroom',
-        notesLength: typeof message === 'string' ? message.trim().length : 0,
-      },
-    });
+  app.post('/api/contact', async (req, res) => {
+    const result = await processContactSubmission(req.body ?? {}, process.env);
+    res.status(result.status).json(result.body);
   });
 
   if (!isProd) {
