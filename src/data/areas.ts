@@ -134,7 +134,7 @@ export const OXFORD_AREAS: OxfordArea[] = [
     howWeTreat:
       'Positioned just minutes from West Way, our technicians set up sealed multi-zone thermal circuits that gently dehumidify and heat rooms to 56°C without warping timber floors. Every mattress, sofa, and bedside drawer is treated in situ, saving homeowners the cost of replacing expensive bedroom furniture.',
     landmarks: ['Botley Road', 'Osney Island', 'West Way Square', 'Oxford Rail Station'],
-    postcodesCovered: ['OX2 0AB', 'OX2 9AN', 'OX2 9LP', 'OX2 0HD', 'OX2 9EU'],
+    postcodesCovered: ['OX2 0HA', 'OX2 9AN', 'OX2 9LP', 'OX2 0HD', 'OX2 9EU'],
     coordinates: { lat: 51.7511, lng: -1.2896 },
     mapPoint: { x: 185, y: 255 },
     localStreets: ['Botley Road', 'West Way', 'East Street (Osney)', 'Eynsham Road'],

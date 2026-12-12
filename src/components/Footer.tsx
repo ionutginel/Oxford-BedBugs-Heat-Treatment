@@ -134,8 +134,8 @@ export function Footer() {
         <AccreditationBadges variant="footer" />
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#1a4d8f] pt-8 text-xs text-slate-300 sm:flex-row sm:items-center">
-          <p>© 2026 Oxfordshire Bed Bugs Control. Unit 4, Botley Road Enterprise Park, Oxford OX2 0AB.</p>
-          <p>Serving OX1, OX2, OX3 & OX4 · Prices not subject to VAT</p>
+          <p>© 2026 Oxfordshire Bed Bugs Control. Mobile service across Oxford &amp; Oxfordshire.</p>
+          <p>Serving OX1, OX2, OX3 &amp; OX4 · Prices not subject to VAT</p>
         </div>
       </div>
     </footer>

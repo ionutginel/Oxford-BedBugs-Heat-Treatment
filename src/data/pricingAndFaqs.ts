@@ -50,7 +50,7 @@ export interface AccreditationBadge {
 
 export const COMPANY_PHONE = '01865 575 112';
 export const COMPANY_PHONE_HREF = 'tel:+441865575112';
-export const COMPANY_EMAIL = 'info@oxfordshirebedbugscontrol.co.uk';
+export const COMPANY_EMAIL = 'oxfordshirebedbugscontrol@gmail.com';
 
 export const ACCREDITATION_BADGES: AccreditationBadge[] = [
   {

@@ -135,16 +135,9 @@ export function buildLocalBusinessSchema(baseUrl: string): Record<string, unknow
       'Specialist bed bug treatments in Oxford and Oxfordshire (OX1–OX4): dry steam, targeted chemical, and 56°C convective heat protocols. Inspection from £120, prices not subject to VAT.',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Unit 4, Botley Road Enterprise Park',
       addressLocality: 'Oxford',
       addressRegion: 'Oxfordshire',
-      postalCode: 'OX2 0AB',
       addressCountry: 'GB',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 51.7524,
-      longitude: -1.2782,
     },
     areaServed: OXFORD_AREAS.map((area) => ({
       '@type': 'Place',

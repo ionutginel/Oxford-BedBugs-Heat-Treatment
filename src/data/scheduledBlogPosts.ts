@@ -1178,7 +1178,7 @@ export const SCHEDULED_BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'After completion, maintain sensible travel luggage inspections, vacuum slowly only once any residual drying window finishes, and enjoy peaceful uninterrupted nights in your own furniture without expensive replacements.',
           'Whenever visitors bring international luggage through Oxford or students move between shared houses, one sixty-second seam check along corner piping protects your whole home early.',
-          'Lean on our NPTA, BASIS, PROMPT, Think Wildlife, and AXA-insured Oxford specialists anytime across Jericho, Summertown, Headington, Cowley, Botley, Marston, Iffley, and Wolvercote by calling 01865 575 112 or emailing info@oxfordshirebedbugscontrol.co.uk.',
+          'Lean on our NPTA, BASIS, PROMPT, Think Wildlife, and AXA-insured Oxford specialists anytime across Jericho, Summertown, Headington, Cowley, Botley, Marston, Iffley, and Wolvercote by calling 01865 575 112 or emailing oxfordshirebedbugscontrol@gmail.com.',
         ],
       },
     ],

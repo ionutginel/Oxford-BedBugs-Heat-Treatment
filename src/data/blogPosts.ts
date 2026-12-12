@@ -178,7 +178,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'What Is Included in Every Quote from Oxfordshire Bed Bugs Control',
         paragraphs: [
           'Every fixed-price appointment from Oxfordshire Bed Bugs Control includes discreet unmarked vehicle attendance across OX1–OX4, full room scoping by experienced local technicians, clear preparation instructions, and zero hidden weekend surcharges—with all listed fees strictly not subject to VAT.',
-          'You can use our online calculator or call 01865 575 112 (or email info@oxfordshirebedbugscontrol.co.uk) to confirm the right service package for your property and arrange same-day or next-day attendance.',
+          'You can use our online calculator or call 01865 575 112 (or email oxfordshirebedbugscontrol@gmail.com) to confirm the right service package for your property and arrange same-day or next-day attendance.',
         ],
       },
     ],

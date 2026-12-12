@@ -106,7 +106,7 @@ test('robots.txt allows Googlebot and links to sitemap.xml', () => {
   assert.ok(txt.includes('Sitemap: https://oxfordshirebedbugscontrol.co.uk/sitemap.xml'));
 });
 
-test('getRouteMeta returns unique canonicals, <=60 char titles, www defaults, noindex 404, and Botley Road geo', () => {
+test('getRouteMeta returns unique canonicals, <=60 char titles, www defaults, noindex 404, and service-area LocalBusiness without street address', () => {
   const home = getRouteMeta('/');
   const areasIndex = getRouteMeta('/areas');
   const blogIndex = getRouteMeta('/blog');
@@ -123,10 +123,15 @@ test('getRouteMeta returns unique canonicals, <=60 char titles, www defaults, no
   assert.equal(home.robots, 'index, follow');
 
   const localBiz = home.schemas.find((s) => s['@type'] === 'LocalBusiness') as
-    | { geo?: { latitude?: number; longitude?: number } }
+    | {
+        email?: string;
+        address?: { streetAddress?: string; postalCode?: string; addressLocality?: string };
+      }
     | undefined;
-  assert.equal(localBiz?.geo?.latitude, 51.7524);
-  assert.equal(localBiz?.geo?.longitude, -1.2782);
+  assert.equal(localBiz?.email, 'oxfordshirebedbugscontrol@gmail.com');
+  assert.equal(localBiz?.address?.streetAddress, undefined);
+  assert.equal(localBiz?.address?.postalCode, undefined);
+  assert.equal(localBiz?.address?.addressLocality, 'Oxford');
 
   for (const area of OXFORD_AREAS) {
     assert.ok(area.metaTitle.length <= 60, `Area title too long (${area.metaTitle.length}) on ${area.slug}`);
