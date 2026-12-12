@@ -25,6 +25,7 @@ function injectRouteSeo(templateHtml: string, routePath: string, renderedAppHtml
   const meta = getRouteMeta(routePath, BASE_URL);
   const safeTitle = escapeHtmlAttr(meta.title);
   const safeDesc = escapeHtmlAttr(meta.description);
+  const safeKeywords = escapeHtmlAttr(meta.keywords);
   const safeCanonical = escapeHtmlAttr(meta.canonical);
   const safeImage = escapeHtmlAttr(meta.image);
   const safeImageAlt = escapeHtmlAttr(meta.imageAlt);
@@ -35,11 +36,15 @@ function injectRouteSeo(templateHtml: string, routePath: string, renderedAppHtml
   let updated = templateHtml;
   updated = updated.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
   updated = updated.replace(
-    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+    /<meta\s+[^>]*?name="description"[^>]*?\/?>/i,
     `<meta name="description" content="${safeDesc}" />`
   );
   updated = updated.replace(
-    /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+    /<meta\s+[^>]*?name="keywords"[^>]*?\/?>/i,
+    `<meta name="keywords" content="${safeKeywords}" />`
+  );
+  updated = updated.replace(
+    /<meta\s+[^>]*?name="robots"[^>]*?\/?>/i,
     `<meta name="robots" content="${meta.robots}" />`
   );
   updated = updated.replace(

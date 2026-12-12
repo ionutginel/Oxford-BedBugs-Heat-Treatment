@@ -1,7 +1,9 @@
 import { CheckCircle2, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
-import { OXFORD_AREAS } from '../data/areas';
+import { OXFORDSHIRE_AREAS } from '../data/areas';
 import {
+  COMPANY_ADDRESS,
+  COMPANY_COORDINATES,
   COMPANY_EMAIL,
   COMPANY_PHONE,
   COMPANY_PHONE_HREF,
@@ -15,7 +17,7 @@ interface ContactSectionProps {
 }
 
 export function ContactSection({
-  defaultArea = 'Jericho (OX2)',
+  defaultArea = 'Oxford (OX1–OX4)',
   defaultPropertySize = CONTACT_PACKAGE_OPTIONS[1],
   defaultMessage = '',
 }: ContactSectionProps) {
@@ -128,9 +130,18 @@ export function ContactSection({
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 text-[#e10c0f] shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-[#012555]">Oxfordshire Service Coverage</p>
-                  <p className="text-slate-600">
-                    Mobile dispatch across Oxford (OX1, OX2, OX3 &amp; OX4) and surrounding Oxfordshire
+                  <p className="font-semibold text-[#012555]">Operating Base &amp; Oxfordshire Dispatch</p>
+                  <p className="text-slate-600">{COMPANY_ADDRESS}</p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Discreet mobile dispatch across Oxford &amp; 20 Oxfordshire towns ·{' '}
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${COMPANY_COORDINATES.lat},${COMPANY_COORDINATES.lng}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#e10c0f] hover:underline"
+                    >
+                      View base on Google Maps
+                    </a>
                   </p>
                 </div>
               </div>
@@ -231,13 +242,12 @@ export function ContactSection({
                         onChange={(e) => setArea(e.target.value)}
                         className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#012555] focus:border-[#e10c0f] focus:outline-none focus:ring-2 focus:ring-[#e10c0f]/20"
                       >
-                        {OXFORD_AREAS.map((a) => (
+                        {OXFORDSHIRE_AREAS.map((a) => (
                           <option key={a.slug} value={`${a.name} (${a.postcode})`}>
                             {a.name} ({a.postcode})
                           </option>
                         ))}
-                        <option value="Oxford City Centre (OX1)">Oxford City Centre (OX1)</option>
-                        <option value="Surrounding Oxfordshire">Surrounding Oxfordshire</option>
+                        <option value="Other Oxfordshire Village">Other Oxfordshire Village</option>
                       </select>
                     </div>
                   </div>

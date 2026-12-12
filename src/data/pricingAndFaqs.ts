@@ -51,6 +51,12 @@ export interface AccreditationBadge {
 export const COMPANY_PHONE = '01865 575 112';
 export const COMPANY_PHONE_HREF = 'tel:+441865575112';
 export const COMPANY_EMAIL = 'oxfordshirebedbugscontrol@gmail.com';
+export const COMPANY_STREET_ADDRESS = 'Unit 2, Botley Road Enterprise Park';
+export const COMPANY_LOCALITY = 'Oxford';
+export const COMPANY_REGION = 'Oxfordshire';
+export const COMPANY_POSTCODE = 'OX2 0AB';
+export const COMPANY_ADDRESS = `${COMPANY_STREET_ADDRESS}, ${COMPANY_LOCALITY} ${COMPANY_POSTCODE}`;
+export const COMPANY_COORDINATES = { lat: 51.7528, lng: -1.2707 };
 
 export const ACCREDITATION_BADGES: AccreditationBadge[] = [
   {

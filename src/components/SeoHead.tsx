@@ -23,6 +23,7 @@ export function SeoHead({ pathname }: SeoHeadProps) {
 
     document.title = meta.title;
     upsertMeta('meta[name="description"]', 'name', 'description', meta.description);
+    upsertMeta('meta[name="keywords"]', 'name', 'keywords', meta.keywords);
     upsertMeta('meta[name="robots"]', 'name', 'robots', meta.robots);
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', meta.ogType);
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);

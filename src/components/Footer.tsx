@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { OXFORD_AREAS } from '../data/areas';
+import { OXFORDSHIRE_AREAS } from '../data/areas';
 import { BRAND_LOGO_META } from '../data/images';
-import { COMPANY_EMAIL, COMPANY_PHONE, COMPANY_PHONE_HREF } from '../data/pricingAndFaqs';
+import { COMPANY_ADDRESS, COMPANY_EMAIL, COMPANY_PHONE, COMPANY_PHONE_HREF } from '../data/pricingAndFaqs';
 import { AccreditationBadges } from './AccreditationBadges';
 
 export function Footer() {
@@ -56,6 +56,7 @@ export function Footer() {
                   {COMPANY_EMAIL}
                 </a>
               </p>
+              <p className="font-sans text-slate-300 pt-1">{COMPANY_ADDRESS}</p>
             </div>
           </div>
 
@@ -86,9 +87,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-white">Oxford Micro-Areas</h3>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-              {OXFORD_AREAS.map((area) => (
+            <h3 className="mb-3 text-sm font-semibold text-white">Areas Covered</h3>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs sm:text-sm">
+              {OXFORDSHIRE_AREAS.map((area) => (
                 <li key={area.slug}>
                   <Link to={`/areas/${area.slug}`} className="text-slate-300 hover:text-white transition-colors">
                     {area.name}
@@ -103,7 +104,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/areas" className="text-slate-300 hover:text-white transition-colors">
-                  All Oxford Areas
+                  All 20 Oxfordshire Areas
                 </Link>
               </li>
               <li>
@@ -134,8 +135,8 @@ export function Footer() {
         <AccreditationBadges variant="footer" />
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#1a4d8f] pt-8 text-xs text-slate-300 sm:flex-row sm:items-center">
-          <p>© 2026 Oxfordshire Bed Bugs Control. Mobile service across Oxford &amp; Oxfordshire.</p>
-          <p>Serving OX1, OX2, OX3 &amp; OX4 · Prices not subject to VAT</p>
+          <p>© 2026 Oxfordshire Bed Bugs Control · {COMPANY_ADDRESS}</p>
+          <p>Serving all 20 Oxfordshire towns · Prices not subject to VAT</p>
         </div>
       </div>
     </footer>

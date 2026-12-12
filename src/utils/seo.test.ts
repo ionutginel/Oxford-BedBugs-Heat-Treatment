@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { OXFORD_AREAS } from '../data/areas.ts';
+import { OXFORDSHIRE_AREAS, OXFORD_AREAS, OXFORD_CITY_DISTRICTS } from '../data/areas.ts';
 import {
   BLOG_POSTS,
   filterPublishedBlogPosts,
@@ -68,12 +68,55 @@ test('date-based scheduler publishes 1 new scheduled article per day from 2026-1
   assert.equal(sampleSubset[1].publishedAt, '2026-12-11');
 });
 
-test('all 8 Oxford micro-areas have unique slugs, valid coordinates, and nearby internal links', () => {
-  assert.equal(OXFORD_AREAS.length, 8);
+test('all 20 Oxfordshire towns and 8 Oxford districts have unique SEO metadata, keywords, and nearby links', () => {
+  assert.equal(OXFORDSHIRE_AREAS.length, 20);
+  assert.equal(OXFORD_CITY_DISTRICTS.length, 8);
+  assert.equal(OXFORD_AREAS.length, 28);
+
+  const requiredTowns = [
+    ['oxford', 'OX1–OX4'],
+    ['banbury', 'OX15–OX17'],
+    ['bicester', 'OX25–OX27'],
+    ['abingdon', 'OX13–OX14'],
+    ['didcot', 'OX11'],
+    ['witney', 'OX28–OX29'],
+    ['carterton', 'OX18'],
+    ['henley-on-thames', 'RG9'],
+    ['kidlington', 'OX5'],
+    ['wantage', 'OX12'],
+    ['thame', 'OX9'],
+    ['wallingford', 'OX10'],
+    ['faringdon', 'SN7'],
+    ['chipping-norton', 'OX7'],
+    ['chinnor', 'OX39'],
+    ['woodstock', 'OX20'],
+    ['wheatley', 'OX33'],
+    ['watlington', 'OX49'],
+    ['burford', 'OX18'],
+    ['shrivenham', 'SN6'],
+  ];
+
+  for (const [slug, postcode] of requiredTowns) {
+    const found = OXFORDSHIRE_AREAS.find((a) => a.slug === slug);
+    assert.ok(found, `Missing required town slug ${slug}`);
+    assert.equal(found.postcode, postcode);
+    assert.ok((found.localChallengeExtra ?? '').length > 60, `Missing localChallengeExtra on ${slug}`);
+    assert.ok((found.howWeTreatExtra ?? '').length > 60, `Missing howWeTreatExtra on ${slug}`);
+    assert.ok((found.localFaqs ?? []).length >= 2, `Expected >=2 localFaqs on ${slug}`);
+  }
+
   const slugs = new Set(OXFORD_AREAS.map((a) => a.slug));
-  assert.equal(slugs.size, 8);
+  assert.equal(slugs.size, 28);
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
 
   for (const area of OXFORD_AREAS) {
+    assert.ok(!titles.has(area.metaTitle), `Duplicate metaTitle on ${area.slug}`);
+    assert.ok(!descriptions.has(area.metaDescription), `Duplicate metaDescription on ${area.slug}`);
+    titles.add(area.metaTitle);
+    descriptions.add(area.metaDescription);
+    assert.ok(area.metaDescription.length >= 120 && area.metaDescription.length <= 165, `MetaDesc length on ${area.slug}`);
+    assert.ok(area.keywords.length >= 5, `Expected >= 5 keywords on ${area.slug}`);
     assert.ok(area.localChallenge.length > 100);
     assert.ok(area.howWeTreat.length > 100);
     assert.ok(area.postcodesCovered.length >= 3);
@@ -84,9 +127,9 @@ test('all 8 Oxford micro-areas have unique slugs, valid coordinates, and nearby 
   }
 });
 
-test('sitemap.xml includes all 21 canonical URLs', () => {
+test('sitemap.xml includes all 41 canonical URLs across 20 Oxfordshire towns, 8 city districts, and 10 live blog posts', () => {
   const paths = getAllCanonicalPaths('2026-12-10');
-  assert.equal(paths.length, 21);
+  assert.equal(paths.length, 41);
   const xml = generateSitemapXml('https://oxfordshirebedbugscontrol.co.uk', '2026-12-10');
   assert.ok(xml.startsWith('<?xml version="1.0"'));
   for (const p of paths) {
@@ -96,7 +139,7 @@ test('sitemap.xml includes all 21 canonical URLs', () => {
     );
   }
   // Verify historical date excludes future posts from sitemap
-  assert.equal(getAllCanonicalPaths('2026-09-22').length, 13);
+  assert.equal(getAllCanonicalPaths('2026-09-22').length, 33);
 });
 
 test('robots.txt allows Googlebot and links to sitemap.xml', () => {
@@ -106,7 +149,7 @@ test('robots.txt allows Googlebot and links to sitemap.xml', () => {
   assert.ok(txt.includes('Sitemap: https://oxfordshirebedbugscontrol.co.uk/sitemap.xml'));
 });
 
-test('getRouteMeta returns unique canonicals, <=60 char titles, www defaults, noindex 404, and service-area LocalBusiness without street address', () => {
+test('getRouteMeta returns unique canonicals, <=60 char titles, www defaults, noindex 404, and LocalBusiness address', () => {
   const home = getRouteMeta('/');
   const areasIndex = getRouteMeta('/areas');
   const blogIndex = getRouteMeta('/blog');
@@ -126,12 +169,15 @@ test('getRouteMeta returns unique canonicals, <=60 char titles, www defaults, no
     | {
         email?: string;
         address?: { streetAddress?: string; postalCode?: string; addressLocality?: string };
+        geo?: { latitude?: number; longitude?: number };
       }
     | undefined;
   assert.equal(localBiz?.email, 'oxfordshirebedbugscontrol@gmail.com');
-  assert.equal(localBiz?.address?.streetAddress, undefined);
-  assert.equal(localBiz?.address?.postalCode, undefined);
+  assert.equal(localBiz?.address?.streetAddress, 'Unit 2, Botley Road Enterprise Park');
+  assert.equal(localBiz?.address?.postalCode, 'OX2 0AB');
   assert.equal(localBiz?.address?.addressLocality, 'Oxford');
+  assert.equal(localBiz?.geo?.latitude, 51.7528);
+  assert.equal(localBiz?.geo?.longitude, -1.2707);
 
   for (const area of OXFORD_AREAS) {
     assert.ok(area.metaTitle.length <= 60, `Area title too long (${area.metaTitle.length}) on ${area.slug}`);
@@ -143,8 +189,12 @@ test('getRouteMeta returns unique canonicals, <=60 char titles, www defaults, no
   assert.notEqual(home.title, jericho.title);
   assert.notEqual(jericho.title, blogPost.title);
   assert.equal(jericho.canonical, 'https://www.oxfordshirebedbugscontrol.co.uk/areas/jericho');
+  assert.ok(jericho.keywords.includes('Jericho'));
   assert.equal(jericho.image, 'https://www.oxfordshirebedbugscontrol.co.uk/og-share.jpg');
   assert.equal(jericho.breadcrumbs.length, 3);
+  const banbury = getRouteMeta('/areas/banbury');
+  assert.ok(banbury.keywords.includes('Banbury'));
+  assert.ok(banbury.schemas.some((s) => s['@type'] === 'FAQPage'));
   assert.equal(blogPost.ogType, 'article');
   assert.ok(blogPost.schemas.some((s) => s['@type'] === 'BlogPosting'));
   assert.equal(missing.robots, 'noindex, nofollow');

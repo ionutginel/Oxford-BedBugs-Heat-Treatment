@@ -6,7 +6,7 @@ import { AccreditationBadges } from '../components/AccreditationBadges';
 import { BlogVisual } from '../components/BlogVisual';
 import { ContactSection } from '../components/ContactSection';
 import { OxfordMap } from '../components/OxfordMap';
-import { OXFORD_AREAS, type OxfordArea } from '../data/areas';
+import { OXFORDSHIRE_AREAS, type OxfordArea } from '../data/areas';
 import { getPublishedBlogPosts } from '../data/blogPosts';
 import { SITE_IMAGES } from '../data/images';
 import {
@@ -25,7 +25,7 @@ import {
 } from '../utils/seo';
 
 export function HomePage() {
-  const [selectedArea, setSelectedArea] = useState<OxfordArea>(OXFORD_AREAS[0]);
+  const [selectedArea, setSelectedArea] = useState<OxfordArea>(OXFORDSHIRE_AREAS[0]);
   const [openFaqId, setOpenFaqId] = useState<string>(FAQ_ITEMS[0].id);
 
   // Interactive Quote Estimator State
@@ -71,7 +71,7 @@ export function HomePage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
               <p className="text-sm font-semibold text-[#e10c0f]">
-                Oxford & Oxfordshire (OX1–OX4) · Steam, Chemical & Heat Treatments
+                Oxford &amp; 20 Oxfordshire Areas · Steam, Chemical &amp; Heat Treatments
               </p>
               <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#012555] sm:text-5xl leading-[1.1]">
                 Bed Bug Control in Oxford — Steam, Chemical &amp; Heat Treatments
@@ -524,84 +524,129 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. AREAS COVERED (OXFORD MICRO-ZONES) */}
+      {/* 5. AREAS COVERED (20 OXFORDSHIRE TOWNS) */}
       <section id="areas-covered" className="scroll-mt-16 border-b border-[#1a4d8f] bg-[#012555] py-20 text-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-red-300">Oxford Micro-Zone Coverage</p>
+              <p className="text-sm font-medium text-red-300">Oxfordshire-Wide Dispatch (20 Towns &amp; Postcodes)</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Local Bed Bug Control Across Oxford
+                Local Bed Bug Control Across Oxfordshire
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-200">
-                Select any Oxford district on our dispatch map or below to view its dedicated local page, postcode
-                coverage, housing-stock guidance, and integrated street map.
+                Select any Oxfordshire town on our dispatch map or grid below to view its dedicated local page, postcode
+                sectors, housing-stock guidance, and fast response timings.
               </p>
             </div>
             <Link
               to="/areas"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-300 hover:text-red-200 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
             >
-              <span>All Oxford Areas Directory</span>
+              <span>All 20 Oxfordshire Areas</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-8">
               <OxfordMap selectedSlug={selectedArea.slug} onSelectArea={setSelectedArea} />
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {OXFORD_AREAS.map((area) => {
-                const isSelected = area.slug === selectedArea.slug;
-                return (
-                  <div
-                    key={area.slug}
-                    className={`flex flex-col justify-between rounded-xl border p-4 transition-colors ${
-                      isSelected
-                        ? 'border-[#e10c0f] bg-[#0a3c7d] ring-1 ring-[#e10c0f]'
-                        : 'border-[#1a4d8f] bg-[#06326b] hover:border-[#285da1]'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
-                        <span className="font-mono font-semibold text-red-300">{area.postcode}</span>
-                        <span className="font-mono tabular-nums">{area.responseTime}</span>
-                      </div>
-                      <h3 className="mt-1.5 text-base font-bold tracking-[0.01em] text-white">
-                        <Link
-                          to={`/areas/${area.slug}`}
-                          className="hover:text-red-300 transition-colors"
-                          onMouseEnter={() => setSelectedArea(area)}
-                        >
-                          {area.name}
-                        </Link>
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-200 line-clamp-2">
-                        {area.propertyProfile}
-                      </p>
+            <div className="lg:col-span-4 rounded-xl border border-[#1a4d8f] bg-[#06326b] p-6 space-y-4">
+              <div>
+                <p className="font-mono text-xs font-semibold text-red-300">
+                  Selected Area · {selectedArea.postcode}
+                </p>
+                <h3 className="mt-1 text-2xl font-bold text-white">{selectedArea.name}</h3>
+                <p className="mt-1 text-xs text-slate-300">
+                  {selectedArea.zoneLabel} · {selectedArea.responseTime} dispatch
+                </p>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-200">{selectedArea.heroSummary}</p>
+              <div className="border-t border-[#1a4d8f] pt-3 text-xs text-slate-200 space-y-1.5">
+                <p>
+                  <strong className="font-semibold text-white">Properties:</strong> {selectedArea.propertyProfile}
+                </p>
+                <p>
+                  <strong className="font-semibold text-white">Postcodes:</strong>{' '}
+                  {selectedArea.postcodesCovered.join(', ')}
+                </p>
+              </div>
+              <div className="flex flex-col gap-2.5 pt-2">
+                <Link
+                  to={`/areas/${selectedArea.slug}`}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#e10c0f] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#b80a0d] transition-colors"
+                >
+                  <span>Open {selectedArea.name} Local Page</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    applyPresetAndScrollToContact(
+                      quoteResult.packageLabel,
+                      `Enquiry for ${selectedArea.name} (${selectedArea.postcode}) bed bug treatment.`
+                    )
+                  }
+                  className="inline-flex items-center justify-center rounded-lg border border-[#285da1] bg-[#012555] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-[#0a3c7d] transition-colors"
+                >
+                  Book in {selectedArea.name}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-4">
+            {OXFORDSHIRE_AREAS.map((area, index) => {
+              const isSelected = area.slug === selectedArea.slug;
+              return (
+                <div
+                  key={area.slug}
+                  className={`flex flex-col justify-between rounded-xl border p-4 transition-colors ${
+                    isSelected
+                      ? 'border-[#e10c0f] bg-[#0a3c7d] ring-1 ring-[#e10c0f]'
+                      : 'border-[#1a4d8f] bg-[#06326b] hover:border-[#285da1]'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
+                      <span className="font-mono font-semibold text-red-300">
+                        {index + 1}. {area.postcode}
+                      </span>
+                      <span className="font-mono tabular-nums">{area.responseTime}</span>
                     </div>
-                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#1a4d8f] pt-3">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedArea(area)}
-                        className="text-xs font-medium text-slate-300 hover:text-white"
-                      >
-                        Pin on Map
-                      </button>
+                    <h3 className="mt-1.5 text-base font-bold tracking-[0.01em] text-white">
                       <Link
                         to={`/areas/${area.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-red-300 hover:text-red-200 hover:underline underline-offset-4"
+                        className="hover:text-red-300 transition-colors"
+                        onMouseEnter={() => setSelectedArea(area)}
                       >
-                        <span>Local Guide</span>
-                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                        {area.name}
                       </Link>
-                    </div>
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-200 line-clamp-2">
+                      {area.propertyProfile}
+                    </p>
                   </div>
-                );
-              })}
-            </div>
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#1a4d8f] pt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedArea(area)}
+                      className="text-xs font-medium text-slate-300 hover:text-white"
+                    >
+                      Pin on Map
+                    </button>
+                    <Link
+                      to={`/areas/${area.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-red-300 hover:text-red-200 hover:underline underline-offset-4"
+                    >
+                      <span>Local Guide</span>
+                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

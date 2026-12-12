@@ -33,6 +33,7 @@ function injectSeoIntoHtml(html: string, reqPath: string, baseUrl: string): stri
   const meta = getRouteMeta(reqPath, baseUrl);
   const safeTitle = escapeHtmlAttr(meta.title);
   const safeDesc = escapeHtmlAttr(meta.description);
+  const safeKeywords = escapeHtmlAttr(meta.keywords);
   const safeCanonical = escapeHtmlAttr(meta.canonical);
   const safeImage = escapeHtmlAttr(meta.image);
   const safeImageAlt = escapeHtmlAttr(meta.imageAlt);
@@ -43,11 +44,15 @@ function injectSeoIntoHtml(html: string, reqPath: string, baseUrl: string): stri
   let updated = html;
   updated = updated.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
   updated = updated.replace(
-    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+    /<meta\s+[^>]*?name="description"[^>]*?\/?>/i,
     `<meta name="description" content="${safeDesc}" />`
   );
   updated = updated.replace(
-    /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+    /<meta\s+[^>]*?name="keywords"[^>]*?\/?>/i,
+    `<meta name="keywords" content="${safeKeywords}" />`
+  );
+  updated = updated.replace(
+    /<meta\s+[^>]*?name="robots"[^>]*?\/?>/i,
     `<meta name="robots" content="${meta.robots}" />`
   );
   updated = updated.replace(
@@ -140,7 +145,7 @@ async function startServer() {
       referenceId,
       received: {
         name: name.trim(),
-        area: typeof area === 'string' && area ? area : 'Oxford City',
+        area: typeof area === 'string' && area ? area : 'Oxford (OX1–OX4)',
         propertySize: typeof propertySize === 'string' && propertySize ? propertySize : '2 Bedroom',
         notesLength: typeof message === 'string' ? message.trim().length : 0,
       },

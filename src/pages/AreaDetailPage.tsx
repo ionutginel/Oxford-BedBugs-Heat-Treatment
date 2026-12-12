@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactSection } from '../components/ContactSection';
 import { OxfordMap } from '../components/OxfordMap';
-import { OXFORD_AREAS, getAreaBySlug } from '../data/areas';
+import { OXFORD_AREAS, OXFORD_CITY_DISTRICTS, getAreaBySlug } from '../data/areas';
 import { getPublishedBlogPosts } from '../data/blogPosts';
 
 export function AreaDetailPage() {
@@ -13,13 +13,13 @@ export function AreaDetailPage() {
   if (!area) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
-        <h1 className="text-3xl font-bold text-[#012555]">Oxford Area Not Found</h1>
-        <p className="mt-3 text-slate-600">Browse all covered Oxford micro-zones below.</p>
+        <h1 className="text-3xl font-bold text-[#012555]">Oxfordshire Area Not Found</h1>
+        <p className="mt-3 text-slate-600">Browse all covered Oxfordshire towns and Oxford areas below.</p>
         <Link
           to="/areas"
           className="mt-6 inline-flex items-center justify-center rounded-lg bg-[#e10c0f] px-5 py-2.5 text-sm font-semibold text-white"
         >
-          View All Oxford Areas
+          View All Oxfordshire Areas
         </Link>
       </div>
     );
@@ -32,6 +32,7 @@ export function AreaDetailPage() {
   const relatedGuides = getPublishedBlogPosts()
     .filter((p) => p.relatedAreaSlugs.includes(area.slug))
     .slice(0, 3);
+  const fallbackGuides = relatedGuides.length > 0 ? relatedGuides : getPublishedBlogPosts().slice(0, 3);
 
   return (
     <div className="bg-white text-slate-900">
@@ -74,7 +75,7 @@ export function AreaDetailPage() {
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#e10c0f] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#b80a0d] transition-colors whitespace-nowrap"
               >
-                <span>Book {area.name} Heat Treatment</span>
+                <span>Book {area.name} Inspection or Treatment</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <Link
@@ -96,8 +97,11 @@ export function AreaDetailPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-6">
             <h2 className="text-xl font-bold text-[#012555]">Bed Bug Challenges Specific to {area.name}</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.localChallenge}</p>
-            <h3 className="mt-5 text-sm font-semibold text-[#012555]">Landmarks & Streets Covered</h3>
-            <ul className="mt-2 grid grid-cols-2 gap-2 text-sm text-slate-600">
+            {area.localChallengeExtra && (
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.localChallengeExtra}</p>
+            )}
+            <h3 className="mt-5 text-sm font-semibold text-[#012555]">Landmarks &amp; Areas Covered</h3>
+            <ul className="mt-2 grid grid-cols-1 gap-2 text-sm text-slate-600 sm:grid-cols-2">
               {area.landmarks.map((landmark) => (
                 <li key={landmark} className="flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-[#e10c0f] shrink-0" aria-hidden="true" />
@@ -110,10 +114,13 @@ export function AreaDetailPage() {
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
             <h2 className="text-xl font-bold text-[#012555]">Steam, Chemical &amp; Heat Treatments in {area.name}</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.howWeTreat}</p>
+            {area.howWeTreatExtra && (
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{area.howWeTreatExtra}</p>
+            )}
             <ul className="mt-5 space-y-2 text-sm text-slate-700">
               {[
                 'Unmarked van attendance protecting resident and landlord privacy',
-                'Choice of Steam & Chemical (from £220) or Heat, Steam & Chemical (from £650)',
+                'Choice of Inspection (£120), Steam & Chemical (from £220), or Heat, Steam & Chemical (from £650)',
                 '3-month written warranty on 1–4 bed Heat packages · Prices not subject to VAT across ' +
                   area.postcode,
               ].map((bullet) => (
@@ -126,10 +133,53 @@ export function AreaDetailPage() {
           </div>
         </div>
 
-        {/* Internal Linking: Nearby Oxford Micro-Zones & Related Guides */}
+        {/* Local Q&A & Search Coverage */}
+        {(area.localFaqs && area.localFaqs.length > 0) && (
+          <div className="mt-12 rounded-xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-[#012555]">{area.name} Bed Bug Control FAQs</h2>
+            <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {area.localFaqs.map((faq) => (
+                <div key={faq.question} className="rounded-lg border border-slate-200 bg-white p-5">
+                  <h3 className="text-sm font-bold text-[#012555]">{faq.question}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 border-t border-slate-200 pt-4 text-xs text-slate-500">
+              <strong className="font-semibold text-slate-700">Local Coverage Focus:</strong> {area.keywords.join(' · ')}
+            </p>
+          </div>
+        )}
+
+        {/* Oxford City Districts Hub Links (shown on /areas/oxford) */}
+        {area.slug === 'oxford' && (
+          <div className="mt-12 border-t border-slate-200 pt-10">
+            <h2 className="text-xl font-bold text-[#012555]">Oxford City Neighbourhoods (OX1–OX4)</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Explore dedicated local dispatch guides for central and suburban Oxford neighbourhoods:
+            </p>
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {OXFORD_CITY_DISTRICTS.map((district) => (
+                <Link
+                  key={district.slug}
+                  to={`/areas/${district.slug}`}
+                  className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm hover:border-[#e10c0f] transition-colors"
+                >
+                  <div>
+                    <p className="font-semibold text-[#012555]">{district.name}</p>
+                    <p className="text-xs text-slate-500">{district.postcode} · {district.responseTime}</p>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-[#e10c0f] shrink-0" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Internal Linking: Nearby Areas & Related Guides */}
         <div className="mt-12 grid grid-cols-1 gap-8 border-t border-slate-200 pt-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="text-lg font-bold text-[#012555]">Nearby Oxford Areas We Also Serve</h2>
+            <h2 className="text-lg font-bold text-[#012555]">Nearby Oxfordshire Areas We Also Serve</h2>
             <div className="mt-4 space-y-3">
               {nearbyAreas.map((nearby) => (
                 <Link
@@ -157,7 +207,7 @@ export function AreaDetailPage() {
               </Link>
             </div>
             <div className="mt-4 space-y-3">
-              {relatedGuides.map((post) => (
+              {fallbackGuides.map((post) => (
                 <Link
                   key={post.slug}
                   to={`/blog/${post.slug}`}

@@ -1,25 +1,15 @@
-export interface OxfordArea {
-  slug: string;
-  name: string;
-  postcode: string;
-  zoneLabel: string;
-  responseTime: string;
-  metaTitle: string;
-  metaDescription: string;
-  h1: string;
-  heroSummary: string;
-  propertyProfile: string;
-  localChallenge: string;
-  howWeTreat: string;
-  landmarks: string[];
-  postcodesCovered: string[];
-  coordinates: { lat: number; lng: number };
-  mapPoint: { x: number; y: number };
-  localStreets: string[];
-  nearbySlugs: string[];
-}
+import type { OxfordArea } from './areaTypes.ts';
+import { OXFORDSHIRE_TOWNS_PART_1 } from './oxfordshireTowns.ts';
+import { OXFORDSHIRE_TOWNS_PART_2 } from './oxfordshireTownsPart2.ts';
 
-export const OXFORD_AREAS: OxfordArea[] = [
+export type { AreaFaqItem, OxfordArea } from './areaTypes.ts';
+
+export const OXFORDSHIRE_AREAS: OxfordArea[] = [
+  ...OXFORDSHIRE_TOWNS_PART_1,
+  ...OXFORDSHIRE_TOWNS_PART_2,
+];
+
+export const OXFORD_CITY_DISTRICTS: OxfordArea[] = [
   {
     slug: 'jericho',
     name: 'Jericho',
@@ -29,6 +19,13 @@ export const OXFORD_AREAS: OxfordArea[] = [
     metaTitle: 'Bed Bug Control Jericho | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Bed bug steam, chemical & heat treatment in Jericho, Oxford (OX2). Inspection £120, Steam & Chemical from £220, or Heat plans with a 3-month warranty.',
+    keywords: [
+      'bed bug control Jericho',
+      'bed bug treatment Jericho OX2',
+      'bed bug heat treatment Jericho Oxford',
+      'Walton Street bed bug pest control',
+      'Oxford OX2 bed bugs',
+    ],
     h1: 'Bed Bug Heat Treatment in Jericho, Oxford',
     heroSummary:
       'Discreet, unmarked-van steam, chemical, and 56°C thermal bed bug treatments across Walton Street, Canal Street, and Cardigan Street.',
@@ -53,6 +50,13 @@ export const OXFORD_AREAS: OxfordArea[] = [
     metaTitle: 'Bed Bug Control Summertown | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Specialist bed bug heat treatment in Summertown, North Oxford (OX2). Safe 56°C single-day elimination for family townhouses, apartments & guesthouses.',
+    keywords: [
+      'bed bug control Summertown',
+      'bed bug treatment Summertown OX2',
+      'bed bug heat treatment North Oxford',
+      'Banbury Road bed bug control',
+      'Summertown pest control bed bugs',
+    ],
     h1: 'Bed Bug Heat Treatment in Summertown, Oxford',
     heroSummary:
       'Family-safe, single-visit thermal remediation along Banbury Road, Woodstock Road, and North Oxford residential avenues.',
@@ -77,6 +81,13 @@ export const OXFORD_AREAS: OxfordArea[] = [
     metaTitle: 'Bed Bug Control Headington | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Fast bed bug steam, chemical & heat treatment in Headington, Oxford (OX3). Ideal for medical staff housing, student lets & family homes. 3-month Heat warranty.',
+    keywords: [
+      'bed bug control Headington',
+      'bed bug treatment Headington OX3',
+      'bed bug heat treatment Headington',
+      'Oxford OX3 bed bug pest control',
+      'Headington student HMO bed bugs',
+    ],
     h1: 'Bed Bug Heat Treatment in Headington, Oxford',
     heroSummary:
       'Rapid single-day thermal eradication near London Road, John Radcliffe Hospital, and Oxford Brookes campuses.',
@@ -101,6 +112,13 @@ export const OXFORD_AREAS: OxfordArea[] = [
     metaTitle: 'Bed Bug Control Cowley | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Guaranteed bed bug heat treatment in Cowley and East Oxford (OX4). Single-visit thermal clearance for HMOs, flats & shared terraces on Cowley Road.',
+    keywords: [
+      'bed bug control Cowley',
+      'bed bug treatment East Oxford OX4',
+      'Cowley Road HMO bed bug control',
+      'bed bug heat treatment OX4',
+      'student housing bed bugs Oxford',
+    ],
     h1: 'Bed Bug Heat Treatment in Cowley & East Oxford',
     heroSummary:
       'High-efficiency thermal remediation for Cowley Road HMOs, shared terraces, and Iffley-corridor apartments.',
@@ -125,6 +143,13 @@ export const OXFORD_AREAS: OxfordArea[] = [
     metaTitle: 'Bed Bug Control Botley | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Trusted bed bug steam, chemical & heat treatment in Botley, Osney Island & West Oxford (OX2). Inspection £120, treatments from £220 with 3-month Heat warranty.',
+    keywords: [
+      'bed bug control Botley',
+      'bed bug treatment West Oxford OX2',
+      'Osney Island bed bug control',
+      'Botley bed bug heat treatment',
+      'pest control Botley Oxford',
+    ],
     h1: 'Bed Bug Heat Treatment in Botley & West Oxford',
     heroSummary:
       'Fast local dispatch across Botley Road, Osney Island, North Hinksey, and West Way apartments.',
@@ -149,6 +174,13 @@ export const OXFORD_AREAS: OxfordArea[] = [
     metaTitle: 'Bed Bug Control Marston | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Professional bed bug steam, chemical & 56°C heat treatment in Marston & New Marston, Oxford (OX3). Non-VAT prices from £220 and 3-month warranty on Heat plans.',
+    keywords: [
+      'bed bug control Marston',
+      'bed bug treatment New Marston OX3',
+      'bed bug heat treatment Marston Oxford',
+      'Old Marston pest control',
+      'Oxford OX3 bed bugs',
+    ],
     h1: 'Bed Bug Heat Treatment in Marston & New Marston',
     heroSummary:
       'Odourless, non-toxic thermal pest elimination along Marston Road, Cherwell Drive, and Old Marston village.',
@@ -173,6 +205,13 @@ export const OXFORD_AREAS: OxfordArea[] = [
     metaTitle: 'Bed Bug Control Iffley | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Professional bed bug heat treatment in Iffley Village, Iffley Road & Rose Hill, Oxford (OX4). Single-visit heritage-safe thermal control with warranty.',
+    keywords: [
+      'bed bug control Iffley',
+      'bed bug treatment Rose Hill OX4',
+      'Iffley Road bed bug heat treatment',
+      'heritage cottage bed bugs Oxford',
+      'Oxford OX4 pest control',
+    ],
     h1: 'Bed Bug Heat Treatment in Iffley & Rose Hill',
     heroSummary:
       'Heritage-conscious thermal bed bug clearance for Iffley Village cottages, Iffley Road townhouses, and Rose Hill residences.',
@@ -197,6 +236,13 @@ export const OXFORD_AREAS: OxfordArea[] = [
     metaTitle: 'Bed Bug Control Wolvercote | Oxfordshire Bed Bugs Control',
     metaDescription:
       'Reliable bed bug steam, chemical & heat treatment in Wolvercote and Cutteslowe, Oxford (OX2). Unmarked vehicles, non-VAT prices & 3-month Heat warranty.',
+    keywords: [
+      'bed bug control Wolvercote',
+      'bed bug treatment Cutteslowe OX2',
+      'bed bug heat treatment North Oxford',
+      'Godstow Road bed bugs',
+      'Oxford OX2 pest control',
+    ],
     h1: 'Bed Bug Heat Treatment in Wolvercote & Cutteslowe',
     heroSummary:
       'Complete same-day thermal eradication across Upper Wolvercote, Lower Wolvercote, and the Cutteslowe Park corridor.',
@@ -213,6 +259,8 @@ export const OXFORD_AREAS: OxfordArea[] = [
     nearbySlugs: ['summertown', 'jericho', 'botley'],
   },
 ];
+
+export const OXFORD_AREAS: OxfordArea[] = [...OXFORDSHIRE_AREAS, ...OXFORD_CITY_DISTRICTS];
 
 export function getAreaBySlug(slug: string): OxfordArea | undefined {
   return OXFORD_AREAS.find((area) => area.slug === slug);

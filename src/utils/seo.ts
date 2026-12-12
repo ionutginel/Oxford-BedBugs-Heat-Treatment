@@ -1,4 +1,4 @@
-import { OXFORD_AREAS, getAreaBySlug } from '../data/areas.ts';
+import { OXFORDSHIRE_AREAS, OXFORD_AREAS, getAreaBySlug } from '../data/areas.ts';
 import {
   getPublishedBlogPostBySlug,
   getPublishedBlogPosts,
@@ -10,7 +10,17 @@ import {
   SITE_IMAGES,
   getImageAssetMeta,
 } from '../data/images.ts';
-import { COMPANY_EMAIL, FAQ_ITEMS, INSPECTION_PRICE, PROPERTY_PRICE_ROWS } from '../data/pricingAndFaqs.ts';
+import {
+  COMPANY_COORDINATES,
+  COMPANY_EMAIL,
+  COMPANY_LOCALITY,
+  COMPANY_POSTCODE,
+  COMPANY_REGION,
+  COMPANY_STREET_ADDRESS,
+  FAQ_ITEMS,
+  INSPECTION_PRICE,
+  PROPERTY_PRICE_ROWS,
+} from '../data/pricingAndFaqs.ts';
 
 export interface BreadcrumbItem {
   name: string;
@@ -20,6 +30,7 @@ export interface BreadcrumbItem {
 export interface RouteSeoMeta {
   title: string;
   description: string;
+  keywords: string;
   canonical: string;
   image: string;
   imageAlt: string;
@@ -132,16 +143,23 @@ export function buildLocalBusinessSchema(baseUrl: string): Record<string, unknow
     email: COMPANY_EMAIL,
     priceRange: '£120–£1,650',
     description:
-      'Specialist bed bug treatments in Oxford and Oxfordshire (OX1–OX4): dry steam, targeted chemical, and 56°C convective heat protocols. Inspection from £120, prices not subject to VAT.',
+      'Specialist bed bug treatments in Oxford and across Oxfordshire: dry steam, targeted chemical, and 56°C convective heat protocols. Inspection from £120, prices not subject to VAT.',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Oxford',
-      addressRegion: 'Oxfordshire',
+      streetAddress: COMPANY_STREET_ADDRESS,
+      addressLocality: COMPANY_LOCALITY,
+      addressRegion: COMPANY_REGION,
+      postalCode: COMPANY_POSTCODE,
       addressCountry: 'GB',
     },
-    areaServed: OXFORD_AREAS.map((area) => ({
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: COMPANY_COORDINATES.lat,
+      longitude: COMPANY_COORDINATES.lng,
+    },
+    areaServed: OXFORDSHIRE_AREAS.map((area) => ({
       '@type': 'Place',
-      name: `${area.name}, Oxford (${area.postcode})`,
+      name: `${area.name}, Oxfordshire (${area.postcode})`,
     })),
     openingHoursSpecification: [
       {
@@ -190,6 +208,8 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
       title: 'Bed Bug Control Oxford | Steam, Chemical & Heat from £220',
       description:
         'Bed bug treatments in Oxford using dry steam, chemical, and 56°C heat. Inspection £120, single-room Steam & Chemical £220, and 3-month warranty Heat packages.',
+      keywords:
+        'bed bug control Oxford, bed bug treatment Oxfordshire, bed bug heat treatment Oxford, steam and chemical bed bugs, bed bug inspection £120, Oxfordshire bed bug specialist',
       canonical: `${baseUrl}/`,
       image: shareImage,
       imageAlt: OG_SHARE_IMAGE_META.alt,
@@ -207,9 +227,11 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
       { name: 'Areas Covered', path: '/areas' },
     ];
     return {
-      title: 'Areas Covered in Oxford | Oxfordshire Bed Bugs Control',
+      title: 'Areas Covered in Oxfordshire | Oxfordshire Bed Bugs Control',
       description:
-        'Local steam, chemical, and heat bed bug treatments across Oxford: Jericho, Summertown, Headington, Cowley, Botley, Marston, Iffley & Wolvercote.',
+        'Steam, chemical & heat bed bug control across 20 Oxfordshire towns: Oxford, Banbury, Bicester, Abingdon, Didcot, Witney, Henley, Wantage, Thame & more.',
+      keywords:
+        'Oxfordshire bed bug control areas, bed bug treatment Oxford Banbury Bicester, Abingdon Didcot Witney bed bugs, Henley Wantage Thame Wallingford pest control, bed bug heat treatment Oxfordshire',
       canonical: `${baseUrl}/areas`,
       image: shareImage,
       imageAlt: SITE_IMAGES.oxfordArchitecturalAreas.alt,
@@ -230,7 +252,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         { name: 'Areas Covered', path: '/areas' },
         { name: area.name, path: `/areas/${area.slug}` },
       ];
-      const areaImageAlt = `Oxfordshire Bed Bugs Control unmarked dispatch and treatment service in ${area.name}, Oxford (${area.postcode})`;
+      const areaImageAlt = `Oxfordshire Bed Bugs Control unmarked dispatch and treatment service in ${area.name}, Oxfordshire (${area.postcode})`;
       const areaImageDescription = `${area.name} (${area.postcode}) local bed bug dry steam, chemical, and 56°C heat treatment coverage by Oxfordshire Bed Bugs Control.`;
       const serviceSchema = {
         '@context': 'https://schema.org',
@@ -251,7 +273,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         },
         areaServed: {
           '@type': 'Place',
-          name: `${area.name}, Oxford`,
+          name: `${area.name}, Oxfordshire`,
           address: {
             '@type': 'PostalAddress',
             addressLocality: area.name,
@@ -267,9 +289,25 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         },
         description: area.metaDescription,
       };
+      const schemas: Record<string, unknown>[] = [serviceSchema, buildBreadcrumbSchema(baseUrl, breadcrumbs)];
+      if (area.localFaqs && area.localFaqs.length > 0) {
+        schemas.push({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: area.localFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        });
+      }
       return {
         title: area.metaTitle,
         description: area.metaDescription,
+        keywords: area.keywords.join(', '),
         canonical: `${baseUrl}/areas/${area.slug}`,
         image: shareImage,
         imageAlt: areaImageAlt,
@@ -277,7 +315,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
         robots: 'index, follow',
         ogType: 'website',
         breadcrumbs,
-        schemas: [serviceSchema, buildBreadcrumbSchema(baseUrl, breadcrumbs)],
+        schemas,
       };
     }
   }
@@ -291,6 +329,8 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
       title: 'Bed Bug Control Blog | Oxfordshire Bed Bugs Control',
       description:
         'Expert Oxford guides on steam, chemical, and 56°C heat bed bug treatments, transparent pricing, mattress checks, HMO compliance, and preparation.',
+      keywords:
+        'bed bug control blog Oxford, bed bug heat treatment guide, bed bug spray vs heat, HMO bed bugs Oxfordshire, mattress inspection bed bugs',
       canonical: `${baseUrl}/blog`,
       image: shareImage,
       imageAlt: SITE_IMAGES.blogMattressInspection.alt,
@@ -362,6 +402,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
       return {
         title: post.metaTitle,
         description: post.metaDescription,
+        keywords: `${post.category}, bed bug control Oxford, Oxfordshire bed bugs, ${post.title}`,
         canonical: `${baseUrl}/blog/${post.slug}`,
         image: shareImage,
         imageAlt: postImageAlt,
@@ -378,6 +419,7 @@ export function getRouteMeta(pathname: string, rawBaseUrl?: string): RouteSeoMet
   return {
     title: 'Page Not Found | Oxfordshire Bed Bugs Control',
     description: 'The requested page could not be found on Oxfordshire Bed Bugs Control.',
+    keywords: 'Oxfordshire Bed Bugs Control',
     canonical: `${baseUrl}/`,
     image: shareImage,
     imageAlt: OG_SHARE_IMAGE_META.alt,
