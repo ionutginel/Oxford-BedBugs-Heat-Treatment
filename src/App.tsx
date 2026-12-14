@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
@@ -50,6 +51,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AppShell />
+      <SpeedInsights />
     </BrowserRouter>
   );
 }
